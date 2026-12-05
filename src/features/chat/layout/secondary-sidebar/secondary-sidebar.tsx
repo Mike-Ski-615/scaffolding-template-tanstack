@@ -1,7 +1,7 @@
 
 import type { ChatNavItem } from "@/features/chat/navigation/navigation-types"
-import { useSessionCollection } from "@/features/chat/sessions/session-collection"
-import { sessionFixtures } from "@/features/chat/sessions/session-fixtures"
+import type { SessionCollectionAction } from "@/features/chat/sessions/session-collection"
+import type { ChatSession } from "@/features/chat/sessions/session-types"
 
 import SecondarySidebarFooter from "./footer/secondary-sidebar-footer"
 import SecondarySidebarHeader from "./secondary-sidebar-header"
@@ -9,26 +9,48 @@ import SessionList from "./session-list/session-list"
 
 export type SecondarySidebarProps = {
   activeItem: ChatNavItem
+  onSessionAction: (id: string, action: SessionCollectionAction) => void
   onSelect: (item: ChatNavItem) => void
+  sessions: ChatSession[]
 }
 
 export default function SecondarySidebar({
   activeItem,
+  onSessionAction,
   onSelect,
+  sessions,
 }: SecondarySidebarProps) {
-  const { applySessionAction, sessions } = useSessionCollection(sessionFixtures)
-
   return (
     <aside
       aria-label="会话侧边栏"
+      className={
+        "relative flex min-h-0 min-w-0 shrink-0 grow-0 basis-(--secondary-sidebar-width) self-stretch flex-col overflow-clip " +
+        "w-(--secondary-sidebar-width) bg-sidebar text-sidebar-foreground [--secondary-sidebar-content-width:max(100%,320px)] " +
+        "[filter:blur(var(--secondary-sidebar-blur,0px))] [transform:translateX(var(--secondary-sidebar-shift,0px))] " +
+        "[transition:width_500ms_cubic-bezier(0.22,1,0.36,1),flex-basis_500ms_cubic-bezier(0.22,1,0.36,1),filter_500ms_cubic-bezier(0.22,1,0.36,1),transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_150ms_ease-out,visibility_0s_linear_0s,margin-block_300ms_ease-out] " +
+        "md:group-data-[collapsed]/secondary-sidebar-layout:opacity-0 " +
+        "group-data-[dragging]/secondary-sidebar-layout:transition-none " +
+        "max-md:[filter:none]! max-md:[transform:none]! " +
+        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:w-full " +
+        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:basis-full " +
+        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:visible " +
+        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:pointer-events-auto " +
+        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:opacity-100 " +
+        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:[transition:width_500ms_cubic-bezier(0.22,1,0.36,1),flex-basis_500ms_cubic-bezier(0.22,1,0.36,1),opacity_150ms_ease-out,visibility_0s_linear_0s] " +
+        "max-md:group-data-[has-sessions=false]/sidebar-wrapper:w-0 " +
+        "max-md:group-data-[has-sessions=false]/sidebar-wrapper:basis-0 " +
+        "max-md:group-data-[has-sessions=false]/sidebar-wrapper:invisible " +
+        "max-md:group-data-[has-sessions=false]/sidebar-wrapper:pointer-events-none " +
+        "max-md:group-data-[has-sessions=false]/sidebar-wrapper:[transition:width_500ms_cubic-bezier(0.22,1,0.36,1),flex-basis_500ms_cubic-bezier(0.22,1,0.36,1),opacity_150ms_ease-out,visibility_0s_linear_500ms] " +
+        "motion-reduce:transition-none! xl:my-2"
+      }
       data-slot="secondary-sidebar"
-      className="relative"
     >
       <SecondarySidebarHeader activeItem={activeItem} />
 
       {sessions.length === 0 && (
         <div
-          className="flex min-h-0 flex-1 items-center justify-center p-4"
+          className="flex w-(--secondary-sidebar-content-width) min-h-0 min-w-0 flex-1 items-center justify-center p-4"
           data-slot="secondary-empty-state"
         >
           <p className="text-sm leading-5 font-medium text-muted-foreground">
@@ -39,7 +61,7 @@ export default function SecondarySidebar({
 
       {sessions.length > 0 && (
         <SessionList
-          onSessionAction={applySessionAction}
+          onSessionAction={onSessionAction}
           sessions={sessions}
         />
       )}

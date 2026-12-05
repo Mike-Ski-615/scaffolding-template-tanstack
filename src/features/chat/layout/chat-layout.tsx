@@ -3,6 +3,12 @@ import { useState, type ReactNode } from "react"
 
 import { chatNavigationItems } from "@/features/chat/navigation/navigation-fixtures"
 import type { ChatNavItem } from "@/features/chat/navigation/navigation-types"
+import {
+  useSessionCollection,
+  type SessionCollectionAction,
+} from "@/features/chat/sessions/session-collection"
+import { sessionFixtures } from "@/features/chat/sessions/session-fixtures"
+import type { ChatSession } from "@/features/chat/sessions/session-types"
 
 import MainContent from "./main-content/main-content"
 import PrimarySidebar from "./primary-sidebar/primary-sidebar"
@@ -14,6 +20,7 @@ import { useSecondarySidebarController } from "./secondary-sidebar/use-secondary
 
 export function ChatLayout({ children }: { children: ReactNode }) {
   const [activeItem, setActiveItem] = useState(chatNavigationItems[0])
+  const { applySessionAction, sessions } = useSessionCollection(sessionFixtures)
 
   const handleNavItemSelect = (item: ChatNavItem) => {
     setActiveItem(item)
@@ -23,7 +30,9 @@ export function ChatLayout({ children }: { children: ReactNode }) {
     <SecondarySidebarProvider>
       <ChatLayoutContent
         activeItem={activeItem}
+        onSessionAction={applySessionAction}
         onSelect={handleNavItemSelect}
+        sessions={sessions}
       >
         {children}
       </ChatLayoutContent>
@@ -34,39 +43,45 @@ export function ChatLayout({ children }: { children: ReactNode }) {
 function ChatLayoutContent({
   activeItem,
   children,
+  onSessionAction,
   onSelect,
+  sessions,
 }: {
   activeItem: ChatNavItem
   children: ReactNode
+  onSessionAction: (id: string, action: SessionCollectionAction) => void
   onSelect: (item: ChatNavItem) => void
+  sessions: ChatSession[]
 }) {
   const { setWidth, width } = useSecondarySidebarController()
 
   return (
-    <div className="group/sidebar-wrapper" data-slot="sidebar-wrapper">
-      <div data-slot="chat-layout-body">
-        <PrimarySidebar activeItem={activeItem} onSelect={onSelect} />
+    <div
+      className={
+        "group/sidebar-wrapper relative flex h-dvh min-h-0 w-full flex-row overflow-hidden bg-sidebar"
+      }
+      data-has-sessions={sessions.length > 0 ? "true" : "false"}
+      data-slot="sidebar-wrapper"
+    >
+      <PrimarySidebar activeItem={activeItem} onSelect={onSelect} />
 
-        <SecondarySidebarLayout
-          aria-label="二级侧边栏与主内容"
-          width={width}
-          onWidthChange={(nextWidth) => setWidth(nextWidth)}
-          className="flex min-h-0 min-w-0 flex-1 overflow-clip max-md:contents"
-        >
-          <div className="secondary-sidebar-panel min-h-0 min-w-0 overflow-clip">
-            <SecondarySidebar
-              activeItem={activeItem}
-              onSelect={onSelect}
-            />
-          </div>
+      <SecondarySidebarLayout
+        aria-label="二级侧边栏与主内容"
+        width={width}
+        onWidthChange={(nextWidth) => setWidth(nextWidth)}
+        className="group/secondary-sidebar-layout flex min-h-0 min-w-0 flex-1 overflow-clip"
+      >
+        <SecondarySidebar
+          activeItem={activeItem}
+          onSessionAction={onSessionAction}
+          onSelect={onSelect}
+          sessions={sessions}
+        />
 
-          <SecondarySidebarHandle className="max-md:hidden" />
+        <SecondarySidebarHandle />
 
-          <div className="main-content-panel min-h-0 min-w-0 flex-1 overflow-clip">
-            <MainContent>{children}</MainContent>
-          </div>
-        </SecondarySidebarLayout>
-      </div>
+        <MainContent>{children}</MainContent>
+      </SecondarySidebarLayout>
     </div>
   )
 }

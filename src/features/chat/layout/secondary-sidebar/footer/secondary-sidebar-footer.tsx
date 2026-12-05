@@ -1,11 +1,8 @@
 
-import UserAvatar from "#/components/auth/user-avatar";
-import UserMenuContent from "#/components/auth/user-menu";
+import UserMenuButton from "#/components/auth/user-menu-button";
 import { authClient } from "#/lib/auth/auth-client";
 import type { ChatNavItem } from "@/features/chat/navigation/navigation-types";
 import { Button } from "@ui-sdk/react/button";
-import { Menu, MenuTrigger } from "@ui-sdk/react/menu";
-import { ChevronsUpDown } from "lucide-react";
 import MobileNavigation from "../../mobile-navigation/mobile-navigation";
 import SecondarySidebarSearch from "../secondary-sidebar-search";
 
@@ -14,7 +11,18 @@ function SecondaryFooterUser() {
 
   if (isPending) {
     return (
-      <div data-slot="secondary-footer-user">
+      <Button
+        disabled
+        aria-label="正在加载账户"
+        className={
+          "box-border mx-2 my-0 h-0 self-stretch overflow-clip opacity-0 blur-[2px] invisible " +
+          "[transition:height_150ms_cubic-bezier(0.4,0,1,1),margin-block_150ms_ease-out,opacity_150ms_ease-out,filter_150ms_ease-out,visibility_0s_linear_150ms] " +
+          "motion-reduce:transition-none! " +
+          "lg:my-2 lg:h-12 lg:opacity-100 lg:blur-[0px] lg:visible " +
+          "lg:[transition:height_200ms_cubic-bezier(0.22,1,0.36,1),margin-block_200ms_ease-out,opacity_200ms_ease-out,filter_200ms_ease-out,visibility_0s_linear_0s]"
+        }
+        data-slot="secondary-footer-user"
+      >
         <div className="flex h-12 items-center gap-3 px-3">
           <div className="size-8 animate-pulse rounded-full bg-muted" />
 
@@ -23,7 +31,7 @@ function SecondaryFooterUser() {
             <div className="h-2.5 w-28 animate-pulse rounded-md bg-muted" />
           </div>
         </div>
-      </div>
+      </Button>
     );
   }
 
@@ -32,23 +40,18 @@ function SecondaryFooterUser() {
   }
 
   return (
-    <div data-slot="secondary-footer-user">
-      <Menu>
-        <MenuTrigger render={<Button className="size-full" />}>
-          <UserAvatar user={session.user} />
-          <div className="grid flex-1 gap-0.5 text-left text-sm leading-5">
-            <span className="truncate text-sm leading-5 font-semibold text-foreground">
-              {session.user.name}
-            </span>
-            <span className="truncate text-sm leading-5 font-medium text-muted-foreground">
-              {session.user.email}
-            </span>
-          </div>
-          <ChevronsUpDown className="ml-auto" aria-hidden="true" />
-        </MenuTrigger>
-        <UserMenuContent user={session.user} side="right" />
-      </Menu>
-    </div>
+    <UserMenuButton
+      className={
+        "box-border mx-2 my-0 h-0 self-stretch overflow-clip opacity-0 blur-[2px] invisible " +
+        "[transition:height_150ms_cubic-bezier(0.4,0,1,1),margin-block_150ms_ease-out,opacity_150ms_ease-out,filter_150ms_ease-out,visibility_0s_linear_150ms] " +
+        "motion-reduce:transition-none! " +
+        "lg:my-2 lg:h-12 lg:opacity-100 lg:blur-[0px] lg:visible " +
+        "lg:[transition:height_200ms_cubic-bezier(0.22,1,0.36,1),margin-block_200ms_ease-out,opacity_200ms_ease-out,filter_200ms_ease-out,visibility_0s_linear_0s]"
+      }
+      dataSlot="secondary-footer-user"
+      full
+      user={session.user}
+    />
   );
 }
 
@@ -60,15 +63,21 @@ export default function SecondarySidebarFooter({
   onSelect: (item: ChatNavItem) => void;
 }) {
   return (
-    <footer className="flex shrink-0 flex-col" data-slot="secondary-footer">
-      <div data-slot="secondary-footer-controls">
-        <div
-          className="flex items-center gap-2 p-2"
-          data-slot="secondary-footer-search-row"
-        >
-          <SecondarySidebarSearch className="min-w-0 flex-1" />
-          <MobileNavigation activeItem={activeItem} onSelect={onSelect} />
-        </div>
+    <footer
+      className="flex w-(--secondary-sidebar-content-width) min-w-0 shrink-0 flex-col"
+      data-slot="secondary-footer"
+    >
+      <div
+        className={
+          "box-border flex h-12 items-center gap-2 overflow-clip p-2 opacity-100 visible " +
+          "[transition:height_200ms_cubic-bezier(0.22,1,0.36,1),padding-block_200ms_ease-out,opacity_200ms_ease-out,visibility_0s_linear_0s] " +
+          "motion-reduce:transition-none! sm:h-0 sm:p-0 sm:opacity-0 sm:invisible " +
+          "sm:[transition:height_150ms_cubic-bezier(0.4,0,1,1),padding-block_150ms_ease-out,opacity_150ms_ease-out,visibility_0s_linear_150ms]"
+        }
+        data-slot="secondary-footer-controls"
+      >
+        <SecondarySidebarSearch className="min-w-0 flex-1" />
+        <MobileNavigation activeItem={activeItem} onSelect={onSelect} />
       </div>
       <SecondaryFooterUser />
     </footer>

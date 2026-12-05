@@ -9,7 +9,11 @@ import {
 } from "@ui-sdk/core"
 import { scrubTo } from "@ui-sdk/core/number"
 
-import { SECONDARY_SIDEBAR_DEFAULT_WIDTH } from "./secondary-sidebar-config"
+import {
+  SECONDARY_SIDEBAR_BLUR_PX,
+  SECONDARY_SIDEBAR_DEFAULT_WIDTH,
+  SECONDARY_SIDEBAR_SHIFT_PX,
+} from "./secondary-sidebar-config"
 
 type SecondarySidebarReason = "drag" | "keyboard"
 
@@ -166,10 +170,14 @@ const secondarySidebarLayout = definePrimitive({
     root: slot({
       attrs: (state) => {
         const width = state.draft ?? state.width
+        const visualDistance =
+          1 - Math.min(1, Math.max(0, width / openWidth))
 
         return {
           style: css({
             "--secondary-sidebar-width": `${width}px`,
+            "--secondary-sidebar-blur": `${visualDistance * SECONDARY_SIDEBAR_BLUR_PX}px`,
+            "--secondary-sidebar-shift": `${visualDistance * SECONDARY_SIDEBAR_SHIFT_PX}px`,
           }),
           "data-collapsed": width === 0 ? "" : undefined,
           "data-dragging": state.draft === null ? undefined : "",

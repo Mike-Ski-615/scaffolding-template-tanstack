@@ -16,7 +16,7 @@ export default function SessionList({
 }: SessionListProps) {
   return (
     <div
-      className="list flex min-h-0 min-w-0 flex-1 flex-col overflow-auto overscroll-contain bg-sidebar px-2 scrollbar-none overflow-x-hidden"
+      className="list flex w-(--secondary-sidebar-content-width) min-h-0 min-w-0 flex-1 flex-col overflow-auto overscroll-contain bg-sidebar px-2 scrollbar-none overflow-x-hidden"
       data-slot="session-list-scroll"
     >
       <SessionSwipeList

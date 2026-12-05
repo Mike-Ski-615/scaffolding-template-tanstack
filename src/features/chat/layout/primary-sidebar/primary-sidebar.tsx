@@ -23,7 +23,14 @@ export default function PrimarySidebar({
   return (
     <aside
       aria-label="主侧边栏"
-      className="relative"
+      className={
+        "relative flex w-0 min-w-0 shrink-0 grow-0 basis-0 flex-col overflow-hidden " +
+        "bg-sidebar text-sidebar-foreground opacity-0 blur-[2px] invisible pointer-events-none " +
+        "[transition:width_250ms_cubic-bezier(0.4,0,1,1),flex-basis_250ms_cubic-bezier(0.4,0,1,1),opacity_150ms_ease-out,filter_150ms_ease-out,margin-block_300ms_ease-out,margin-inline-start_300ms_ease-out,visibility_0s_linear_250ms] " +
+        "sm:w-12 sm:basis-12 sm:opacity-100 sm:blur-[0px] sm:visible sm:pointer-events-auto " +
+        "sm:[transition:width_300ms_cubic-bezier(0.22,1,0.36,1),flex-basis_300ms_cubic-bezier(0.22,1,0.36,1),opacity_200ms_ease-out,filter_200ms_ease-out,margin-block_300ms_ease-out,margin-inline-start_300ms_ease-out,visibility_0s_linear_0s] " +
+        "motion-reduce:transition-none! xl:my-2 xl:ms-2"
+      }
       data-slot="primary-sidebar"
     >
       <header className="flex shrink-0 flex-col gap-2 p-2">

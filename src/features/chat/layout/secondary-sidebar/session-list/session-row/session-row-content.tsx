@@ -7,8 +7,6 @@ import { Button } from "@ui-sdk/react/button";
 import { cn } from "cn";
 import { SESSION_ROW_HEIGHT_PX } from "../../secondary-sidebar-config";
 
-import { sessionStatusStyles } from "./session-row-styles";
-
 type SessionContentProps = {
   active: boolean;
   controlsId: string;
@@ -46,7 +44,7 @@ export default function SessionContent({
             aria-label="未读"
             className={cn(
               "absolute -right-0.5 -bottom-0.5 z-10 flex size-5 items-center justify-center rounded-full ring-2 ring-background",
-              sessionStatusStyles.unread,
+              "bg-blue-500",
             )}
           >
             <span className="size-2.5 rounded-full bg-white" />
@@ -58,7 +56,7 @@ export default function SessionContent({
             aria-label="已设置提醒"
             className={cn(
               "absolute -bottom-0.5 -left-0.5 z-10 flex size-5 items-center justify-center rounded-full ring-2 ring-background",
-              sessionStatusStyles.reminder,
+              "bg-purple-500 text-white",
             )}
           >
             <Clock3 aria-hidden="true" className="size-2.5" />
@@ -70,7 +68,7 @@ export default function SessionContent({
             aria-label="已置顶"
             className={cn(
               "absolute -top-0.5 -left-0.5 z-10 flex size-5 items-center justify-center rounded-full ring-2 ring-background",
-              sessionStatusStyles.pinned,
+              "bg-orange-500 text-orange-950",
             )}
           >
             <Pin aria-hidden="true" className="size-2.5" />
@@ -82,7 +80,7 @@ export default function SessionContent({
             aria-label="已归档"
             className={cn(
               "absolute -top-0.5 -right-0.5 z-10 flex size-5 items-center justify-center rounded-full ring-2 ring-background",
-              sessionStatusStyles.archived,
+              "bg-slate-500 text-white",
             )}
           >
             <Archive aria-hidden="true" className="size-2.5" />

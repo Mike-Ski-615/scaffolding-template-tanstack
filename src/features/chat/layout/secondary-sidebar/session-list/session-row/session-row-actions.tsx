@@ -6,7 +6,6 @@ import type { ChatSession } from "@/features/chat/sessions/session-types"
 
 import { SessionSwipeActions } from "../session-swipe-parts"
 import SessionActionButton from "./session-row-action-button"
-import { sessionActionStyles } from "./session-row-styles"
 
 type SessionRowActionsProps = {
   endActionsId: string
@@ -30,13 +29,13 @@ export default function SessionRowActions({
         side="start"
       >
         <SessionActionButton
-          className={sessionActionStyles.rename}
+          className="bg-amber-600 text-white"
           icon={Pencil}
           label={`重命名${session.name}`}
           onActivate={() => onAction({ type: "rename", name: "" })}
         />
         <SessionActionButton
-          className={sessionActionStyles.archive}
+          className="bg-slate-600 text-white"
           icon={Archive}
           label={`${session.archived ? "取消归档" : "归档"}${session.name}`}
           onActivate={() => onAction({ type: "archive" })}
@@ -50,13 +49,13 @@ export default function SessionRowActions({
         side="end"
       >
         <SessionActionButton
-          className={sessionActionStyles.pin}
+          className="bg-orange-600 text-white"
           icon={Pin}
           label={`${session.flagged ? "取消置顶" : "置顶"}${session.name}`}
           onActivate={() => onAction({ type: "toggle-pin" })}
         />
         <SessionActionButton
-          className={sessionActionStyles.delete}
+          className="bg-red-600 text-white"
           icon={Trash2}
           label={`删除${session.name}的会话`}
           onActivate={() => onAction({ type: "delete" })}
