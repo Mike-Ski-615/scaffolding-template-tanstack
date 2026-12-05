@@ -1,0 +1,125 @@
+
+import { Button } from "@ui-sdk/react/button";
+import {
+  TokenInput,
+  TokenInputEditor,
+  TokenInputToken,
+  TokenInputTokenRemove,
+} from "@ui-sdk/react/token-input";
+import type { TriggerMenuDataItem } from "@ui-sdk/react/trigger-menu";
+import {
+  TriggerMenu,
+  TriggerMenuContent,
+  TriggerMenuEmpty,
+  TriggerMenuHint,
+  TriggerMenuItem,
+  TriggerMenuList,
+} from "@ui-sdk/react/trigger-menu";
+import {
+  ArrowUpIcon,
+  ChevronDownIcon,
+  CodeIcon,
+  FileIcon,
+  LoaderCircleIcon,
+  PlusIcon,
+  XIcon,
+} from "lucide-react";
+
+export function TokenComposer() {
+  const files = [
+    { value: "src/app.tsx", label: "app.tsx", keywords: ["src"] },
+    { value: "src/routes.ts", label: "routes.ts", keywords: ["src"] },
+    { value: "src/styles.css", label: "styles.css", keywords: ["src"] },
+    { value: "README.md", label: "README.md" },
+    { value: "package.json", label: "package.json" },
+  ];
+
+  const skills = [
+    {
+      value: "search",
+      label: "search",
+      arguments: [{ name: "query", hint: "<query>", required: true }],
+    },
+    { value: "review", label: "review" },
+    { value: "summarize", label: "summarize" },
+  ];
+
+  const loadFile = () =>
+    new Promise<void>((resolve) => setTimeout(resolve, 800));
+
+  return (
+    <TokenInput
+      renderToken={(token) => (
+        <TokenInputToken>
+          {token.status === "pending" && (
+            <LoaderCircleIcon className="animate-spin" aria-hidden="true" />
+          )}
+          {token.status === "unresolved" && <XIcon aria-hidden="true" />}
+          {token.type === "file" && <FileIcon aria-hidden="true" />}
+          {token.type === "skill" && <CodeIcon aria-hidden="true" />}
+          {token.value}
+          <TokenInputTokenRemove>
+            <XIcon aria-hidden="true" />
+          </TokenInputTokenRemove>
+        </TokenInputToken>
+      )}
+    >
+      <TriggerMenu
+        triggers={[
+          { char: "@", type: "file", items: files },
+          { char: "/", boundary: "start", type: "skill", items: skills },
+        ]}
+        onSelect={(_value, details) =>
+          details.trigger === "@" ? loadFile() : undefined
+        }
+      >
+        <TriggerMenuHint />
+        <TriggerMenuContent>
+          <TriggerMenuEmpty>No matches</TriggerMenuEmpty>
+          <TriggerMenuList>
+            {(state) =>
+              (state.items as TriggerMenuDataItem[]).map((item) => (
+                <TriggerMenuItem
+                  key={item.value}
+                  value={item.value}
+                  label={item.label}
+                  disabled={item.disabled}
+                >
+                  {item.label}
+                </TriggerMenuItem>
+              ))
+            }
+          </TriggerMenuList>
+        </TriggerMenuContent>
+      </TriggerMenu>
+
+      <div className="mx-auto w-full max-w-lg py-6">
+        <form className="flex w-full flex-col rounded-2xl border border-input bg-background transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 motion-reduce:transition-none dark:bg-input/30">
+          <TokenInputEditor
+            aria-label="消息内容"
+            placeholder="Write a message…"
+            className="min-h-20 w-full rounded-none border-0 bg-transparent px-2.5 py-2 outline-none focus-visible:outline-none"
+          />
+          <div className="flex items-center gap-2 px-2 pb-2">
+            <Button type="submit" aria-label="Attach">
+              <PlusIcon aria-hidden="true" />
+            </Button>
+            <div className="ml-auto flex items-center gap-2">
+              <Button type="button">
+                ChatGPT 6.1 Sol
+                <ChevronDownIcon aria-hidden="true" />
+              </Button>
+              <Button type="button">
+                效果 强
+                <ChevronDownIcon aria-hidden="true" />
+              </Button>
+              <Button type="submit" aria-label="Send">
+                <ArrowUpIcon aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </TokenInput>
+  );
+}
