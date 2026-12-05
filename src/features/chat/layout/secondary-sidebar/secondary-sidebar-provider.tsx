@@ -1,32 +1,20 @@
+"use client"
 
-import {
-  animate,
-  useMotionValue,
-  useReducedMotion,
-  type MotionValue,
-} from "motion/react"
 import {
   createContext,
-  useCallback,
   useContext,
-  useMemo,
-  useRef,
   useState,
+  type Dispatch,
   type ReactNode,
+  type SetStateAction,
 } from "react"
 
-import { SECONDARY_SIDEBAR_MAX_WIDTH_PX } from "./secondary-sidebar-config"
-
-const SIDEBAR_SPRING_CONFIG = {
-  type: "spring",
-  stiffness: 500,
-  damping: 38,
-} as const
+import { SECONDARY_SIDEBAR_OPEN_WIDTH } from "./secondary-sidebar-primitive"
 
 type SecondarySidebarContextValue = {
   open: boolean
-  setOpen: (open: boolean | ((open: boolean) => boolean)) => void
-  width: MotionValue<number>
+  setWidth: Dispatch<SetStateAction<number>>
+  width: number
 }
 
 const SecondarySidebarContext =
@@ -37,43 +25,16 @@ export function SecondarySidebarProvider({
 }: {
   children: ReactNode
 }) {
-  const reduceMotion = useReducedMotion()
-  const width = useMotionValue(SECONDARY_SIDEBAR_MAX_WIDTH_PX)
-  const [open, setOpenState] = useState(true)
-  const openRef = useRef(true)
-
-  const setOpen = useCallback(
-    (value: boolean | ((open: boolean) => boolean)) => {
-      const next =
-        typeof value === "function" ? value(openRef.current) : value
-
-      openRef.current = next
-      setOpenState(next)
-      const nextWidth = next ? SECONDARY_SIDEBAR_MAX_WIDTH_PX : 0
-
-      if (reduceMotion) {
-        width.set(nextWidth)
-      } else {
-        animate(width, nextWidth, {
-          ...SIDEBAR_SPRING_CONFIG,
-          velocity: 0,
-        })
-      }
-    },
-    [reduceMotion, width]
-  )
-
-  const value = useMemo(
-    () => ({
-      open,
-      setOpen,
-      width,
-    }),
-    [open, setOpen, width]
-  )
+  const [width, setWidth] = useState(SECONDARY_SIDEBAR_OPEN_WIDTH)
 
   return (
-    <SecondarySidebarContext.Provider value={value}>
+    <SecondarySidebarContext.Provider
+      value={{
+        open: width > 0,
+        setWidth,
+        width,
+      }}
+    >
       {children}
     </SecondarySidebarContext.Provider>
   )

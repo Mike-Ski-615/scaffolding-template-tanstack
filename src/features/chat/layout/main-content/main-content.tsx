@@ -1,7 +1,6 @@
 
 import type { ReactNode } from "react"
 
-import SecondarySidebarHandle from "../secondary-sidebar/secondary-sidebar-handle"
 import MainContentHeader from "./main-content-header"
 
 type MainContentProps = {
@@ -15,7 +14,6 @@ export default function MainContent({ children }: MainContentProps) {
       data-slot="main-content"
     >
       <MainContentHeader />
-      <SecondarySidebarHandle />
 
       <div
         data-slot="main-scroll"

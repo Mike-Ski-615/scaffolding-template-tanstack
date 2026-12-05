@@ -6,13 +6,14 @@ import { Button } from "@ui-sdk/react/button";
 import { useSecondarySidebarController } from "./use-secondary-sidebar-controller";
 
 export default function SecondarySidebarTrigger() {
-  const { toggleSidebar } = useSecondarySidebarController();
+  const { open, toggleSidebar } = useSecondarySidebarController();
 
   return (
     <Button
       data-slot="secondary-sidebar-trigger"
       onClick={toggleSidebar}
-      aria-label="切换二级侧边栏"
+      aria-expanded={open}
+      aria-label={open ? "收起二级侧边栏" : "展开二级侧边栏"}
     >
       <PanelLeftIcon />
     </Button>
