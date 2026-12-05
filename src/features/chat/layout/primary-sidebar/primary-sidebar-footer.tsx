@@ -1,13 +1,13 @@
 
 import { QrCode, Settings } from "lucide-react";
 
-import { Button } from "@ui-sdk/react/button";
-import { Menu, MenuTrigger } from "@ui-sdk/react/menu";
 import UserAvatar from "#/components/auth/user-avatar";
 import UserMenuContent from "#/components/auth/user-menu";
+import { authClient } from "#/lib/auth/auth-client";
 import MobileAppDownloadTooltip from "@/features/mobile-app-download/mobile-app-download-tooltip";
 import { SettingsDialog } from "@/features/settings/settings-dialog";
-import { authClient } from "#/lib/auth/auth-client";
+import { Button } from "@ui-sdk/react/button";
+import { Menu, MenuTrigger } from "@ui-sdk/react/menu";
 
 function PrimaryFooterAvatar() {
   const { data: session, isPending } = authClient.useSession();
@@ -15,7 +15,7 @@ function PrimaryFooterAvatar() {
   if (isPending) {
     return (
       <li data-slot="primary-footer-user">
-        <Button disabled aria-label="正在加载账户">
+        <Button disabled className="size-8" aria-label="正在加载账户">
           <div className="size-6 animate-pulse rounded-full bg-muted" />
         </Button>
       </li>
@@ -29,7 +29,7 @@ function PrimaryFooterAvatar() {
   return (
     <li data-slot="primary-footer-user">
       <Menu>
-        <MenuTrigger render={<Button aria-label="打开账户菜单" />}>
+        <MenuTrigger render={<Button className="size-8" aria-label="打开账户菜单" />}>
           <UserAvatar user={session.user} />
         </MenuTrigger>
         <UserMenuContent user={session.user} side="right" />
@@ -40,8 +40,8 @@ function PrimaryFooterAvatar() {
 
 export default function PrimarySidebarFooter() {
   return (
-    <footer className="flex shrink-0 flex-col p-1.5">
-      <ul className="flex w-full flex-col">
+    <footer className="flex shrink-0 flex-col p-2">
+      <ul className="flex w-full flex-col gap-1">
         <li>
           <MobileAppDownloadTooltip
             trigger={
@@ -51,7 +51,7 @@ export default function PrimarySidebarFooter() {
             }
           />
         </li>
-        <li className="mt-1">
+        <li>
           <SettingsDialog
             trigger={
               <Button aria-label="设置">

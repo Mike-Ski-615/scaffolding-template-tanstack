@@ -1,123 +1,97 @@
 
-import { motion } from "motion/react"
-import { useState, type Ref } from "react"
+import { useState } from "react"
 
-import type { ChatSession } from "@/features/chat/sessions/session-types"
-import {
-  SESSION_DRAG_ELASTIC,
-  SESSION_ROW_HEIGHT_PX,
-  SESSION_SNAP_POINT_PX,
-} from "../../secondary-sidebar-config"
 import type { SessionCollectionAction } from "@/features/chat/sessions/session-collection"
+import type { ChatSession } from "@/features/chat/sessions/session-types"
 
-import RenameSessionDialog from "./rename-session-dialog"
+import {
+  SessionSwipeContent,
+  SessionSwipeRow,
+} from "../session-swipe-parts"
 import DeleteSessionDialog from "./delete-session-dialog"
+import RenameSessionDialog from "./rename-session-dialog"
 import SessionRowActions from "./session-row-actions"
 import SessionContent from "./session-row-content"
-import { useSessionRowInteraction } from "./use-session-row-interaction"
 
 type SessionRowProps = {
-  onOpenChange: (id: string | null) => void
   onSessionAction: (id: string, action: SessionCollectionAction) => void
-  open: boolean
-  rowRef?: Ref<HTMLDivElement>
   session: ChatSession
 }
 
 export default function SessionRow({
-  onOpenChange,
   onSessionAction,
-  open,
-  rowRef,
   session,
 }: SessionRowProps) {
-  const {
-    actionStage,
-    active,
-    beginDrag,
-    endDrag,
-    handleContentClick,
-    openFromAction,
-    x,
-  } = useSessionRowInteraction({
-    onOpenChange,
-    open,
-    sessionId: session.id,
-  })
   const [renameOpen, setRenameOpen] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const startActionsId = `${session.id}-start-actions`
+  const endActionsId = `${session.id}-end-actions`
 
-  const handleAction = (action: SessionCollectionAction) => {
+  const handleAction = (
+    action: SessionCollectionAction,
+    close: () => boolean
+  ) => {
     if (action.type === "rename") {
-      onOpenChange(null)
       setRenameOpen(true)
+      close()
       return
     }
 
     if (action.type === "delete") {
-      onOpenChange(null)
       setDeleteOpen(true)
+      close()
       return
     }
 
     onSessionAction(session.id, action)
-    onOpenChange(null)
+    close()
   }
 
   return (
-    <div
-      className="relative w-(--secondary-sidebar-content-width) overflow-clip rounded-2xl transition-[background-color] duration-fast ease-out"
-      data-open={open}
-      ref={rowRef}
-      style={{
-        height: SESSION_ROW_HEIGHT_PX,
-      }}
+    <SessionSwipeRow
+      value={session.id}
+      className="relative h-19 w-full overflow-clip bg-sidebar"
     >
-      <motion.div
-        className="relative flex w-(--secondary-sidebar-content-width) cursor-grab items-center justify-center active:cursor-grabbing"
-        drag="x"
-        dragConstraints={{
-          left: -SESSION_SNAP_POINT_PX,
-          right: SESSION_SNAP_POINT_PX,
-        }}
-        dragElastic={SESSION_DRAG_ELASTIC}
-        dragMomentum={false}
-        onDragEnd={endDrag}
-        onDragStart={beginDrag}
-        style={{
-          height: SESSION_ROW_HEIGHT_PX,
-          touchAction: "pan-y",
-          x,
-        }}
-      >
-        <SessionContent
-          active={active}
-          onClick={handleContentClick}
-          session={session}
-        />
+      {({ close, openSide }) => (
+        <>
+          <SessionSwipeContent
+            value={session.id}
+            className="relative z-10 flex w-full items-center justify-center bg-sidebar transition-transform duration-300 ease-out data-swiping:transition-none motion-reduce:transition-none"
+          >
+            <SessionContent
+              active={openSide !== null}
+              controlsId={
+                openSide === "end" ? endActionsId : startActionsId
+              }
+              session={session}
+            />
+          </SessionSwipeContent>
 
-        <SessionRowActions
-          archived={session.archived}
-          firstActionVisible={actionStage >= 1}
-          onAction={handleAction}
-          onActionFocus={openFromAction}
-          pinned={session.flagged}
-          secondActionVisible={actionStage >= 2}
-        />
-      </motion.div>
+          <SessionRowActions
+            endActionsId={endActionsId}
+            onAction={(action) => handleAction(action, close)}
+            session={session}
+            startActionsId={startActionsId}
+          />
 
-      <RenameSessionDialog
-        open={renameOpen}
-        onOpenChange={setRenameOpen}
-        onRename={(name) => onSessionAction(session.id, { type: "rename", name })}
-        session={session}
-      />
-      <DeleteSessionDialog
-        name={session.name}
-        onConfirm={() => onSessionAction(session.id, { type: "delete" })}
-        onOpenChange={setDeleteOpen}
-        open={deleteOpen}
-      />
-    </div>
+          <RenameSessionDialog
+            open={renameOpen}
+            onOpenChange={setRenameOpen}
+            onRename={(name) =>
+              onSessionAction(session.id, { type: "rename", name })
+            }
+            session={session}
+          />
+          <DeleteSessionDialog
+            name={session.name}
+            onConfirm={() =>
+              onSessionAction(session.id, { type: "delete" })
+            }
+            onOpenChange={setDeleteOpen}
+            open={deleteOpen}
+          />
+        </>
+      )}
+    </SessionSwipeRow>
   )
 }

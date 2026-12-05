@@ -1,10 +1,10 @@
 
-import { authClient } from "#/lib/auth/auth-client";
-import { Button } from "@ui-sdk/react/button";
-import { Menu, MenuTrigger } from "@ui-sdk/react/menu";
 import UserAvatar from "#/components/auth/user-avatar";
 import UserMenuContent from "#/components/auth/user-menu";
+import { authClient } from "#/lib/auth/auth-client";
 import type { ChatNavItem } from "@/features/chat/navigation/navigation-types";
+import { Button } from "@ui-sdk/react/button";
+import { Menu, MenuTrigger } from "@ui-sdk/react/menu";
 import { ChevronsUpDown } from "lucide-react";
 import MobileNavigation from "../../mobile-navigation/mobile-navigation";
 import SecondarySidebarSearch from "../secondary-sidebar-search";
@@ -34,7 +34,7 @@ function SecondaryFooterUser() {
   return (
     <div data-slot="secondary-footer-user">
       <Menu>
-        <MenuTrigger render={<Button className="w-full" />}>
+        <MenuTrigger render={<Button className="size-full" />}>
           <UserAvatar user={session.user} />
           <div className="grid flex-1 gap-0.5 text-left text-sm leading-5">
             <span className="truncate text-sm leading-5 font-semibold text-foreground">

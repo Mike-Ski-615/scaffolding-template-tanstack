@@ -2,74 +2,66 @@
 import { Archive, Pencil, Pin, Trash2 } from "lucide-react"
 
 import type { SessionCollectionAction } from "@/features/chat/sessions/session-collection"
+import type { ChatSession } from "@/features/chat/sessions/session-types"
 
+import { SessionSwipeActions } from "../session-swipe-parts"
 import SessionActionButton from "./session-row-action-button"
 import { sessionActionStyles } from "./session-row-styles"
-import type { SessionActionDirection } from "./session-row-types"
 
 type SessionRowActionsProps = {
-  archived: boolean
-  firstActionVisible: boolean
+  endActionsId: string
   onAction: (action: SessionCollectionAction) => void
-  onActionFocus: (direction: SessionActionDirection) => void
-  pinned: boolean
-  secondActionVisible: boolean
+  session: ChatSession
+  startActionsId: string
 }
 
 export default function SessionRowActions({
-  archived,
-  firstActionVisible,
+  endActionsId,
   onAction,
-  onActionFocus,
-  pinned,
-  secondActionVisible,
+  session,
+  startActionsId,
 }: SessionRowActionsProps) {
   return (
     <>
-      <div
-        className="absolute top-1/2 right-[calc(100%+8px)] flex -translate-y-1/2 items-center gap-3"
-        data-slot="session-left-actions"
+      <SessionSwipeActions
+        className="absolute inset-y-0 start-0 end-auto z-0 flex w-fit items-center gap-3 pe-3"
+        id={startActionsId}
+        row={session.id}
+        side="start"
       >
         <SessionActionButton
           className={sessionActionStyles.rename}
           icon={Pencil}
-          label="重命名"
+          label={`重命名${session.name}`}
           onActivate={() => onAction({ type: "rename", name: "" })}
-          onFocus={() => onActionFocus(1)}
-          visible={secondActionVisible}
         />
         <SessionActionButton
           className={sessionActionStyles.archive}
           icon={Archive}
-          label={archived ? "取消归档" : "归档"}
+          label={`${session.archived ? "取消归档" : "归档"}${session.name}`}
           onActivate={() => onAction({ type: "archive" })}
-          onFocus={() => onActionFocus(1)}
-          visible={firstActionVisible}
         />
-      </div>
+      </SessionSwipeActions>
 
-      <div
-        className="absolute top-1/2 left-[calc(100%+8px)] flex -translate-y-1/2 items-center gap-3"
-        data-slot="session-right-actions"
+      <SessionSwipeActions
+        className="absolute inset-y-0 end-0 start-auto z-0 flex w-fit items-center gap-3 ps-3"
+        id={endActionsId}
+        row={session.id}
+        side="end"
       >
         <SessionActionButton
           className={sessionActionStyles.pin}
           icon={Pin}
-          label={pinned ? "取消置顶" : "置顶"}
+          label={`${session.flagged ? "取消置顶" : "置顶"}${session.name}`}
           onActivate={() => onAction({ type: "toggle-pin" })}
-          onFocus={() => onActionFocus(-1)}
-          visible={firstActionVisible}
         />
         <SessionActionButton
-          agentConfirm="删除当前会话"
           className={sessionActionStyles.delete}
           icon={Trash2}
-          label="删除会话"
+          label={`删除${session.name}的会话`}
           onActivate={() => onAction({ type: "delete" })}
-          onFocus={() => onActionFocus(-1)}
-          visible={secondActionVisible}
         />
-      </div>
+      </SessionSwipeActions>
     </>
   )
 }

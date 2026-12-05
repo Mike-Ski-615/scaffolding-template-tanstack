@@ -26,7 +26,7 @@ export default function PrimarySidebar({
       className="relative"
       data-slot="primary-sidebar"
     >
-      <header className="flex shrink-0 flex-col gap-2 p-1.5">
+      <header className="flex shrink-0 flex-col gap-2 p-2">
         <Button aria-label="聊天首页" render={<Link to="/authenticated" />}>
           <Command aria-hidden="true" />
         </Button>
@@ -34,7 +34,7 @@ export default function PrimarySidebar({
 
       <nav
         aria-label="主导航"
-        className="flex min-h-0 flex-1 flex-col overflow-hidden p-1.5"
+        className="flex min-h-0 flex-1 flex-col overflow-hidden p-2"
       >
         <ul className="flex w-full min-w-0 flex-col gap-1">
           {chatNavigationItems.map((item) => {

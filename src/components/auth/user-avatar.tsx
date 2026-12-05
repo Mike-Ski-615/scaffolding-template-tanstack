@@ -1,4 +1,3 @@
-import type { User } from "#/lib/auth/auth";
 import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar";
 import type { ComponentProps } from "react";
 
@@ -7,8 +6,14 @@ import definition from "@dicebear/styles/notionists-neutral.json" with { type: "
 
 const style = new Style(definition);
 
+export type UserAvatarData = {
+  id: string;
+  name: string;
+  image?: string | null;
+};
+
 type UserAvatarProps = Omit<ComponentProps<typeof Avatar>, "children"> & {
-  user: User;
+  user: UserAvatarData;
 };
 
 export default function UserAvatar({ user, ...props }: UserAvatarProps) {

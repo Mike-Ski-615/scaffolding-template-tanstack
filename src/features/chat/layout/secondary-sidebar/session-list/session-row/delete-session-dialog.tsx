@@ -34,6 +34,7 @@ export default function DeleteSessionDialog({
         <div className="flex flex-col gap-2">
           <AlertDialogClose>取消</AlertDialogClose>
           <AlertDialogClose
+            data-agent-confirm={`删除${name}的会话`}
             value="confirm"
             data-variant="destructive"
             onClick={onConfirm}

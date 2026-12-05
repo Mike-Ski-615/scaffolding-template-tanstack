@@ -1,33 +1,31 @@
 
 import { Archive, ChevronRight, Clock3, Pin } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
 
-import { Button } from "@ui-sdk/react/button";
-import type { ChatSession } from "@/features/chat/sessions/session-types";
-import { SESSION_ROW_HEIGHT_PX } from "../../secondary-sidebar-config";
 import UserAvatar from "#/components/auth/user-avatar";
+import type { ChatSession } from "@/features/chat/sessions/session-types";
+import { Button } from "@ui-sdk/react/button";
 import { cn } from "cn";
+import { SESSION_ROW_HEIGHT_PX } from "../../secondary-sidebar-config";
 
 import { sessionStatusStyles } from "./session-row-styles";
 
-const AVATAR_DATE = new Date(0);
-
 type SessionContentProps = {
   active: boolean;
-  onClick: () => void;
+  controlsId: string;
   session: ChatSession;
 };
 
 export default function SessionContent({
   active,
-  onClick,
+  controlsId,
   session,
 }: SessionContentProps) {
   return (
     <Button
+      aria-controls={controlsId}
       aria-expanded={active}
-      className="relative z-10 shrink-0"
-      onClick={onClick}
+      aria-label={`${session.name}的会话`}
+      className="relative z-10 w-full gap-4"
       style={{
         height: SESSION_ROW_HEIGHT_PX,
       }}
@@ -38,89 +36,58 @@ export default function SessionContent({
           user={{
             id: session.id,
             name: session.name,
-            email: session.email,
-            emailVerified: false,
             image: null,
-            createdAt: AVATAR_DATE,
-            updatedAt: AVATAR_DATE,
           }}
+          className="size-10"
         />
 
-        <AnimatePresence initial={false}>
-          {session.unread ? (
-            <motion.span
-              animate={{ opacity: 1, scale: 1 }}
-              aria-label="未读"
-              className={cn(
-                "absolute -right-0.5 -bottom-0.5 z-10 flex size-5 items-center justify-center rounded-full ring-2 ring-background",
-                sessionStatusStyles.unread,
-              )}
-              exit={{ opacity: 0, scale: 0.95 }}
-              initial={{ opacity: 0, scale: 0.95 }}
-              key="unread"
-              transition={{ type: "spring", duration: 0.3, bounce: 0 }}
-            >
-              <span className="size-2.5 rounded-full bg-white" />
-            </motion.span>
-          ) : null}
-        </AnimatePresence>
+        {session.unread && (
+          <span
+            aria-label="未读"
+            className={cn(
+              "absolute -right-0.5 -bottom-0.5 z-10 flex size-5 items-center justify-center rounded-full ring-2 ring-background",
+              sessionStatusStyles.unread,
+            )}
+          >
+            <span className="size-2.5 rounded-full bg-white" />
+          </span>
+        )}
 
-        <AnimatePresence initial={false}>
-          {session.reminder ? (
-            <motion.span
-              animate={{ opacity: 1, scale: 1 }}
-              aria-label="已设置提醒"
-              className={cn(
-                "absolute -bottom-0.5 -left-0.5 z-10 flex size-5 items-center justify-center rounded-full ring-2 ring-background",
-                sessionStatusStyles.reminder,
-              )}
-              exit={{ opacity: 0, scale: 0.95 }}
-              initial={{ opacity: 0, scale: 0.95 }}
-              key="reminder"
-              transition={{ type: "spring", duration: 0.3, bounce: 0 }}
-            >
-              <Clock3 aria-hidden="true" className="size-2.5" />
-            </motion.span>
-          ) : null}
-        </AnimatePresence>
+        {session.reminder && (
+          <span
+            aria-label="已设置提醒"
+            className={cn(
+              "absolute -bottom-0.5 -left-0.5 z-10 flex size-5 items-center justify-center rounded-full ring-2 ring-background",
+              sessionStatusStyles.reminder,
+            )}
+          >
+            <Clock3 aria-hidden="true" className="size-2.5" />
+          </span>
+        )}
 
-        <AnimatePresence initial={false}>
-          {session.flagged ? (
-            <motion.span
-              animate={{ opacity: 1, scale: 1 }}
-              aria-label="已置顶"
-              className={cn(
-                "absolute -top-0.5 -left-0.5 z-10 flex size-5 items-center justify-center rounded-full ring-2 ring-background",
-                sessionStatusStyles.pinned,
-              )}
-              exit={{ opacity: 0, scale: 0.95 }}
-              initial={{ opacity: 0, scale: 0.95 }}
-              key="pinned"
-              transition={{ type: "spring", duration: 0.3, bounce: 0 }}
-            >
-              <Pin aria-hidden="true" className="size-2.5" />
-            </motion.span>
-          ) : null}
-        </AnimatePresence>
+        {session.flagged && (
+          <span
+            aria-label="已置顶"
+            className={cn(
+              "absolute -top-0.5 -left-0.5 z-10 flex size-5 items-center justify-center rounded-full ring-2 ring-background",
+              sessionStatusStyles.pinned,
+            )}
+          >
+            <Pin aria-hidden="true" className="size-2.5" />
+          </span>
+        )}
 
-        <AnimatePresence initial={false}>
-          {session.archived ? (
-            <motion.span
-              animate={{ opacity: 1, scale: 1 }}
-              aria-label="已归档"
-              className={cn(
-                "absolute -top-0.5 -right-0.5 z-10 flex size-5 items-center justify-center rounded-full ring-2 ring-background",
-                sessionStatusStyles.archived,
-              )}
-              exit={{ opacity: 0, scale: 0.95 }}
-              initial={{ opacity: 0, scale: 0.95 }}
-              key="archived"
-              transition={{ type: "spring", duration: 0.3, bounce: 0 }}
-            >
-              <Archive aria-hidden="true" className="size-2.5" />
-            </motion.span>
-          ) : null}
-        </AnimatePresence>
+        {session.archived && (
+          <span
+            aria-label="已归档"
+            className={cn(
+              "absolute -top-0.5 -right-0.5 z-10 flex size-5 items-center justify-center rounded-full ring-2 ring-background",
+              sessionStatusStyles.archived,
+            )}
+          >
+            <Archive aria-hidden="true" className="size-2.5" />
+          </span>
+        )}
       </span>
 
       <span className="flex min-w-0 flex-1 flex-col items-start justify-center">
