@@ -55,7 +55,6 @@
     overflow: clip;
     background: var(--sidebar);
     color: var(--sidebar-foreground);
-    transition: margin-block 300ms ease-out;
   }
 
   [data-slot="secondary-sidebar"] > * {
@@ -74,7 +73,6 @@
     overflow: hidden;
     background: var(--background);
     transition:
-      margin 300ms ease-out,
       border-radius 300ms ease-out,
       box-shadow 300ms ease-out;
   }
@@ -86,7 +84,12 @@
     transition:
       width 500ms cubic-bezier(0.22, 1, 0.36, 1),
       flex-basis 500ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 150ms ease-out;
+      opacity 150ms ease-out,
+      margin-block 300ms ease-out;
+  }
+
+  .main-content-panel {
+    transition: margin 300ms ease-out;
   }
 
   [data-slot="secondary-sidebar-layout"][data-collapsed]
@@ -250,6 +253,7 @@
   }
 
   [data-slot="primary-footer-user"] {
+    display: none;
     height: 0;
     box-sizing: border-box;
     overflow: hidden;
@@ -347,7 +351,7 @@
   }
 
   [data-slot="secondary-sidebar"] header {
-    row-gap: 0.5rem;
+    row-gap: 1rem;
   }
 
   [data-slot="secondary-header-search"] {
@@ -373,6 +377,7 @@
   }
 
   [data-slot="primary-footer-user"] {
+    display: block;
     height: 2rem;
     opacity: 1;
     filter: blur(0px);
@@ -406,10 +411,6 @@
     min-width: 400px;
   }
 
-  [data-slot="secondary-sidebar"] header {
-    row-gap: 0.75rem;
-  }
-
   [data-slot="main-content-header"] {
     display: flex;
   }
@@ -438,6 +439,7 @@
   }
 
   [data-slot="primary-footer-user"] {
+    display: none;
     height: 0;
     opacity: 0;
     filter: blur(2px);
@@ -470,19 +472,23 @@
     margin-inline-start: 0.5rem;
   }
 
-  [data-slot="secondary-sidebar"] {
+  /* Keep the viewport inset on the flex item so the inner 100%-sized
+     surface does not add its margin on top of the parent's height. */
+  .secondary-sidebar-panel {
     margin-block: 0.5rem;
   }
 
-  [data-slot="main-content"] {
+  .main-content-panel {
     margin: 0.5rem;
+  }
+
+  [data-slot="main-content"] {
     border-radius: var(--radius-xl);
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
   }
 
-  /* Account for the main content's 8px inset and center the grip within it. */
+  /* The main content and resize handle now share the same vertical bounds. */
   .secondary-sidebar-resize-grip {
-    top: calc(50% + 0.5rem);
     left: calc(100% + 0.5rem + 4px);
   }
 }
@@ -491,6 +497,7 @@
   [data-slot="primary-sidebar"],
   [data-slot="secondary-sidebar"],
   .secondary-sidebar-panel,
+  .main-content-panel,
   [data-slot="main-content"],
   [data-slot="secondary-header-search"],
   [data-slot="secondary-footer-controls"],
