@@ -48,6 +48,7 @@ const sessionSwipe = definePrimitive({
         show: (side) => api.showRow(key, side),
       }),
       attrs: (state, { key }) => ({
+        style: css({ "touch-action": "pan-y" }),
         "data-open": String(state.open?.key === key),
         "data-side":
           state.open?.key === key ? state.open.side : undefined,

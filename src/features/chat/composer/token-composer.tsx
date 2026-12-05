@@ -93,14 +93,14 @@ export function TokenComposer() {
         </TriggerMenuContent>
       </TriggerMenu>
 
-      <div className="mx-auto w-full max-w-lg py-6">
-        <form className="flex w-full flex-col rounded-2xl border border-input bg-background transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 motion-reduce:transition-none dark:bg-input/30">
+      <div className="mx-auto w-full max-w-lg p-2 bg-accent">
+        <form className="flex w-full flex-col bg-background">
           <TokenInputEditor
             aria-label="消息内容"
             placeholder="Write a message…"
-            className="min-h-20 w-full rounded-none border-0 bg-transparent px-2.5 py-2 outline-none focus-visible:outline-none"
+            className="min-h-20 w-full p-2"
           />
-          <div className="flex items-center gap-2 px-2 pb-2">
+          <div className="flex items-center gap-2 p-2">
             <Button type="submit" aria-label="Attach">
               <PlusIcon aria-hidden="true" />
             </Button>

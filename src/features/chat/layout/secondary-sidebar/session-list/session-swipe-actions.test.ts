@@ -80,3 +80,13 @@ test("a horizontal pointer drag opens the end actions", async () => {
     HTMLElement.prototype.getBoundingClientRect = originalRect
   }
 })
+
+test("the row leaves vertical scrolling and receives horizontal swipes", () => {
+  const view = mount(sessionSwipe, {}, markup)
+
+  try {
+    expect(view.part("row", "a")?.style.touchAction).toBe("pan-y")
+  } finally {
+    view.unmount()
+  }
+})
