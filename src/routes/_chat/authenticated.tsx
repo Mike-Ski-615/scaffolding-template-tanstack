@@ -1,4 +1,3 @@
-import { ChatLayout } from "#/features/chat/layout/chat-layout";
 import { getSession } from "#/lib/auth/auth.functions";
 import {
   createFileRoute,
@@ -6,7 +5,7 @@ import {
   redirect,
 } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/authenticated")({
+export const Route = createFileRoute("/_chat/authenticated")({
   beforeLoad: async () => {
     const session = await getSession();
 
@@ -20,9 +19,5 @@ export const Route = createFileRoute("/authenticated")({
 });
 
 function AuthenticatedPage() {
-  return (
-    <ChatLayout>
-      <Outlet />
-    </ChatLayout>
-  );
+  return <Outlet />;
 }

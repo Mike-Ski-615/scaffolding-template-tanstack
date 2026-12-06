@@ -5,6 +5,54 @@
 @import "./components/ui/button.module.css" layer(components);
 @import "./components/ui/input.module.css" layer(components);
 @import "./components/ui/avatar.module.css" layer(components);
+@import "./components/ui/menu.module.css" layer(components);
+
+::view-transition-group(token-composer) {
+  animation-duration: 550ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root),
+::view-transition-old(main-content) {
+  animation: fade-out 550ms ease-in both;
+}
+
+::view-transition-new(root),
+::view-transition-new(main-content) {
+  animation: fade-in 550ms ease-out both;
+}
+
+::view-transition-group(primary-sidebar),
+::view-transition-group(secondary-sidebar) {
+  animation-duration: 0s;
+}
+
+::view-transition-old(primary-sidebar),
+::view-transition-new(primary-sidebar),
+::view-transition-old(secondary-sidebar),
+::view-transition-new(secondary-sidebar) {
+  animation: none;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+  }
+}
 
 @custom-variant dark {
   &:where([data-color-scheme="dark"], [data-color-scheme="dark"] *) {
@@ -87,17 +135,16 @@
   --accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
 
   /* 3. 状态语义颜色 */
-  --success: light-dark(oklch(0.627 0.194 149.214),
-      oklch(0.723 0.191 149.579));
+  --success: light-dark(oklch(0.627 0.194 149.214), oklch(0.723 0.191 149.579));
 
-  --warning: light-dark(oklch(0.681 0.162 75.834),
-      oklch(0.795 0.184 86.047));
+  --warning: light-dark(oklch(0.681 0.162 75.834), oklch(0.795 0.184 86.047));
 
-  --info: light-dark(oklch(0.623 0.214 259.815),
-      oklch(0.707 0.165 254.624));
+  --info: light-dark(oklch(0.623 0.214 259.815), oklch(0.707 0.165 254.624));
 
-  --destructive: light-dark(oklch(0.577 0.245 27.325),
-      oklch(0.704 0.191 22.216));
+  --destructive: light-dark(
+    oklch(0.577 0.245 27.325),
+    oklch(0.704 0.191 22.216)
+  );
 
   /* 4. 边框和焦点 */
   --border: light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%));
@@ -113,10 +160,8 @@
   --sidebar-ring: light-dark(oklch(0.708 0 0), oklch(0.556 0 0));
 
   /* 6. 遮罩层 */
-  --overlay: light-dark(oklch(0 0 0 / 0.28),
-      oklch(0 0 0 / 0.56));
+  --overlay: light-dark(oklch(0 0 0 / 0.28), oklch(0 0 0 / 0.56));
 }
-
 
 @layer base {
   * {
@@ -165,10 +210,12 @@
 
 @supports (animation-timeline: scroll()) {
   .list {
-    mask: linear-gradient(#0000,
-        #000 var(--t),
-        #000 calc(100% - var(--b)),
-        #0000);
+    mask: linear-gradient(
+      #0000,
+      #000 var(--t),
+      #000 calc(100% - var(--b)),
+      #0000
+    );
 
     animation: edges linear both;
     animation-timeline: scroll(self);

@@ -1,58 +1,90 @@
+import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection";
+import type { ChatSession } from "#/features/chat/sessions/session-types";
 
-import { useState } from "react"
-
-import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection"
-import type { ChatSession } from "#/features/chat/sessions/session-types"
-
-import {
-  SessionSwipeContent,
-  SessionSwipeRow,
-} from "../session-swipe-parts"
-import DeleteSessionDialog from "./delete-session-dialog"
-import RenameSessionDialog from "./rename-session-dialog"
-import SessionRowActions from "./session-row-actions"
-import SessionContent from "./session-row-content"
+import { SessionSwipeContent, SessionSwipeRow } from "../session-swipe-parts";
+import DeleteSessionDialog from "./delete-session-dialog";
+import RenameSessionDialog from "./rename-session-dialog";
+import SessionRowActions from "./session-row-actions";
+import SessionContent from "./session-row-content";
 
 type SessionRowProps = {
-  onSessionAction: (id: string, action: SessionCollectionAction) => void
-  session: ChatSession
-}
+  onSessionAction: (id: string, action: SessionCollectionAction) => void;
+  selected: boolean;
+  session: ChatSession;
+};
 
 export default function SessionRow({
   onSessionAction,
+  selected,
   session,
 }: SessionRowProps) {
-  const [renameOpen, setRenameOpen] = useState(false)
-  const [deleteOpen, setDeleteOpen] = useState(false)
-  const startActionsId = `${session.id}-start-actions`
-  const endActionsId = `${session.id}-end-actions`
+  const startActionsId = `${session.id}-start-actions`;
+  const endActionsId = `${session.id}-end-actions`;
 
   const handleAction = (
     action: SessionCollectionAction,
-    close: () => boolean
+    close: () => boolean,
+    openRename: () => void,
+    openDelete: () => void,
   ) => {
     if (action.type === "rename") {
-      setRenameOpen(true)
-      close()
-      return
+      openRename();
+      close();
+      return;
     }
 
     if (action.type === "delete") {
-      setDeleteOpen(true)
-      close()
-      return
+      openDelete();
+      close();
+      return;
     }
 
-    onSessionAction(session.id, action)
-    close()
-  }
+    onSessionAction(session.id, action);
+    close();
+  };
+
+  const handleMenuAction = (
+    value: string,
+    close: () => boolean,
+    openRename: () => void,
+    openDelete: () => void,
+  ) => {
+    switch (value) {
+      case "rename":
+        handleAction(
+          { type: "rename", name: "" },
+          close,
+          openRename,
+          openDelete,
+        );
+        return;
+      case "archive":
+        handleAction({ type: "archive" }, close, openRename, openDelete);
+        return;
+      case "pin":
+        handleAction({ type: "toggle-pin" }, close, openRename, openDelete);
+        return;
+      case "delete":
+        handleAction({ type: "delete" }, close, openRename, openDelete);
+    }
+  };
 
   return (
     <SessionSwipeRow
       value={session.id}
       className="relative h-19 w-full overflow-clip bg-sidebar"
     >
-      {({ close, openSide }) => (
+      {({
+        close,
+        closeDelete,
+        closeRename,
+        deleteOpen,
+        openDelete,
+        openRename,
+        openSession,
+        openSide,
+        renameOpen,
+      }) => (
         <>
           <SessionSwipeContent
             value={session.id}
@@ -60,23 +92,29 @@ export default function SessionRow({
           >
             <SessionContent
               active={openSide !== null}
-              controlsId={
-                openSide === "end" ? endActionsId : startActionsId
+              controlsId={openSide === "end" ? endActionsId : startActionsId}
+              onClick={openSession}
+              onMenuAction={(value) =>
+                handleMenuAction(value, close, openRename, openDelete)
               }
+              onMenuOpen={close}
+              selected={selected}
               session={session}
             />
           </SessionSwipeContent>
 
           <SessionRowActions
             endActionsId={endActionsId}
-            onAction={(action) => handleAction(action, close)}
+            onAction={(action) =>
+              handleAction(action, close, openRename, openDelete)
+            }
             session={session}
             startActionsId={startActionsId}
           />
 
           <RenameSessionDialog
             open={renameOpen}
-            onOpenChange={setRenameOpen}
+            onOpenChange={(open) => (open ? openRename() : closeRename())}
             onRename={(name) =>
               onSessionAction(session.id, { type: "rename", name })
             }
@@ -84,14 +122,12 @@ export default function SessionRow({
           />
           <DeleteSessionDialog
             name={session.name}
-            onConfirm={() =>
-              onSessionAction(session.id, { type: "delete" })
-            }
-            onOpenChange={setDeleteOpen}
+            onConfirm={() => onSessionAction(session.id, { type: "delete" })}
+            onOpenChange={(open) => (open ? openDelete() : closeDelete())}
             open={deleteOpen}
           />
         </>
       )}
     </SessionSwipeRow>
-  )
+  );
 }

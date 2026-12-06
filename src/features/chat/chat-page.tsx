@@ -2,7 +2,10 @@ import { TokenComposer } from "./composer/token-composer"
 
 export default function ChatPage() {
   return (
-    <main className="grid min-h-full grid-cols-1 place-items-center p-4 md:p-6">
+    <main
+      className="grid min-h-full grid-cols-1 place-items-center p-4 md:p-6"
+      data-panel="main"
+    >
       <div className="w-full max-w-lg">
         <h1 className="mb-6 text-center text-2xl leading-8 font-semibold text-balance">
           我们从哪里开始呢？

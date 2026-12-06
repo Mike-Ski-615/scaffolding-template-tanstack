@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import { cn } from "cn"
+import { cn } from "cn";
 
-import { SecondarySidebarDivider } from "./secondary-sidebar-parts"
+import { SecondarySidebarDivider } from "./secondary-sidebar-parts";
 
 export default function SecondarySidebarHandle({
   className,
 }: {
-  className?: string
+  className?: string;
 }) {
   return (
     <SecondarySidebarDivider
@@ -19,7 +19,7 @@ export default function SecondarySidebarHandle({
           "data-[hovering]:bg-transparent data-[hovering]:[box-shadow:none] " +
           "data-[dragging]:bg-transparent data-[dragging]:[box-shadow:none] " +
           "pointer-coarse:before:-inset-x-3 md:block",
-        className
+        className,
       )}
     >
       <span
@@ -38,5 +38,5 @@ export default function SecondarySidebarHandle({
         }
       />
     </SecondarySidebarDivider>
-  )
+  );
 }

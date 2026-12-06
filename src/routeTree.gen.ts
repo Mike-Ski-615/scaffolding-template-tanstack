@@ -10,16 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChatRouteImport } from './routes/_chat'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedRouteImport } from './routes/authenticated'
+import { Route as ChatAuthenticatedRouteImport } from './routes/_chat/authenticated'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as AuthRegisterRouteImport } from './routes/auth/register'
-import { Route as AuthenticatedIndexRouteImport } from './routes/authenticated/index'
+import { Route as ChatAuthenticatedIndexRouteImport } from './routes/_chat/authenticated/index'
+import { Route as ChatAuthenticatedArchiveRouteImport } from './routes/_chat/authenticated/archive'
+import { Route as ChatAuthenticatedLibraryRouteImport } from './routes/_chat/authenticated/library'
+import { Route as ChatAuthenticatedPluginsRouteImport } from './routes/_chat/authenticated/plugins'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ChatAuthenticatedSessionIdRouteImport } from './routes/_chat/authenticated/session/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/_chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -27,10 +36,10 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRoute = AuthenticatedRouteImport.update({
+const ChatAuthenticatedRoute = ChatAuthenticatedRouteImport.update({
   id: '/authenticated',
   path: '/authenticated',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ChatRoute,
 } as any)
 const AuthLoginRoute = AuthLoginRouteImport.update({
   id: '/login',
@@ -42,43 +51,80 @@ const AuthRegisterRoute = AuthRegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => AuthRoute,
 } as any)
-const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
+const ChatAuthenticatedIndexRoute = ChatAuthenticatedIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AuthenticatedRoute,
+  getParentRoute: () => ChatAuthenticatedRoute,
 } as any)
+const ChatAuthenticatedArchiveRoute =
+  ChatAuthenticatedArchiveRouteImport.update({
+    id: '/archive',
+    path: '/archive',
+    getParentRoute: () => ChatAuthenticatedRoute,
+  } as any)
+const ChatAuthenticatedLibraryRoute =
+  ChatAuthenticatedLibraryRouteImport.update({
+    id: '/library',
+    path: '/library',
+    getParentRoute: () => ChatAuthenticatedRoute,
+  } as any)
+const ChatAuthenticatedPluginsRoute =
+  ChatAuthenticatedPluginsRouteImport.update({
+    id: '/plugins',
+    path: '/plugins',
+    getParentRoute: () => ChatAuthenticatedRoute,
+  } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChatAuthenticatedSessionIdRoute =
+  ChatAuthenticatedSessionIdRouteImport.update({
+    id: '/session/$id',
+    path: '/session/$id',
+    getParentRoute: () => ChatAuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteWithChildren
-  '/authenticated': typeof AuthenticatedRouteWithChildren
+  '/authenticated': typeof ChatAuthenticatedRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
-  '/authenticated/': typeof AuthenticatedIndexRoute
+  '/authenticated/archive': typeof ChatAuthenticatedArchiveRoute
+  '/authenticated/library': typeof ChatAuthenticatedLibraryRoute
+  '/authenticated/plugins': typeof ChatAuthenticatedPluginsRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/authenticated/': typeof ChatAuthenticatedIndexRoute
+  '/authenticated/session/$id': typeof ChatAuthenticatedSessionIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
-  '/authenticated': typeof AuthenticatedIndexRoute
+  '/authenticated/archive': typeof ChatAuthenticatedArchiveRoute
+  '/authenticated/library': typeof ChatAuthenticatedLibraryRoute
+  '/authenticated/plugins': typeof ChatAuthenticatedPluginsRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/authenticated': typeof ChatAuthenticatedIndexRoute
+  '/authenticated/session/$id': typeof ChatAuthenticatedSessionIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_chat': typeof ChatRouteWithChildren
   '/auth': typeof AuthRouteWithChildren
-  '/authenticated': typeof AuthenticatedRouteWithChildren
+  '/_chat/authenticated': typeof ChatAuthenticatedRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
-  '/authenticated/': typeof AuthenticatedIndexRoute
+  '/_chat/authenticated/archive': typeof ChatAuthenticatedArchiveRoute
+  '/_chat/authenticated/library': typeof ChatAuthenticatedLibraryRoute
+  '/_chat/authenticated/plugins': typeof ChatAuthenticatedPluginsRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_chat/authenticated/': typeof ChatAuthenticatedIndexRoute
+  '/_chat/authenticated/session/$id': typeof ChatAuthenticatedSessionIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -88,31 +134,44 @@ export interface FileRouteTypes {
     | '/authenticated'
     | '/auth/login'
     | '/auth/register'
-    | '/authenticated/'
+    | '/authenticated/archive'
+    | '/authenticated/library'
+    | '/authenticated/plugins'
     | '/api/auth/$'
+    | '/authenticated/'
+    | '/authenticated/session/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/auth/login'
     | '/auth/register'
-    | '/authenticated'
+    | '/authenticated/archive'
+    | '/authenticated/library'
+    | '/authenticated/plugins'
     | '/api/auth/$'
+    | '/authenticated'
+    | '/authenticated/session/$id'
   id:
     | '__root__'
     | '/'
+    | '/_chat'
     | '/auth'
-    | '/authenticated'
+    | '/_chat/authenticated'
     | '/auth/login'
     | '/auth/register'
-    | '/authenticated/'
+    | '/_chat/authenticated/archive'
+    | '/_chat/authenticated/library'
+    | '/_chat/authenticated/plugins'
     | '/api/auth/$'
+    | '/_chat/authenticated/'
+    | '/_chat/authenticated/session/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChatRoute: typeof ChatRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
-  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -125,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_chat': {
+      id: '/_chat'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -132,12 +198,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/authenticated': {
-      id: '/authenticated'
+    '/_chat/authenticated': {
+      id: '/_chat/authenticated'
       path: '/authenticated'
       fullPath: '/authenticated'
-      preLoaderRoute: typeof AuthenticatedRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ChatAuthenticatedRouteImport
+      parentRoute: typeof ChatRoute
     }
     '/auth/login': {
       id: '/auth/login'
@@ -153,12 +219,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRegisterRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/authenticated/': {
-      id: '/authenticated/'
+    '/_chat/authenticated/': {
+      id: '/_chat/authenticated/'
       path: '/'
       fullPath: '/authenticated/'
-      preLoaderRoute: typeof AuthenticatedIndexRouteImport
-      parentRoute: typeof AuthenticatedRoute
+      preLoaderRoute: typeof ChatAuthenticatedIndexRouteImport
+      parentRoute: typeof ChatAuthenticatedRoute
+    }
+    '/_chat/authenticated/archive': {
+      id: '/_chat/authenticated/archive'
+      path: '/archive'
+      fullPath: '/authenticated/archive'
+      preLoaderRoute: typeof ChatAuthenticatedArchiveRouteImport
+      parentRoute: typeof ChatAuthenticatedRoute
+    }
+    '/_chat/authenticated/library': {
+      id: '/_chat/authenticated/library'
+      path: '/library'
+      fullPath: '/authenticated/library'
+      preLoaderRoute: typeof ChatAuthenticatedLibraryRouteImport
+      parentRoute: typeof ChatAuthenticatedRoute
+    }
+    '/_chat/authenticated/plugins': {
+      id: '/_chat/authenticated/plugins'
+      path: '/plugins'
+      fullPath: '/authenticated/plugins'
+      preLoaderRoute: typeof ChatAuthenticatedPluginsRouteImport
+      parentRoute: typeof ChatAuthenticatedRoute
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -167,8 +254,44 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_chat/authenticated/session/$id': {
+      id: '/_chat/authenticated/session/$id'
+      path: '/session/$id'
+      fullPath: '/authenticated/session/$id'
+      preLoaderRoute: typeof ChatAuthenticatedSessionIdRouteImport
+      parentRoute: typeof ChatAuthenticatedRoute
+    }
   }
 }
+
+interface ChatAuthenticatedRouteChildren {
+  ChatAuthenticatedArchiveRoute: typeof ChatAuthenticatedArchiveRoute
+  ChatAuthenticatedLibraryRoute: typeof ChatAuthenticatedLibraryRoute
+  ChatAuthenticatedPluginsRoute: typeof ChatAuthenticatedPluginsRoute
+  ChatAuthenticatedIndexRoute: typeof ChatAuthenticatedIndexRoute
+  ChatAuthenticatedSessionIdRoute: typeof ChatAuthenticatedSessionIdRoute
+}
+
+const ChatAuthenticatedRouteChildren: ChatAuthenticatedRouteChildren = {
+  ChatAuthenticatedArchiveRoute: ChatAuthenticatedArchiveRoute,
+  ChatAuthenticatedLibraryRoute: ChatAuthenticatedLibraryRoute,
+  ChatAuthenticatedPluginsRoute: ChatAuthenticatedPluginsRoute,
+  ChatAuthenticatedIndexRoute: ChatAuthenticatedIndexRoute,
+  ChatAuthenticatedSessionIdRoute: ChatAuthenticatedSessionIdRoute,
+}
+
+const ChatAuthenticatedRouteWithChildren =
+  ChatAuthenticatedRoute._addFileChildren(ChatAuthenticatedRouteChildren)
+
+interface ChatRouteChildren {
+  ChatAuthenticatedRoute: typeof ChatAuthenticatedRouteWithChildren
+}
+
+const ChatRouteChildren: ChatRouteChildren = {
+  ChatAuthenticatedRoute: ChatAuthenticatedRouteWithChildren,
+}
+
+const ChatRouteWithChildren = ChatRoute._addFileChildren(ChatRouteChildren)
 
 interface AuthRouteChildren {
   AuthLoginRoute: typeof AuthLoginRoute
@@ -182,22 +305,10 @@ const AuthRouteChildren: AuthRouteChildren = {
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
-interface AuthenticatedRouteChildren {
-  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
-}
-
-const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
-  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
-}
-
-const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
-  AuthenticatedRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChatRoute: ChatRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
-  AuthenticatedRoute: AuthenticatedRouteWithChildren,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

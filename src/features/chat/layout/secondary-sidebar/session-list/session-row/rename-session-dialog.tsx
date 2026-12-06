@@ -1,5 +1,4 @@
-
-import * as React from "react";
+import type { FormEvent } from "react";
 
 import type { ChatSession } from "#/features/chat/sessions/session-types";
 
@@ -27,18 +26,12 @@ export default function RenameSessionDialog({
   open,
   session,
 }: RenameSessionDialogProps) {
-  const [name, setName] = React.useState(session.name);
-
-  React.useEffect(() => {
-    if (open) {
-      setName(session.name);
-    }
-  }, [open, session.name]);
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const nextName = name.trim();
+    const nextName = String(
+      new FormData(event.currentTarget).get("name") ?? "",
+    ).trim();
 
     if (!nextName) {
       return;
@@ -60,7 +53,7 @@ export default function RenameSessionDialog({
         <form className="grid gap-4" onSubmit={handleSubmit}>
           <Field>
             <FieldLabel>会话名称</FieldLabel>
-            <Input value={name} autoFocus onValueChange={setName} />
+            <Input autoFocus defaultValue={session.name} name="name" required />
           </Field>
 
           <div className="flex justify-end gap-2">
@@ -73,10 +66,12 @@ export default function RenameSessionDialog({
               取消
             </Button>
             <Button
-              type="submit"
+              type="button"
               data-size="sm"
               data-variant="default"
-              disabled={!name.trim()}
+              onClick={(event) =>
+                event.currentTarget.closest("form")?.requestSubmit()
+              }
             >
               保存
             </Button>

@@ -68,8 +68,16 @@ token tables and examples.
 ## Routing
 
 TanStack route files should remain small. Authentication checks belong in
-`beforeLoad`; page assembly may render a feature layout. Generated
-`src/routeTree.gen.ts` is not edited manually.
+`beforeLoad`; page assembly may render a feature layout.
+
+Persistent authenticated chrome lives in the pathless `_chat` layout route.
+The `_chat` segment does not appear in the URL, so its `ChatLayout` survives
+navigation between `/authenticated` and
+`/authenticated/session/$id`. Feature pages mark their outlet with
+`data-panel="main"` or `data-panel="session"`; Tailwind `:has()` variants use
+those markers to choose the mobile panel while desktop keeps the full layout.
+
+Generated `src/routeTree.gen.ts` is not edited manually.
 
 ## Imports
 

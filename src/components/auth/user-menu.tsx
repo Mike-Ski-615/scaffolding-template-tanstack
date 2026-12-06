@@ -22,7 +22,7 @@ type UserMenuContentProps = {
 
 function UserMenuIdentity({ user }: { user: User }) {
   return (
-    <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+    <div className="flex items-center gap-2 text-left text-sm">
       <UserAvatar user={user} />
       <div className="grid flex-1 gap-0.5 text-left text-sm leading-5">
         <span className="truncate text-sm leading-5 font-semibold text-foreground">

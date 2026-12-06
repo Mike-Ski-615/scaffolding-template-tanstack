@@ -1,59 +1,78 @@
+import type { ReactNode } from "react";
+import { useMatchRoute, useNavigate, useParams } from "@tanstack/react-router";
 
-import { useState, type ReactNode } from "react"
-
-import { chatNavigationItems } from "#/features/chat/navigation/navigation-fixtures"
-import type { ChatNavItem } from "#/features/chat/navigation/navigation-types"
+import { chatNavigationItems } from "#/features/chat/navigation/navigation-fixtures";
 import {
   useSessionCollection,
   type SessionCollectionAction,
-} from "#/features/chat/sessions/session-collection"
-import { sessionFixtures } from "#/features/chat/sessions/session-fixtures"
-import type { ChatSession } from "#/features/chat/sessions/session-types"
+} from "#/features/chat/sessions/session-collection";
+import { sessionFixtures } from "#/features/chat/sessions/session-fixtures";
+import type { ChatSession } from "#/features/chat/sessions/session-types";
 
-import MainContent from "./main-content/main-content"
-import PrimarySidebar from "./primary-sidebar/primary-sidebar"
-import SecondarySidebar from "./secondary-sidebar/secondary-sidebar"
-import SecondarySidebarHandle from "./secondary-sidebar/secondary-sidebar-handle"
-import { SecondarySidebarLayout } from "./secondary-sidebar/secondary-sidebar-parts"
-import { SecondarySidebarProvider } from "./secondary-sidebar/secondary-sidebar-provider"
-import { useSecondarySidebarController } from "./secondary-sidebar/use-secondary-sidebar-controller"
+import MainContent from "./main-content/main-content";
+import PrimarySidebar from "./primary-sidebar/primary-sidebar";
+import SecondarySidebar from "./secondary-sidebar/secondary-sidebar";
+import SecondarySidebarHandle from "./secondary-sidebar/secondary-sidebar-handle";
+import { SecondarySidebarLayout } from "./secondary-sidebar/secondary-sidebar-parts";
+import { SecondarySidebarProvider } from "./secondary-sidebar/secondary-sidebar-provider";
+import { useSecondarySidebarController } from "./secondary-sidebar/use-secondary-sidebar-controller";
 
 export function ChatLayout({ children }: { children: ReactNode }) {
-  const [activeItem, setActiveItem] = useState(chatNavigationItems[0])
-  const { applySessionAction, sessions } = useSessionCollection(sessionFixtures)
-
-  const handleNavItemSelect = (item: ChatNavItem) => {
-    setActiveItem(item)
-  }
+  const { applySessionAction, sessions } =
+    useSessionCollection(sessionFixtures);
 
   return (
     <SecondarySidebarProvider>
       <ChatLayoutContent
-        activeItem={activeItem}
         onSessionAction={applySessionAction}
-        onSelect={handleNavItemSelect}
         sessions={sessions}
       >
         {children}
       </ChatLayoutContent>
     </SecondarySidebarProvider>
-  )
+  );
 }
 
 function ChatLayoutContent({
-  activeItem,
   children,
   onSessionAction,
-  onSelect,
   sessions,
 }: {
-  activeItem: ChatNavItem
-  children: ReactNode
-  onSessionAction: (id: string, action: SessionCollectionAction) => void
-  onSelect: (item: ChatNavItem) => void
-  sessions: ChatSession[]
+  children: ReactNode;
+  onSessionAction: (id: string, action: SessionCollectionAction) => void;
+  sessions: ChatSession[];
 }) {
-  const { setWidth, width } = useSecondarySidebarController()
+  const { setWidth, width } = useSecondarySidebarController();
+  const navigate = useNavigate();
+  const params = useParams({ strict: false });
+  const matchRoute = useMatchRoute();
+  const activeItem =
+    chatNavigationItems
+      .filter((item) => item.id !== "conversations")
+      .find((item) => matchRoute({ to: item.to, fuzzy: true })) ??
+    chatNavigationItems[0];
+  const isSessionRoute = Boolean(
+    params.id &&
+    matchRoute({
+      to: "/authenticated/session/$id",
+      params: { id: params.id },
+    }),
+  );
+
+  const openSession = (id: string) => {
+    void navigate({
+      to: "/authenticated/session/$id",
+      params: { id },
+      viewTransition: true,
+    });
+  };
+
+  const openHome = () => {
+    void navigate({
+      to: "/authenticated",
+      viewTransition: isSessionRoute,
+    });
+  };
 
   return (
     <div
@@ -63,7 +82,11 @@ function ChatLayoutContent({
       data-has-sessions={sessions.length > 0 ? "true" : "false"}
       data-slot="sidebar-wrapper"
     >
-      <PrimarySidebar activeItem={activeItem} onSelect={onSelect} />
+      <PrimarySidebar
+        activeItem={activeItem}
+        onOpenHome={openHome}
+        viewTransitionToHome={isSessionRoute}
+      />
 
       <SecondarySidebarLayout
         aria-label="二级侧边栏与主内容"
@@ -74,7 +97,8 @@ function ChatLayoutContent({
         <SecondarySidebar
           activeItem={activeItem}
           onSessionAction={onSessionAction}
-          onSelect={onSelect}
+          onOpenSession={openSession}
+          selectedId={params.id}
           sessions={sessions}
         />
 
@@ -83,5 +107,5 @@ function ChatLayoutContent({
         <MainContent>{children}</MainContent>
       </SecondarySidebarLayout>
     </div>
-  )
+  );
 }

@@ -1,23 +1,24 @@
+import type { ChatNavItem } from "#/features/chat/navigation/navigation-types";
+import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection";
+import type { ChatSession } from "#/features/chat/sessions/session-types";
 
-import type { ChatNavItem } from "#/features/chat/navigation/navigation-types"
-import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection"
-import type { ChatSession } from "#/features/chat/sessions/session-types"
-
-import SecondarySidebarFooter from "./footer/secondary-sidebar-footer"
-import SecondarySidebarHeader from "./secondary-sidebar-header"
-import SessionList from "./session-list/session-list"
+import SecondarySidebarFooter from "./footer/secondary-sidebar-footer";
+import SecondarySidebarHeader from "./secondary-sidebar-header";
+import SessionList from "./session-list/session-list";
 
 export type SecondarySidebarProps = {
-  activeItem: ChatNavItem
-  onSessionAction: (id: string, action: SessionCollectionAction) => void
-  onSelect: (item: ChatNavItem) => void
-  sessions: ChatSession[]
-}
+  activeItem: ChatNavItem;
+  onSessionAction: (id: string, action: SessionCollectionAction) => void;
+  onOpenSession: (id: string) => void;
+  selectedId?: string;
+  sessions: ChatSession[];
+};
 
 export default function SecondarySidebar({
   activeItem,
   onSessionAction,
-  onSelect,
+  onOpenSession,
+  selectedId,
   sessions,
 }: SecondarySidebarProps) {
   return (
@@ -31,19 +32,26 @@ export default function SecondarySidebar({
         "md:group-data-collapsed/secondary-sidebar-layout:opacity-0 " +
         "group-data-dragging/secondary-sidebar-layout:transition-none " +
         "max-md:filter-none! max-md:transform-none! " +
-        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:w-full " +
-        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:basis-full " +
-        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:visible " +
-        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:pointer-events-auto " +
-        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:opacity-100 " +
-        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:[transition:width_500ms_cubic-bezier(0.22,1,0.36,1),flex-basis_500ms_cubic-bezier(0.22,1,0.36,1),opacity_150ms_ease-out,visibility_0s_linear_0s] " +
+        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:group-has-data-[panel=main]/sidebar-wrapper:w-full " +
+        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:group-has-data-[panel=main]/sidebar-wrapper:basis-full " +
+        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:group-has-data-[panel=main]/sidebar-wrapper:visible " +
+        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:group-has-data-[panel=main]/sidebar-wrapper:pointer-events-auto " +
+        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:group-has-data-[panel=main]/sidebar-wrapper:opacity-100 " +
+        "max-md:group-data-[has-sessions=true]/sidebar-wrapper:group-has-data-[panel=main]/sidebar-wrapper:[transition:width_500ms_cubic-bezier(0.22,1,0.36,1),flex-basis_500ms_cubic-bezier(0.22,1,0.36,1),opacity_150ms_ease-out,visibility_0s_linear_0s] " +
         "max-md:group-data-[has-sessions=false]/sidebar-wrapper:w-0 " +
         "max-md:group-data-[has-sessions=false]/sidebar-wrapper:basis-0 " +
         "max-md:group-data-[has-sessions=false]/sidebar-wrapper:invisible " +
         "max-md:group-data-[has-sessions=false]/sidebar-wrapper:pointer-events-none " +
         "max-md:group-data-[has-sessions=false]/sidebar-wrapper:[transition:width_500ms_cubic-bezier(0.22,1,0.36,1),flex-basis_500ms_cubic-bezier(0.22,1,0.36,1),opacity_150ms_ease-out,visibility_0s_linear_500ms] " +
-        "motion-reduce:transition-none! xl:my-2"
+        "max-md:group-has-data-[panel=session]/sidebar-wrapper:w-0 " +
+        "max-md:group-has-data-[panel=session]/sidebar-wrapper:basis-0 " +
+        "max-md:group-has-data-[panel=session]/sidebar-wrapper:invisible " +
+        "max-md:group-has-data-[panel=session]/sidebar-wrapper:pointer-events-none " +
+        "max-md:group-has-data-[panel=session]/sidebar-wrapper:[transition:width_500ms_cubic-bezier(0.22,1,0.36,1),flex-basis_500ms_cubic-bezier(0.22,1,0.36,1),opacity_150ms_ease-out,visibility_0s_linear_500ms] " +
+        "motion-reduce:transition-none! xl:my-2" +
+        " [view-transition-name:secondary-sidebar]"
       }
+      data-panel="list"
       data-slot="secondary-sidebar"
     >
       <SecondarySidebarHeader activeItem={activeItem} />
@@ -62,14 +70,13 @@ export default function SecondarySidebar({
       {sessions.length > 0 && (
         <SessionList
           onSessionAction={onSessionAction}
+          onOpenSession={onOpenSession}
+          selectedId={selectedId}
           sessions={sessions}
         />
       )}
 
-      <SecondarySidebarFooter
-        activeItem={activeItem}
-        onSelect={onSelect}
-      />
+      <SecondarySidebarFooter activeItem={activeItem} />
     </aside>
-  )
+  );
 }

@@ -1,4 +1,3 @@
-
 import { Link } from "@tanstack/react-router";
 import { Command } from "lucide-react";
 
@@ -11,12 +10,14 @@ import PrimarySidebarFooter from "./primary-sidebar-footer";
 
 export type PrimarySidebarProps = {
   activeItem: ChatNavItem;
-  onSelect: (item: ChatNavItem) => void;
+  onOpenHome: () => void;
+  viewTransitionToHome: boolean;
 };
 
 export default function PrimarySidebar({
   activeItem,
-  onSelect,
+  onOpenHome,
+  viewTransitionToHome,
 }: PrimarySidebarProps) {
   const { openSidebar } = useSecondarySidebarController();
 
@@ -29,7 +30,8 @@ export default function PrimarySidebar({
         "[transition:width_250ms_cubic-bezier(0.4,0,1,1),flex-basis_250ms_cubic-bezier(0.4,0,1,1),opacity_150ms_ease-out,filter_150ms_ease-out,margin-block_300ms_ease-out,margin-inline-start_300ms_ease-out,visibility_0s_linear_250ms] " +
         "sm:w-12 sm:basis-12 sm:opacity-100 sm:blur-[0px] sm:visible sm:pointer-events-auto " +
         "sm:[transition:width_300ms_cubic-bezier(0.22,1,0.36,1),flex-basis_300ms_cubic-bezier(0.22,1,0.36,1),opacity_200ms_ease-out,filter_200ms_ease-out,margin-block_300ms_ease-out,margin-inline-start_300ms_ease-out,visibility_0s_linear_0s] " +
-        "motion-reduce:transition-none! xl:my-2 xl:ms-2"
+        "motion-reduce:transition-none! xl:my-2 xl:ms-2" +
+        " [view-transition-name:primary-sidebar]"
       }
       data-slot="primary-sidebar"
     >
@@ -38,7 +40,7 @@ export default function PrimarySidebar({
           aria-label="聊天首页"
           data-icon="true"
           data-variant="ghost"
-          render={<Link to="/authenticated" />}
+          onClick={onOpenHome}
         >
           <Command aria-hidden="true" />
         </Button>
@@ -60,10 +62,15 @@ export default function PrimarySidebar({
                   data-icon="true"
                   data-selected={isActive ? "" : undefined}
                   data-variant="ghost"
-                  onClick={() => {
-                    openSidebar();
-                    onSelect(item);
-                  }}
+                  onClick={openSidebar}
+                  render={
+                    <Link
+                      to={item.to}
+                      viewTransition={
+                        item.id === "conversations" && viewTransitionToHome
+                      }
+                    />
+                  }
                 >
                   <item.icon aria-hidden="true" />
                 </Button>

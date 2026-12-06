@@ -1,4 +1,3 @@
-
 import accountButtonStyles from "#/components/auth/account-button.module.css";
 import UserMenuButton from "#/components/auth/user-menu-button";
 import { authClient } from "#/lib/auth/auth-client";
@@ -39,20 +38,14 @@ function SecondaryFooterUser() {
   }
 
   return (
-    <UserMenuButton
-      dataName="secondary-footer-user"
-      full
-      user={session.user}
-    />
+    <UserMenuButton dataName="secondary-footer-user" full user={session.user} />
   );
 }
 
 export default function SecondarySidebarFooter({
   activeItem,
-  onSelect,
 }: {
   activeItem: ChatNavItem;
-  onSelect: (item: ChatNavItem) => void;
 }) {
   return (
     <footer
@@ -69,7 +62,7 @@ export default function SecondarySidebarFooter({
         data-slot="secondary-footer-controls"
       >
         <SecondarySidebarSearch className="min-w-0 flex-1" />
-        <MobileNavigation activeItem={activeItem} onSelect={onSelect} />
+        <MobileNavigation activeItem={activeItem} />
       </div>
       <SecondaryFooterUser />
     </footer>

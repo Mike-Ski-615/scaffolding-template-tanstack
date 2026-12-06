@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { createParts } from "@ui-sdk/react/primitive"
+import { createParts } from "@ui-sdk/react/primitive";
 
-import { sessionSwipe } from "./session-swipe-actions"
+import { sessionSwipe } from "./session-swipe-actions";
 
 const {
   Actions: SessionSwipeActions,
@@ -14,11 +14,11 @@ const {
   content: "div",
   root: "ul",
   row: "li",
-})
+});
 
 export {
   SessionSwipeActions,
   SessionSwipeContent,
   SessionSwipeList,
   SessionSwipeRow,
-}
+};

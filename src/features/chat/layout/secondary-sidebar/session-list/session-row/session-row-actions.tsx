@@ -1,18 +1,17 @@
+import { Archive, Pencil, Pin, Trash2 } from "lucide-react";
 
-import { Archive, Pencil, Pin, Trash2 } from "lucide-react"
+import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection";
+import type { ChatSession } from "#/features/chat/sessions/session-types";
 
-import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection"
-import type { ChatSession } from "#/features/chat/sessions/session-types"
-
-import { SessionSwipeActions } from "../session-swipe-parts"
-import SessionActionButton from "./session-row-action-button"
+import { SessionSwipeActions } from "../session-swipe-parts";
+import SessionActionButton from "./session-row-action-button";
 
 type SessionRowActionsProps = {
-  endActionsId: string
-  onAction: (action: SessionCollectionAction) => void
-  session: ChatSession
-  startActionsId: string
-}
+  endActionsId: string;
+  onAction: (action: SessionCollectionAction) => void;
+  session: ChatSession;
+  startActionsId: string;
+};
 
 export default function SessionRowActions({
   endActionsId,
@@ -62,5 +61,5 @@ export default function SessionRowActions({
         />
       </SessionSwipeActions>
     </>
-  )
+  );
 }

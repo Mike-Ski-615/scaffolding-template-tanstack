@@ -1,4 +1,3 @@
-
 import {
   Menu,
   MenuContent,
@@ -21,7 +20,6 @@ import { CheckIcon, EllipsisIcon, LogOutIcon } from "lucide-react";
 type MobileNavigationProps = {
   activeItem: ChatNavItem;
   className?: string;
-  onSelect: (item: ChatNavItem) => void;
 };
 
 function MobileNavIdentity({
@@ -65,7 +63,6 @@ function MobileNavIdentity({
 export default function MobileNavigation({
   activeItem,
   className,
-  onSelect,
 }: MobileNavigationProps) {
   const { data: session, isPending, error } = authClient.useSession();
   const navigate = useNavigate();
@@ -86,7 +83,7 @@ export default function MobileNavigation({
     const item = chatNavigationItems.find((item) => item.id === value);
 
     if (item) {
-      onSelect(item);
+      void navigate({ to: item.to });
     }
   };
 

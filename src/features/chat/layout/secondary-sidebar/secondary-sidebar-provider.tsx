@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   createContext,
@@ -7,25 +7,25 @@ import {
   type Dispatch,
   type ReactNode,
   type SetStateAction,
-} from "react"
+} from "react";
 
-import { SECONDARY_SIDEBAR_OPEN_WIDTH } from "./secondary-sidebar-primitive"
+import { SECONDARY_SIDEBAR_OPEN_WIDTH } from "./secondary-sidebar-primitive";
 
 type SecondarySidebarContextValue = {
-  open: boolean
-  setWidth: Dispatch<SetStateAction<number>>
-  width: number
-}
+  open: boolean;
+  setWidth: Dispatch<SetStateAction<number>>;
+  width: number;
+};
 
 const SecondarySidebarContext =
-  createContext<SecondarySidebarContextValue | null>(null)
+  createContext<SecondarySidebarContextValue | null>(null);
 
 export function SecondarySidebarProvider({
   children,
 }: {
-  children: ReactNode
+  children: ReactNode;
 }) {
-  const [width, setWidth] = useState(SECONDARY_SIDEBAR_OPEN_WIDTH)
+  const [width, setWidth] = useState(SECONDARY_SIDEBAR_OPEN_WIDTH);
 
   return (
     <SecondarySidebarContext.Provider
@@ -37,15 +37,17 @@ export function SecondarySidebarProvider({
     >
       {children}
     </SecondarySidebarContext.Provider>
-  )
+  );
 }
 
 export function useSecondarySidebarContext() {
-  const context = useContext(SecondarySidebarContext)
+  const context = useContext(SecondarySidebarContext);
 
   if (!context) {
-    throw new Error("useSecondarySidebarContext 必须在二级侧栏 Provider 内使用。")
+    throw new Error(
+      "useSecondarySidebarContext 必须在二级侧栏 Provider 内使用。",
+    );
   }
 
-  return context
+  return context;
 }

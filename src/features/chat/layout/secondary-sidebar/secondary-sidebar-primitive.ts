@@ -6,32 +6,32 @@ import {
   dragThreshold,
   isRTL,
   type ChangeDetails,
-} from "@ui-sdk/core"
-import { scrubTo } from "@ui-sdk/core/number"
+} from "@ui-sdk/core";
+import { scrubTo } from "@ui-sdk/core/number";
 
 import {
   SECONDARY_SIDEBAR_BLUR_PX,
   SECONDARY_SIDEBAR_DEFAULT_WIDTH,
   SECONDARY_SIDEBAR_SHIFT_PX,
-} from "./secondary-sidebar-config"
+} from "./secondary-sidebar-config";
 
-type SecondarySidebarReason = "drag" | "keyboard"
+type SecondarySidebarReason = "drag" | "keyboard";
 
 type SecondarySidebarOptions = {
-  width?: number
+  width?: number;
   onWidthChange?: (
     width: number,
-    details: ChangeDetails<SecondarySidebarReason>
-  ) => void
-}
+    details: ChangeDetails<SecondarySidebarReason>,
+  ) => void;
+};
 
 type SecondarySidebarState = {
-  width: number
-  draft: number | null
-  landing: number | null
-}
+  width: number;
+  draft: number | null;
+  landing: number | null;
+};
 
-const openWidth = Number.parseInt(SECONDARY_SIDEBAR_DEFAULT_WIDTH, 10)
+const openWidth = Number.parseInt(SECONDARY_SIDEBAR_DEFAULT_WIDTH, 10);
 const collapseRange = {
   min: 0,
   max: openWidth,
@@ -40,14 +40,14 @@ const collapseRange = {
     points: [0, openWidth],
     threshold: openWidth / 2,
   },
-}
+};
 
 function widthAt(pointer: number) {
   if (pointer >= openWidth) {
-    return { value: openWidth, point: undefined }
+    return { value: openWidth, point: undefined };
   }
 
-  return scrubTo(pointer, collapseRange, { ease: true })
+  return scrubTo(pointer, collapseRange, { ease: true });
 }
 
 const secondarySidebarLayout = definePrimitive({
@@ -65,113 +65,112 @@ const secondarySidebarLayout = definePrimitive({
   sync: (options) =>
     options.width === undefined ? {} : { width: options.width },
   api: (context) => {
-    const change = createChange(context)
+    const change = createChange(context);
     const resize = (
       width: number,
       reason: SecondarySidebarReason,
-      event?: Event
+      event?: Event,
     ) => {
-      change("width", width === 0 ? 0 : openWidth, { reason, event })
-    }
+      change("width", width === 0 ? 0 : openWidth, { reason, event });
+    };
     const collapse = (event?: Event) => {
       if (context.store.get().width === 0) {
-        return false
+        return false;
       }
 
-      resize(0, "keyboard", event)
-      return true
-    }
+      resize(0, "keyboard", event);
+      return true;
+    };
     const open = (event?: Event) => {
       if (context.store.get().width !== 0) {
-        return false
+        return false;
       }
 
-      resize(openWidth, "keyboard", event)
-      return true
-    }
+      resize(openWidth, "keyboard", event);
+      return true;
+    };
     const toggle = (event?: Event) => {
       if (context.store.get().width === 0) {
-        resize(openWidth, "keyboard", event)
-        return true
+        resize(openWidth, "keyboard", event);
+        return true;
       }
 
-      resize(0, "keyboard", event)
-      return true
-    }
-    let stop: (() => void) | undefined
+      resize(0, "keyboard", event);
+      return true;
+    };
+    let stop: (() => void) | undefined;
 
-    context.onDestroy(() => stop?.())
+    context.onDestroy(() => stop?.());
 
     return {
       collapse,
       open,
       toggle,
       keydown(event: KeyboardEvent, el: HTMLElement) {
-        const { width } = context.store.get()
+        const { width } = context.store.get();
         const [collapseKey, openKey] = isRTL(el)
           ? ["ArrowRight", "ArrowLeft"]
-          : ["ArrowLeft", "ArrowRight"]
+          : ["ArrowLeft", "ArrowRight"];
 
         if (event.key === "Enter") {
-          event.preventDefault()
-          toggle(event)
-          return true
+          event.preventDefault();
+          toggle(event);
+          return true;
         }
 
         if (event.key === collapseKey && width > 0) {
-          event.preventDefault()
-          resize(0, "keyboard", event)
-          return true
+          event.preventDefault();
+          resize(0, "keyboard", event);
+          return true;
         }
 
         if (event.key === openKey && width === 0) {
-          event.preventDefault()
-          resize(openWidth, "keyboard", event)
-          return true
+          event.preventDefault();
+          resize(openWidth, "keyboard", event);
+          return true;
         }
 
-        return false
+        return false;
       },
       pointerdown(event: PointerEvent, el: HTMLElement) {
-        const root = el.parentElement
+        const root = el.parentElement;
 
         if (event.button !== 0 || !root) {
-          return
+          return;
         }
 
-        stop?.()
+        stop?.();
         stop = bindDrag(el, event, {
           threshold: dragThreshold,
           cancelOnEscape: true,
           onMove: ({ x }) => {
-            const box = root.getBoundingClientRect()
-            const pointer = isRTL(root) ? box.right - x : x - box.left
-            const { value, point } = widthAt(pointer)
+            const box = root.getBoundingClientRect();
+            const pointer = isRTL(root) ? box.right - x : x - box.left;
+            const { value, point } = widthAt(pointer);
 
             context.store.set({
               draft: value,
               landing: point ?? null,
-            })
+            });
           },
           onEnd: (end, canceled) => {
-            const { draft, landing } = context.store.get()
-            stop = undefined
-            context.store.set({ draft: null, landing: null })
+            const { draft, landing } = context.store.get();
+            stop = undefined;
+            context.store.set({ draft: null, landing: null });
 
             if (!canceled && draft !== null) {
-              resize(landing ?? draft, "drag", end)
+              resize(landing ?? draft, "drag", end);
             }
           },
-        })
+        });
       },
-    }
+    };
   },
   slots: (slot) => ({
     root: slot({
       attrs: (state) => {
-        const width = state.draft ?? state.width
-        const visualDistance =
-          1 - Math.min(1, Math.max(0, width / openWidth))
+        const width = state.draft ?? state.width;
+        const visualDistance = 1 - Math.min(1, Math.max(0, width / openWidth));
 
         return {
           style: css({
@@ -187,14 +186,14 @@ const secondarySidebarLayout = definePrimitive({
               : state.landing === 0
                 ? "collapsed"
                 : "open",
-        }
+        };
       },
     }),
     divider: slot({
       role: "separator",
       keys: ["Enter", "ArrowLeft", "ArrowRight"],
       attrs: (state) => {
-        const width = state.draft ?? state.width
+        const width = state.draft ?? state.width;
 
         return {
           "aria-orientation": "vertical",
@@ -202,23 +201,21 @@ const secondarySidebarLayout = definePrimitive({
           "aria-valuemin": "0",
           "aria-valuenow": String(Math.round(width)),
           "aria-valuetext":
-            width === 0
-              ? "已折叠"
-              : `${Math.round(width)} 像素`,
+            width === 0 ? "已折叠" : `${Math.round(width)} 像素`,
           style: "touch-action:none",
           tabindex: "0",
-        }
+        };
       },
       on: {
         dblclick: (event, { api }) => api.toggle(event),
         keydown: (event, { api, el }) => {
           if (el) {
-            api.keydown(event, el)
+            api.keydown(event, el);
           }
         },
         pointerdown: (event, { api, el }) => {
           if (el) {
-            api.pointerdown(event, el)
+            api.pointerdown(event, el);
           }
         },
       },
@@ -227,11 +224,11 @@ const secondarySidebarLayout = definePrimitive({
   agent: {
     actions: ["open", "collapse", "toggle"],
   },
-})
+});
 
 export {
   openWidth as SECONDARY_SIDEBAR_OPEN_WIDTH,
   secondarySidebarLayout,
   type SecondarySidebarOptions,
   type SecondarySidebarState,
-}
+};
