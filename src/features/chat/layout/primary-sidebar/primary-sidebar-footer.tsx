@@ -3,8 +3,8 @@ import { QrCode, Settings } from "lucide-react";
 
 import UserMenuButton from "#/components/auth/user-menu-button";
 import { authClient } from "#/lib/auth/auth-client";
-import MobileAppDownloadTooltip from "@/features/mobile-app-download/mobile-app-download-tooltip";
-import { SettingsDialog } from "@/features/settings/settings-dialog";
+import MobileAppDownloadTooltip from "#/features/mobile-app-download/mobile-app-download-tooltip";
+import { SettingsDialog } from "#/features/settings/settings-dialog";
 import { Button } from "@ui-sdk/react/button";
 
 function PrimaryFooterAvatar() {
@@ -25,9 +25,10 @@ function PrimaryFooterAvatar() {
           "lg:[transition:height_150ms_cubic-bezier(0.4,0,1,1),margin-block_150ms_ease-out,opacity_150ms_ease-out,filter_150ms_ease-out,visibility_0s_linear_150ms]"
         }
         data-slot="primary-footer-user"
+        data-size="lg"
         data-variant="ghost"
       >
-        <div className="size-6 animate-pulse rounded-full bg-muted" />
+        <div className="size-8 shrink-0 animate-pulse bg-muted" />
       </Button>
     );
   }

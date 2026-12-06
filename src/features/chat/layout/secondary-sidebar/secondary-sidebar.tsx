@@ -1,7 +1,7 @@
 
-import type { ChatNavItem } from "@/features/chat/navigation/navigation-types"
-import type { SessionCollectionAction } from "@/features/chat/sessions/session-collection"
-import type { ChatSession } from "@/features/chat/sessions/session-types"
+import type { ChatNavItem } from "#/features/chat/navigation/navigation-types"
+import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection"
+import type { ChatSession } from "#/features/chat/sessions/session-types"
 
 import SecondarySidebarFooter from "./footer/secondary-sidebar-footer"
 import SecondarySidebarHeader from "./secondary-sidebar-header"

@@ -1,9 +1,9 @@
 
 import * as React from "react";
 
-import SettingsMain from "@/features/settings/layout/settings-main/settings-main";
-import SettingsSidebar from "@/features/settings/layout/settings-sidebar/settings-sidebar";
-import { useSettingsNavigation } from "@/features/settings/navigation/use-settings-navigation";
+import SettingsMain from "#/features/settings/layout/settings-main/settings-main";
+import SettingsSidebar from "#/features/settings/layout/settings-sidebar/settings-sidebar";
+import { useSettingsNavigation } from "#/features/settings/navigation/use-settings-navigation";
 
 import {
   Dialog,

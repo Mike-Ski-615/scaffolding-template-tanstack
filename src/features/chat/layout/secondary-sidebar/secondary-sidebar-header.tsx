@@ -1,6 +1,6 @@
 import { PlusIcon } from "lucide-react";
 
-import type { ChatNavItem } from "@/features/chat/navigation/navigation-types";
+import type { ChatNavItem } from "#/features/chat/navigation/navigation-types";
 import { Button } from "@ui-sdk/react/button";
 
 import SecondarySidebarSearch from "./secondary-sidebar-search";

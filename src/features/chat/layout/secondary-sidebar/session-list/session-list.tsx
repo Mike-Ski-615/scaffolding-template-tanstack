@@ -1,6 +1,6 @@
 
-import type { SessionCollectionAction } from "@/features/chat/sessions/session-collection"
-import type { ChatSession } from "@/features/chat/sessions/session-types"
+import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection"
+import type { ChatSession } from "#/features/chat/sessions/session-types"
 
 import SessionRow from "./session-row/session-row"
 import { SessionSwipeList } from "./session-swipe-parts"

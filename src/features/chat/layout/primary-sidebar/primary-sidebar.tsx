@@ -3,8 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { Command } from "lucide-react";
 
 import { Button } from "@ui-sdk/react/button";
-import { chatNavigationItems } from "@/features/chat/navigation/navigation-fixtures";
-import type { ChatNavItem } from "@/features/chat/navigation/navigation-types";
+import { chatNavigationItems } from "#/features/chat/navigation/navigation-fixtures";
+import type { ChatNavItem } from "#/features/chat/navigation/navigation-types";
 
 import { useSecondarySidebarController } from "../secondary-sidebar/use-secondary-sidebar-controller";
 import PrimarySidebarFooter from "./primary-sidebar-footer";

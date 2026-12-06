@@ -1,7 +1,7 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import type { SettingsSectionName } from "@/features/settings/navigation/settings-section-types";
+import type { SettingsSectionName } from "#/features/settings/navigation/settings-section-types";
 
 import { Button } from "@ui-sdk/react/button";
 

@@ -1,8 +1,8 @@
 
 import { useState } from "react"
 
-import type { SessionCollectionAction } from "@/features/chat/sessions/session-collection"
-import type { ChatSession } from "@/features/chat/sessions/session-types"
+import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection"
+import type { ChatSession } from "#/features/chat/sessions/session-types"
 
 import {
   SessionSwipeContent,

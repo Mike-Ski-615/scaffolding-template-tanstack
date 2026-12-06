@@ -10,8 +10,8 @@ import {
 } from "@ui-sdk/react/menu";
 import { Button } from "@ui-sdk/react/button";
 import { UserMenuIdentity } from "#/components/auth/user-menu";
-import { chatNavigationItems } from "@/features/chat/navigation/navigation-fixtures";
-import type { ChatNavItem } from "@/features/chat/navigation/navigation-types";
+import { chatNavigationItems } from "#/features/chat/navigation/navigation-fixtures";
+import type { ChatNavItem } from "#/features/chat/navigation/navigation-types";
 import { authClient } from "#/lib/auth/auth-client";
 import type { User } from "#/lib/auth/auth";
 import { cn } from "cn";

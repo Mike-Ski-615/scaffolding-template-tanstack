@@ -1,7 +1,7 @@
 
 import UserMenuButton from "#/components/auth/user-menu-button";
 import { authClient } from "#/lib/auth/auth-client";
-import type { ChatNavItem } from "@/features/chat/navigation/navigation-types";
+import type { ChatNavItem } from "#/features/chat/navigation/navigation-types";
 import { Button } from "@ui-sdk/react/button";
 import MobileNavigation from "../../mobile-navigation/mobile-navigation";
 import SecondarySidebarSearch from "../secondary-sidebar-search";
@@ -22,16 +22,19 @@ function SecondaryFooterUser() {
           "lg:[transition:height_200ms_cubic-bezier(0.22,1,0.36,1),margin-block_200ms_ease-out,opacity_200ms_ease-out,filter_200ms_ease-out,visibility_0s_linear_0s]"
         }
         data-slot="secondary-footer-user"
+        data-size="lg"
         data-variant="ghost"
       >
-        <div className="flex h-12 items-center gap-3 px-3">
-          <div className="size-8 animate-pulse rounded-full bg-muted" />
-
-          <div className="grid flex-1 gap-2">
+        <div className="size-8 shrink-0 animate-pulse bg-muted" />
+        <div className="grid min-w-0 flex-1 text-left text-sm leading-5">
+          <span className="flex h-5 items-center">
             <div className="h-3 w-20 animate-pulse rounded-md bg-muted" />
+          </span>
+          <span className="flex h-5 items-center">
             <div className="h-2.5 w-28 animate-pulse rounded-md bg-muted" />
-          </div>
+          </span>
         </div>
+        <div className="size-4 shrink-0 animate-pulse bg-muted" />
       </Button>
     );
   }

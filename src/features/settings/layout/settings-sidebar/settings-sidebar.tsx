@@ -1,6 +1,6 @@
 
-import { settingsSections } from "@/features/settings/navigation/settings-sections";
-import type { SettingsSectionName } from "@/features/settings/navigation/settings-section-types";
+import { settingsSections } from "#/features/settings/navigation/settings-sections";
+import type { SettingsSectionName } from "#/features/settings/navigation/settings-section-types";
 
 import { Button } from "@ui-sdk/react/button";
 

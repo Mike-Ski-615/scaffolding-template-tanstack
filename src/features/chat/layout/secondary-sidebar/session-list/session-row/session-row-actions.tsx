@@ -1,8 +1,8 @@
 
 import { Archive, Pencil, Pin, Trash2 } from "lucide-react"
 
-import type { SessionCollectionAction } from "@/features/chat/sessions/session-collection"
-import type { ChatSession } from "@/features/chat/sessions/session-types"
+import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection"
+import type { ChatSession } from "#/features/chat/sessions/session-types"
 
 import { SessionSwipeActions } from "../session-swipe-parts"
 import SessionActionButton from "./session-row-action-button"

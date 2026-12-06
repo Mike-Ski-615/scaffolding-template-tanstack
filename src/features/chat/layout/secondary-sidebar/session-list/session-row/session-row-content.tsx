@@ -2,7 +2,7 @@
 import { Archive, ChevronRight, Clock3, Pin } from "lucide-react";
 
 import UserAvatar from "#/components/auth/user-avatar";
-import type { ChatSession } from "@/features/chat/sessions/session-types";
+import type { ChatSession } from "#/features/chat/sessions/session-types";
 import { Button } from "@ui-sdk/react/button";
 import { cn } from "cn";
 import { SESSION_ROW_HEIGHT_PX } from "../../secondary-sidebar-config";

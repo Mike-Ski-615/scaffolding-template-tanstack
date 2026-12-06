@@ -1,14 +1,14 @@
 
 import { useState, type ReactNode } from "react"
 
-import { chatNavigationItems } from "@/features/chat/navigation/navigation-fixtures"
-import type { ChatNavItem } from "@/features/chat/navigation/navigation-types"
+import { chatNavigationItems } from "#/features/chat/navigation/navigation-fixtures"
+import type { ChatNavItem } from "#/features/chat/navigation/navigation-types"
 import {
   useSessionCollection,
   type SessionCollectionAction,
-} from "@/features/chat/sessions/session-collection"
-import { sessionFixtures } from "@/features/chat/sessions/session-fixtures"
-import type { ChatSession } from "@/features/chat/sessions/session-types"
+} from "#/features/chat/sessions/session-collection"
+import { sessionFixtures } from "#/features/chat/sessions/session-fixtures"
+import type { ChatSession } from "#/features/chat/sessions/session-types"
 
 import MainContent from "./main-content/main-content"
 import PrimarySidebar from "./primary-sidebar/primary-sidebar"

@@ -1,4 +1,4 @@
-import type { SettingsSectionName } from "@/features/settings/navigation/settings-section-types"
+import type { SettingsSectionName } from "#/features/settings/navigation/settings-section-types"
 
 import SettingsMainHeader from "./settings-main-header"
 

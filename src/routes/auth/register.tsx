@@ -1,5 +1,5 @@
 import { authClient } from "#/lib/auth/auth-client";
-import { registerSchema } from "@/schemas/auth";
+import { registerSchema } from "#/schemas/auth";
 import { useForm } from "@tanstack/react-form";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Button } from "@ui-sdk/react/button";

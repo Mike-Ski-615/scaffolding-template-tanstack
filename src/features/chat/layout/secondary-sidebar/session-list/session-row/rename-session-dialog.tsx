@@ -1,7 +1,7 @@
 
 import * as React from "react";
 
-import type { ChatSession } from "@/features/chat/sessions/session-types";
+import type { ChatSession } from "#/features/chat/sessions/session-types";
 
 import { Button } from "@ui-sdk/react/button";
 import {
