@@ -1,10 +1,10 @@
 [data-slot="avatar"] {
-  --avatar-size: 2rem;
-  --avatar-radius: 9999px;
+  --avatar-size: var(--ui-size-md);
+  --avatar-radius: var(--ui-radius-full);
   --avatar-border: var(--border);
   --avatar-background: var(--muted);
   --avatar-foreground: var(--muted-foreground);
-  --avatar-font-size: 0.875rem;
+  --avatar-font-size: var(--ui-font-size-md);
   --avatar-overlay-blend: darken;
 
   position: relative;
@@ -29,47 +29,57 @@
 }
 
 [data-slot="avatar"][data-size="xs"] {
-  --avatar-size: 1.5rem;
-  --avatar-font-size: 0.75rem;
+  --avatar-size: var(--ui-size-xs);
+  --avatar-font-size: var(--ui-font-size-xs);
 }
 
 [data-slot="avatar"][data-size="sm"] {
-  --avatar-size: 1.75rem;
-  --avatar-font-size: 0.75rem;
+  --avatar-size: var(--ui-size-sm);
+  --avatar-font-size: var(--ui-font-size-sm);
 }
 
 [data-slot="avatar"][data-size="md"] {
-  --avatar-size: 2rem;
-  --avatar-font-size: 0.875rem;
+  --avatar-size: var(--ui-size-md);
+  --avatar-font-size: var(--ui-font-size-md);
 }
 
 [data-slot="avatar"][data-size="lg"] {
-  --avatar-size: 2.25rem;
-  --avatar-font-size: 0.875rem;
+  --avatar-size: var(--ui-size-lg);
+  --avatar-font-size: var(--ui-font-size-lg);
 }
 
-[data-slot="avatar"][data-shape="square"] {
-  --avatar-radius: 0;
+[data-slot="avatar"][data-size="xl"] {
+  --avatar-size: var(--ui-size-xl);
+  --avatar-font-size: var(--ui-font-size-xl);
+}
+
+[data-slot="avatar"][data-size="2xl"] {
+  --avatar-size: var(--ui-size-2xl);
+  --avatar-font-size: var(--ui-font-size-2xl);
+}
+
+[data-slot="avatar"][data-shape="none"] {
+  --avatar-radius: var(--ui-radius-none);
 }
 
 [data-slot="avatar"][data-shape="sm"] {
-  --avatar-radius: 0.25rem;
+  --avatar-radius: var(--ui-radius-sm);
 }
 
 [data-slot="avatar"][data-shape="md"] {
-  --avatar-radius: 0.5rem;
+  --avatar-radius: var(--ui-radius-md);
 }
 
 [data-slot="avatar"][data-shape="lg"] {
-  --avatar-radius: 0.75rem;
+  --avatar-radius: var(--ui-radius-lg);
 }
 
-[data-slot="avatar"][data-shape="pill"] {
-  --avatar-radius: 9999px;
+[data-slot="avatar"][data-shape="xl"] {
+  --avatar-radius: var(--ui-radius-xl);
 }
 
-[data-slot="avatar"][data-shape="circle"] {
-  --avatar-radius: 50%;
+[data-slot="avatar"][data-shape="full"] {
+  --avatar-radius: var(--ui-radius-full);
 }
 
 [data-slot="avatar-image"] {

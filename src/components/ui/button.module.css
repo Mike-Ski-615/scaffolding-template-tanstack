@@ -1,11 +1,11 @@
 :is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]) {
-  --button-height: 2rem;
-  --button-padding-inline: 0.625rem;
-  --button-gap: 0.375rem;
-  --button-font-size: 0.875rem;
-  --button-line-height: 1.25rem;
-  --button-icon-size: 1rem;
-  --button-radius: 0.5rem;
+  --button-height: var(--ui-size-md);
+  --button-padding-inline: var(--ui-padding-inline-md);
+  --button-gap: var(--ui-gap-md);
+  --button-font-size: var(--ui-font-size-md);
+  --button-line-height: var(--ui-line-height-md);
+  --button-icon-size: var(--ui-icon-size-md);
+  --button-radius: var(--ui-radius-md);
   --button-shadow: none;
   --button-background: var(--primary);
   --button-background-hover: color-mix(
@@ -48,42 +48,84 @@
 }
 
 :is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-size="xs"] {
-  --button-height: 1.5rem;
-  --button-padding-inline: 0.5rem;
-  --button-gap: 0.25rem;
-  --button-font-size: 0.75rem;
-  --button-line-height: 1rem;
-  --button-icon-size: 0.75rem;
+  --button-height: var(--ui-size-xs);
+  --button-padding-inline: var(--ui-padding-inline-xs);
+  --button-gap: var(--ui-gap-xs);
+  --button-font-size: var(--ui-font-size-xs);
+  --button-line-height: var(--ui-line-height-xs);
+  --button-icon-size: var(--ui-icon-size-xs);
 }
 
 :is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-size="sm"] {
-  --button-height: 1.75rem;
-  --button-padding-inline: 0.625rem;
-  --button-gap: 0.25rem;
-  --button-font-size: 0.8rem;
-  --button-line-height: 1.125rem;
-  --button-icon-size: 0.875rem;
+  --button-height: var(--ui-size-sm);
+  --button-padding-inline: var(--ui-padding-inline-sm);
+  --button-gap: var(--ui-gap-sm);
+  --button-font-size: var(--ui-font-size-sm);
+  --button-line-height: var(--ui-line-height-sm);
+  --button-icon-size: var(--ui-icon-size-sm);
 }
 
 :is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-size="md"] {
-  --button-height: 2rem;
-  --button-padding-inline: 0.625rem;
-  --button-gap: 0.375rem;
-  --button-font-size: 0.875rem;
-  --button-line-height: 1.25rem;
-  --button-icon-size: 1rem;
+  --button-height: var(--ui-size-md);
+  --button-padding-inline: var(--ui-padding-inline-md);
+  --button-gap: var(--ui-gap-md);
+  --button-font-size: var(--ui-font-size-md);
+  --button-line-height: var(--ui-line-height-md);
+  --button-icon-size: var(--ui-icon-size-md);
 }
 
 :is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-size="lg"] {
-  --button-height: 2.25rem;
-  --button-padding-inline: 0.625rem;
-  --button-gap: 0.375rem;
-  --button-font-size: 0.875rem;
-  --button-line-height: 1.25rem;
-  --button-icon-size: 1rem;
+  --button-height: var(--ui-size-lg);
+  --button-padding-inline: var(--ui-padding-inline-lg);
+  --button-gap: var(--ui-gap-lg);
+  --button-font-size: var(--ui-font-size-lg);
+  --button-line-height: var(--ui-line-height-lg);
+  --button-icon-size: var(--ui-icon-size-lg);
 }
 
-:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):is([data-variant="default"], [data-variant="solid"]) {
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-size="xl"] {
+  --button-height: var(--ui-size-xl);
+  --button-padding-inline: var(--ui-padding-inline-xl);
+  --button-gap: var(--ui-gap-xl);
+  --button-font-size: var(--ui-font-size-xl);
+  --button-line-height: var(--ui-line-height-xl);
+  --button-icon-size: var(--ui-icon-size-xl);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-size="2xl"] {
+  --button-height: var(--ui-size-2xl);
+  --button-padding-inline: var(--ui-padding-inline-2xl);
+  --button-gap: var(--ui-gap-2xl);
+  --button-font-size: var(--ui-font-size-2xl);
+  --button-line-height: var(--ui-line-height-2xl);
+  --button-icon-size: var(--ui-icon-size-2xl);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="none"] {
+  --button-radius: var(--ui-radius-none);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="sm"] {
+  --button-radius: var(--ui-radius-sm);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="md"] {
+  --button-radius: var(--ui-radius-md);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="lg"] {
+  --button-radius: var(--ui-radius-lg);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="xl"] {
+  --button-radius: var(--ui-radius-xl);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="full"] {
+  --button-radius: var(--ui-radius-full);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-variant="default"] {
   --button-background: var(--primary);
   --button-background-hover: color-mix(
     in oklab,
@@ -103,7 +145,7 @@
   --button-foreground: var(--foreground);
 }
 
-:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):is([data-variant="secondary"], [data-variant="soft"]) {
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-variant="secondary"] {
   --button-background: var(--secondary);
   --button-background-hover: color-mix(
     in oklab,
@@ -155,37 +197,9 @@
   --button-foreground: var(--foreground);
 }
 
-:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):is([data-variant="secondary"], [data-variant="soft"]):is([aria-expanded="true"], [data-open]) {
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-variant="secondary"]:is([aria-expanded="true"], [data-open]) {
   --button-background: var(--secondary);
   --button-foreground: var(--secondary-foreground);
-}
-
-:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="square"] {
-  --button-radius: 0;
-}
-
-:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="sm"] {
-  --button-radius: 0.25rem;
-}
-
-:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="md"] {
-  --button-radius: 0.5rem;
-}
-
-:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="lg"] {
-  --button-radius: 0.75rem;
-}
-
-:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="pill"] {
-  --button-radius: 9999px;
-}
-
-:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="circle"] {
-  --button-radius: 50%;
-}
-
-:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-block] {
-  width: 100%;
 }
 
 :is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-selected] {

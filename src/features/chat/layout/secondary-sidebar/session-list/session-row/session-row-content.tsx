@@ -5,7 +5,7 @@ import UserAvatar from "#/components/auth/user-avatar";
 import type { ChatSession } from "#/features/chat/sessions/session-types";
 import { Button } from "@ui-sdk/react/button";
 import { cn } from "cn";
-import { SESSION_ROW_HEIGHT_PX } from "../../secondary-sidebar-config";
+import styles from "./session-row-content.module.css";
 
 type SessionContentProps = {
   active: boolean;
@@ -23,24 +23,20 @@ export default function SessionContent({
       aria-controls={controlsId}
       aria-expanded={active}
       aria-label={`${session.name}的会话`}
-      className="relative z-10 w-full gap-4"
-      data-block
+      className={styles.root}
       data-press="none"
-      data-shape="square"
+      data-shape="none"
       data-variant="ghost"
-      style={{
-        height: SESSION_ROW_HEIGHT_PX,
-      }}
     >
       <span className="relative size-10 shrink-0">
         <UserAvatar
           aria-hidden="true"
+          data-size="xl"
           user={{
             id: session.id,
             name: session.name,
             image: null,
           }}
-          className="size-10"
         />
 
         {session.unread && (

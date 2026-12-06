@@ -3,6 +3,10 @@ import type { ComponentProps } from "react";
 
 import { Avatar as DiceBearAvatar, Style } from "@dicebear/core";
 import definition from "@dicebear/styles/notionists-neutral.json" with { type: "json" };
+import type {
+  DataShapeProps,
+  DataSizeProps,
+} from "#/components/ui/data-attributes";
 
 const style = new Style(definition);
 
@@ -12,15 +16,12 @@ export type UserAvatarData = {
   image?: string | null;
 };
 
-type AvatarDataProps = {
-  [key: `data-${string}`]: string | number | boolean | undefined;
-};
-
 export type UserAvatarProps = Omit<
   ComponentProps<typeof Avatar>,
   "children"
 > &
-  AvatarDataProps & {
+  DataShapeProps &
+  DataSizeProps & {
     user: UserAvatarData;
   };
 

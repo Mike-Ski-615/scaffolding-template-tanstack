@@ -1,4 +1,5 @@
 
+import accountButtonStyles from "#/components/auth/account-button.module.css";
 import UserMenuButton from "#/components/auth/user-menu-button";
 import { authClient } from "#/lib/auth/auth-client";
 import type { ChatNavItem } from "#/features/chat/navigation/navigation-types";
@@ -14,15 +15,9 @@ function SecondaryFooterUser() {
       <Button
         disabled
         aria-label="正在加载账户"
-        className={
-          "box-border mx-2 my-0 h-0 self-stretch overflow-clip opacity-0 blur-[2px] invisible " +
-          "[transition:height_150ms_cubic-bezier(0.4,0,1,1),margin-block_150ms_ease-out,opacity_150ms_ease-out,filter_150ms_ease-out,visibility_0s_linear_150ms] " +
-          "motion-reduce:transition-none! " +
-          "lg:my-2 lg:h-12 lg:opacity-100 lg:blur-[0px] lg:visible " +
-          "lg:[transition:height_200ms_cubic-bezier(0.22,1,0.36,1),margin-block_200ms_ease-out,opacity_200ms_ease-out,filter_200ms_ease-out,visibility_0s_linear_0s]"
-        }
-        data-slot="secondary-footer-user"
-        data-size="lg"
+        className={accountButtonStyles.root}
+        data-name="secondary-footer-user"
+        data-size="2xl"
         data-variant="ghost"
       >
         <div className="size-8 shrink-0 animate-pulse rounded-full bg-muted" />
@@ -45,14 +40,7 @@ function SecondaryFooterUser() {
 
   return (
     <UserMenuButton
-      className={
-        "box-border mx-2 my-0 h-0 self-stretch overflow-clip opacity-0 blur-[2px] invisible " +
-        "[transition:height_150ms_cubic-bezier(0.4,0,1,1),margin-block_150ms_ease-out,opacity_150ms_ease-out,filter_150ms_ease-out,visibility_0s_linear_150ms] " +
-        "motion-reduce:transition-none! " +
-        "lg:my-2 lg:h-12 lg:opacity-100 lg:blur-[0px] lg:visible " +
-        "lg:[transition:height_200ms_cubic-bezier(0.22,1,0.36,1),margin-block_200ms_ease-out,opacity_200ms_ease-out,filter_200ms_ease-out,visibility_0s_linear_0s]"
-      }
-      dataSlot="secondary-footer-user"
+      dataName="secondary-footer-user"
       full
       user={session.user}
     />

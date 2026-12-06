@@ -29,14 +29,14 @@ export default function SessionRowActions({
         side="start"
       >
         <SessionActionButton
-          className="bg-amber-600 text-white"
           icon={Pencil}
+          intent="rename"
           label={`重命名${session.name}`}
           onActivate={() => onAction({ type: "rename", name: "" })}
         />
         <SessionActionButton
-          className="bg-slate-600 text-white"
           icon={Archive}
+          intent="archive"
           label={`${session.archived ? "取消归档" : "归档"}${session.name}`}
           onActivate={() => onAction({ type: "archive" })}
         />
@@ -49,14 +49,14 @@ export default function SessionRowActions({
         side="end"
       >
         <SessionActionButton
-          className="bg-orange-600 text-white"
           icon={Pin}
+          intent="pin"
           label={`${session.flagged ? "取消置顶" : "置顶"}${session.name}`}
           onActivate={() => onAction({ type: "toggle-pin" })}
         />
         <SessionActionButton
-          className="bg-red-600 text-white"
           icon={Trash2}
+          intent="delete"
           label={`删除${session.name}的会话`}
           onActivate={() => onAction({ type: "delete" })}
         />

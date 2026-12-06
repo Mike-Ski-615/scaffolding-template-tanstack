@@ -1,9 +1,10 @@
 :is([data-slot="input"], [data-slot="input-group"]) {
-  --input-height: 2rem;
-  --input-padding-inline: 0.625rem;
-  --input-font-size: 0.875rem;
-  --input-line-height: 1.25rem;
-  --input-radius: 0.5rem;
+  --input-height: var(--ui-size-md);
+  --input-padding-inline: var(--ui-padding-inline-md);
+  --input-gap: var(--ui-gap-md);
+  --input-font-size: var(--ui-font-size-md);
+  --input-line-height: var(--ui-line-height-md);
+  --input-radius: var(--ui-radius-md);
   --input-background: transparent;
   --input-background-hover: transparent;
   --input-border: var(--input);
@@ -42,7 +43,7 @@
   width: 100%;
   min-width: 0;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--input-gap);
   padding-inline: var(--input-padding-inline);
   outline: none;
   background-clip: padding-box;
@@ -60,31 +61,75 @@
 }
 
 :is([data-slot="input"], [data-slot="input-group"])[data-size="xs"] {
-  --input-height: 1.5rem;
-  --input-padding-inline: 0.5rem;
-  --input-font-size: 0.75rem;
-  --input-line-height: 1rem;
+  --input-height: var(--ui-size-xs);
+  --input-padding-inline: var(--ui-padding-inline-xs);
+  --input-gap: var(--ui-gap-xs);
+  --input-font-size: var(--ui-font-size-xs);
+  --input-line-height: var(--ui-line-height-xs);
 }
 
 :is([data-slot="input"], [data-slot="input-group"])[data-size="sm"] {
-  --input-height: 1.75rem;
-  --input-padding-inline: 0.625rem;
-  --input-font-size: 0.8rem;
-  --input-line-height: 1.125rem;
+  --input-height: var(--ui-size-sm);
+  --input-padding-inline: var(--ui-padding-inline-sm);
+  --input-gap: var(--ui-gap-sm);
+  --input-font-size: var(--ui-font-size-sm);
+  --input-line-height: var(--ui-line-height-sm);
 }
 
 :is([data-slot="input"], [data-slot="input-group"])[data-size="md"] {
-  --input-height: 2rem;
-  --input-padding-inline: 0.625rem;
-  --input-font-size: 0.875rem;
-  --input-line-height: 1.25rem;
+  --input-height: var(--ui-size-md);
+  --input-padding-inline: var(--ui-padding-inline-md);
+  --input-gap: var(--ui-gap-md);
+  --input-font-size: var(--ui-font-size-md);
+  --input-line-height: var(--ui-line-height-md);
 }
 
 :is([data-slot="input"], [data-slot="input-group"])[data-size="lg"] {
-  --input-height: 2.25rem;
-  --input-padding-inline: 0.625rem;
-  --input-font-size: 0.875rem;
-  --input-line-height: 1.25rem;
+  --input-height: var(--ui-size-lg);
+  --input-padding-inline: var(--ui-padding-inline-lg);
+  --input-gap: var(--ui-gap-lg);
+  --input-font-size: var(--ui-font-size-lg);
+  --input-line-height: var(--ui-line-height-lg);
+}
+
+:is([data-slot="input"], [data-slot="input-group"])[data-size="xl"] {
+  --input-height: var(--ui-size-xl);
+  --input-padding-inline: var(--ui-padding-inline-xl);
+  --input-gap: var(--ui-gap-xl);
+  --input-font-size: var(--ui-font-size-xl);
+  --input-line-height: var(--ui-line-height-xl);
+}
+
+:is([data-slot="input"], [data-slot="input-group"])[data-size="2xl"] {
+  --input-height: var(--ui-size-2xl);
+  --input-padding-inline: var(--ui-padding-inline-2xl);
+  --input-gap: var(--ui-gap-2xl);
+  --input-font-size: var(--ui-font-size-2xl);
+  --input-line-height: var(--ui-line-height-2xl);
+}
+
+:is([data-slot="input"], [data-slot="input-group"])[data-shape="none"] {
+  --input-radius: var(--ui-radius-none);
+}
+
+:is([data-slot="input"], [data-slot="input-group"])[data-shape="sm"] {
+  --input-radius: var(--ui-radius-sm);
+}
+
+:is([data-slot="input"], [data-slot="input-group"])[data-shape="md"] {
+  --input-radius: var(--ui-radius-md);
+}
+
+:is([data-slot="input"], [data-slot="input-group"])[data-shape="lg"] {
+  --input-radius: var(--ui-radius-lg);
+}
+
+:is([data-slot="input"], [data-slot="input-group"])[data-shape="xl"] {
+  --input-radius: var(--ui-radius-xl);
+}
+
+:is([data-slot="input"], [data-slot="input-group"])[data-shape="full"] {
+  --input-radius: var(--ui-radius-full);
 }
 
 :is([data-slot="input"], [data-slot="input-group"])[data-variant="default"] {
@@ -98,11 +143,7 @@
     var(--input) 30%,
     var(--background)
   );
-  --input-background-hover: color-mix(
-    in oklab,
-    var(--input) 30%,
-    var(--background)
-  );
+  --input-background-hover: var(--input-background);
   --input-border: transparent;
 }
 
@@ -121,36 +162,6 @@
   border: 0;
   border-bottom: 1px solid var(--input-border-hover);
   border-radius: 0;
-}
-
-:is([data-slot="input"], [data-slot="input-group"])[data-shape="square"] {
-  --input-radius: 0;
-}
-
-:is([data-slot="input"], [data-slot="input-group"])[data-shape="sm"] {
-  --input-radius: 0.25rem;
-}
-
-:is([data-slot="input"], [data-slot="input-group"])[data-shape="md"] {
-  --input-radius: 0.5rem;
-}
-
-:is([data-slot="input"], [data-slot="input-group"])[data-shape="lg"] {
-  --input-radius: 0.75rem;
-}
-
-:is([data-slot="input"], [data-slot="input-group"])[data-shape="pill"] {
-  --input-radius: 9999px;
-}
-
-:is([data-slot="input"], [data-slot="input-group"])[data-shape="circle"] {
-  --input-radius: 50%;
-}
-
-:is([data-slot="input"], [data-slot="input-group"])[data-inline] {
-  width: auto;
-  min-width: 4rem;
-  field-sizing: content;
 }
 
 [data-slot="input"][data-align="start"] {
@@ -270,8 +281,8 @@
 }
 
 [data-slot="input-clear"] > svg {
-  width: 1rem;
-  height: 1rem;
+  width: var(--ui-icon-size-md);
+  height: var(--ui-icon-size-md);
   pointer-events: none;
 }
 

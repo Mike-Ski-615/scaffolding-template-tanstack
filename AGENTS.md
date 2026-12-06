@@ -13,6 +13,8 @@
 ## ui-sdk
 
 - Read `node_modules/@ui-sdk/react/docs/llms.txt` before changing ui-sdk UI.
+- Read `docs/ui-sdk-styling.md` before adding or changing ui-sdk component
+  styles.
 - Import each ui-sdk component from its own entry.
 - Pass ui-sdk style parameters through their `data-*` attributes, including
   `data-variant`, `data-size`, `data-shape`, and component-specific state.

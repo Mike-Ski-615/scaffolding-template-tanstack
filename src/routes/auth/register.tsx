@@ -165,10 +165,10 @@ function RegisterPage() {
         </form.Field>
 
         <Button
+          className="w-full"
           type="submit"
           data-size="lg"
           data-variant="default"
-          data-block
           pendingAnnouncement="正在注册"
           onClick={(event) => {
             event.preventDefault();

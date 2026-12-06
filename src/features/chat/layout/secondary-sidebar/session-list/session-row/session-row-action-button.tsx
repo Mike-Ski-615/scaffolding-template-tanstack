@@ -2,30 +2,29 @@
 import { Button } from "@ui-sdk/react/button"
 import type { LucideIcon } from "lucide-react"
 
-import { cn } from "cn"
+import styles from "./session-row-action-button.module.css"
 
 type SessionActionButtonProps = {
-  className?: string
   icon: LucideIcon
+  intent: "rename" | "archive" | "pin" | "delete"
   label: string
   onActivate: () => void
 }
 
 export default function SessionActionButton({
-  className,
   icon: Icon,
+  intent,
   label,
   onActivate,
 }: SessionActionButtonProps) {
   return (
     <Button
       aria-label={label}
-      className={cn(
-        "flex size-10 shrink-0 touch-manipulation items-center justify-center text-white outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.96] motion-reduce:transition-none",
-        className
-      )}
+      className={styles.root}
       data-icon="true"
-      data-shape="circle"
+      data-intent={intent}
+      data-shape="full"
+      data-size="xl"
       data-variant="ghost"
       onClick={(event) => {
         event.stopPropagation()
@@ -35,7 +34,7 @@ export default function SessionActionButton({
       tabIndex={-1}
       type="button"
     >
-      <Icon aria-hidden="true" className="size-5" />
+      <Icon aria-hidden="true" />
     </Button>
   )
 }

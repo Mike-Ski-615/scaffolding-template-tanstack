@@ -50,9 +50,20 @@ chat stays in `features/chat`; a generic Button or Input style can live in
 `components/ui`.
 
 ui-sdk components are behavior primitives. Style them through `data-slot` and
-their documented state attributes rather than generated IDs. The global
-stylesheet imports the ui-sdk layer before Tailwind and keeps local component
-modules in the `components` layer.
+their documented state attributes rather than generated IDs. Visual parameters
+use `data-*` attributes: `data-size` for the shared `xs`-`2xl` scale,
+`data-shape` for the `none`-`full` radius scale, and `data-variant` for a
+component-owned visual set.
+
+Shared sizing and radius primitives live in
+`src/components/ui/tokens.module.css`; per-component modules map local
+variables onto them. Business wrappers keep their own visual CSS Modules and
+use `data-name` when they need a caller-owned marker. `className` is reserved
+for external layout and composition.
+
+The global stylesheet imports the ui-sdk layer, shared tokens, component
+modules, and Tailwind in cascade order. See `docs/ui-sdk-styling.md` for the
+token tables and examples.
 
 ## Routing
 

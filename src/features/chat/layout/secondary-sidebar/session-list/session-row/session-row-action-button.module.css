@@ -1,0 +1,68 @@
+.root[data-slot="button"] {
+  color: white;
+  touch-action: manipulation;
+  outline: none;
+  transition:
+    background-color 150ms ease-out,
+    transform 120ms ease-out;
+}
+
+.root[data-slot="button"][data-variant="ghost"][data-intent="rename"] {
+  --button-background: var(--color-amber-600, #d97706);
+  --button-background-hover: color-mix(
+    in oklab,
+    var(--color-amber-600, #d97706) 80%,
+    transparent
+  );
+  --button-foreground: white;
+}
+
+.root[data-slot="button"][data-variant="ghost"][data-intent="archive"] {
+  --button-background: var(--color-slate-600, #475569);
+  --button-background-hover: color-mix(
+    in oklab,
+    var(--color-slate-600, #475569) 80%,
+    transparent
+  );
+  --button-foreground: white;
+}
+
+.root[data-slot="button"][data-variant="ghost"][data-intent="pin"] {
+  --button-background: var(--color-orange-600, #ea580c);
+  --button-background-hover: color-mix(
+    in oklab,
+    var(--color-orange-600, #ea580c) 80%,
+    transparent
+  );
+  --button-foreground: white;
+}
+
+.root[data-slot="button"][data-variant="ghost"][data-intent="delete"] {
+  --button-background: var(--color-red-600, #dc2626);
+  --button-background-hover: color-mix(
+    in oklab,
+    var(--color-red-600, #dc2626) 80%,
+    transparent
+  );
+  --button-foreground: white;
+}
+
+.root[data-slot="button"]:active {
+  transform: scale(0.96);
+}
+
+.root[data-slot="button"]:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4px var(--ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-slot="button"] {
+    transition: none;
+  }
+
+  .root[data-slot="button"]:active {
+    transform: none;
+  }
+}

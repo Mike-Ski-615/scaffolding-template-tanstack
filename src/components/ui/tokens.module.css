@@ -1,0 +1,50 @@
+:root {
+  --ui-size-xs: 1.5rem;
+  --ui-size-sm: 1.75rem;
+  --ui-size-md: 2rem;
+  --ui-size-lg: 2.25rem;
+  --ui-size-xl: 2.5rem;
+  --ui-size-2xl: 3rem;
+
+  --ui-padding-inline-xs: 0.5rem;
+  --ui-padding-inline-sm: 0.625rem;
+  --ui-padding-inline-md: 0.625rem;
+  --ui-padding-inline-lg: 0.625rem;
+  --ui-padding-inline-xl: 0.75rem;
+  --ui-padding-inline-2xl: 1rem;
+
+  --ui-gap-xs: 0.25rem;
+  --ui-gap-sm: 0.25rem;
+  --ui-gap-md: 0.375rem;
+  --ui-gap-lg: 0.375rem;
+  --ui-gap-xl: 0.5rem;
+  --ui-gap-2xl: 0.5rem;
+
+  --ui-font-size-xs: 0.75rem;
+  --ui-font-size-sm: 0.8125rem;
+  --ui-font-size-md: 0.875rem;
+  --ui-font-size-lg: 0.875rem;
+  --ui-font-size-xl: 1rem;
+  --ui-font-size-2xl: 1rem;
+
+  --ui-line-height-xs: 1rem;
+  --ui-line-height-sm: 1.125rem;
+  --ui-line-height-md: 1.25rem;
+  --ui-line-height-lg: 1.25rem;
+  --ui-line-height-xl: 1.5rem;
+  --ui-line-height-2xl: 1.5rem;
+
+  --ui-icon-size-xs: 0.75rem;
+  --ui-icon-size-sm: 0.875rem;
+  --ui-icon-size-md: 1rem;
+  --ui-icon-size-lg: 1rem;
+  --ui-icon-size-xl: 1.25rem;
+  --ui-icon-size-2xl: 1.25rem;
+
+  --ui-radius-none: 0;
+  --ui-radius-sm: 0.25rem;
+  --ui-radius-md: 0.5rem;
+  --ui-radius-lg: 0.75rem;
+  --ui-radius-xl: 1rem;
+  --ui-radius-full: 9999px;
+}

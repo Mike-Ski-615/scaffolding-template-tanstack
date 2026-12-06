@@ -135,10 +135,10 @@ function LoginPage() {
         </form.Field>
 
         <Button
+          className="w-full"
           type="submit"
           data-size="lg"
           data-variant="default"
-          data-block
           pendingAnnouncement="正在登录"
           onClick={(event) => {
             event.preventDefault();
