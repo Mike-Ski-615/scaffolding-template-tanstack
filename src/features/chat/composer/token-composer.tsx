@@ -101,19 +101,31 @@ export function TokenComposer() {
             className="min-h-20 w-full p-2"
           />
           <div className="flex items-center gap-2 p-2">
-            <Button type="submit" aria-label="Attach">
+            <Button
+              type="submit"
+              aria-label="Attach"
+              data-icon="true"
+              data-size="sm"
+              data-variant="ghost"
+            >
               <PlusIcon aria-hidden="true" />
             </Button>
             <div className="ml-auto flex items-center gap-2">
-              <Button type="button">
-                ChatGPT 6.1 Sol
+              <Button type="button" data-size="sm" data-variant="ghost">
+                <span>ChatGPT 6.1 Sol</span>
                 <ChevronDownIcon aria-hidden="true" />
               </Button>
-              <Button type="button">
-                效果 强
+              <Button type="button" data-size="sm" data-variant="ghost">
+                <span>效果 强</span>
                 <ChevronDownIcon aria-hidden="true" />
               </Button>
-              <Button type="submit" aria-label="Send">
+              <Button
+                type="submit"
+                aria-label="Send"
+                data-icon="true"
+                data-size="sm"
+                data-variant="default"
+              >
                 <ArrowUpIcon aria-hidden="true" />
               </Button>
             </div>

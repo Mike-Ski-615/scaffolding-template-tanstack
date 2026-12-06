@@ -13,7 +13,13 @@ import {
 import { Input } from "@ui-sdk/react/input";
 import { Separator } from "@ui-sdk/react/separator";
 import { toast } from "@ui-sdk/react/toast";
-import { AppleIcon, GlobeIcon, UserIcon } from "lucide-react";
+import {
+  AppleIcon,
+  GlobeIcon,
+  LoaderCircleIcon,
+  UserIcon,
+  UserPlusIcon,
+} from "lucide-react";
 
 export const Route = createFileRoute("/auth/register")({
   component: RegisterPage,
@@ -45,13 +51,15 @@ function RegisterPage() {
       );
     },
   });
+  const submit = () => form.handleSubmit();
 
   return (
     <form
+      method="post"
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
-        void form.handleSubmit();
+        void submit();
       }}
     >
       <FieldGroup>
@@ -156,15 +164,25 @@ function RegisterPage() {
           }}
         </form.Field>
 
-        <div>
-          <form.Subscribe selector={(state) => state.isSubmitting}>
-            {(isSubmitting) => (
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? "注册中..." : "注册"}
-              </Button>
-            )}
-          </form.Subscribe>
-        </div>
+        <Button
+          type="submit"
+          data-size="lg"
+          data-variant="default"
+          data-block
+          pendingAnnouncement="正在注册"
+          onClick={(event) => {
+            event.preventDefault();
+            return submit();
+          }}
+        >
+          <UserPlusIcon data-show="idle" aria-hidden="true" />
+          <LoaderCircleIcon
+            data-show="pending"
+            data-slot="spinner"
+            aria-hidden="true"
+          />
+          <span>注册</span>
+        </Button>
 
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
           <Separator decorative />
@@ -173,13 +191,13 @@ function RegisterPage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Button type="button">
+          <Button type="button" data-variant="outline">
             <AppleIcon aria-hidden="true" />
-            使用 Apple 注册
+            <span>使用 Apple 注册</span>
           </Button>
-          <Button type="button">
+          <Button type="button" data-variant="outline">
             <GlobeIcon aria-hidden="true" />
-            使用 Google 注册
+            <span>使用 Google 注册</span>
           </Button>
         </div>
 

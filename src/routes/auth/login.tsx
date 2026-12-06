@@ -13,7 +13,13 @@ import {
 import { Input } from "@ui-sdk/react/input";
 import { Separator } from "@ui-sdk/react/separator";
 import { toast } from "@ui-sdk/react/toast";
-import { AppleIcon, GlobeIcon, UserIcon } from "lucide-react";
+import {
+  AppleIcon,
+  GlobeIcon,
+  LoaderCircleIcon,
+  LogInIcon,
+  UserIcon,
+} from "lucide-react";
 
 export const Route = createFileRoute("/auth/login")({
   component: LoginPage,
@@ -44,13 +50,15 @@ function LoginPage() {
       );
     },
   });
+  const submit = () => form.handleSubmit();
 
   return (
     <form
+      method="post"
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
-        void form.handleSubmit();
+        void submit();
       }}
     >
       <FieldGroup>
@@ -126,15 +134,25 @@ function LoginPage() {
           }}
         </form.Field>
 
-        <div>
-          <form.Subscribe selector={(state) => state.isSubmitting}>
-            {(isSubmitting) => (
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? "登录中..." : "登录"}
-              </Button>
-            )}
-          </form.Subscribe>
-        </div>
+        <Button
+          type="submit"
+          data-size="lg"
+          data-variant="default"
+          data-block
+          pendingAnnouncement="正在登录"
+          onClick={(event) => {
+            event.preventDefault();
+            return submit();
+          }}
+        >
+          <LogInIcon data-show="idle" aria-hidden="true" />
+          <LoaderCircleIcon
+            data-show="pending"
+            data-slot="spinner"
+            aria-hidden="true"
+          />
+          <span>登录</span>
+        </Button>
 
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
           <Separator decorative />
@@ -143,13 +161,13 @@ function LoginPage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Button type="button">
+          <Button type="button" data-variant="outline">
             <AppleIcon aria-hidden="true" />
-            使用 Apple 登录
+            <span>使用 Apple 登录</span>
           </Button>
-          <Button type="button">
+          <Button type="button" data-variant="outline">
             <GlobeIcon aria-hidden="true" />
-            使用 Google 登录
+            <span>使用 Google 登录</span>
           </Button>
         </div>
 

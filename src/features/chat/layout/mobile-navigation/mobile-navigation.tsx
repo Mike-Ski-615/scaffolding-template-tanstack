@@ -97,7 +97,16 @@ export default function MobileNavigation({
       className={cn("shrink-0", className)}
     >
       <Menu onAction={handleAction}>
-        <MenuTrigger render={<Button aria-label="打开导航和账户菜单" />}>
+        <MenuTrigger
+          render={
+            <Button
+              aria-label="打开导航和账户菜单"
+              data-icon="true"
+              data-size="sm"
+              data-variant="ghost"
+            />
+          }
+        >
           <EllipsisIcon aria-hidden="true" />
         </MenuTrigger>
         <MenuContent

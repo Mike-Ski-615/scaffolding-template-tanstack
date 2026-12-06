@@ -64,10 +64,20 @@ export default function RenameSessionDialog({
           </Field>
 
           <div className="flex justify-end gap-2">
-            <Button type="button" onClick={() => onOpenChange(false)}>
+            <Button
+              type="button"
+              data-size="sm"
+              data-variant="ghost"
+              onClick={() => onOpenChange(false)}
+            >
               取消
             </Button>
-            <Button type="submit" disabled={!name.trim()}>
+            <Button
+              type="submit"
+              data-size="sm"
+              data-variant="default"
+              disabled={!name.trim()}
+            >
               保存
             </Button>
           </div>

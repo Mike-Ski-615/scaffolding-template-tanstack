@@ -3,7 +3,6 @@ import { settingsSections } from "@/features/settings/navigation/settings-sectio
 import type { SettingsSectionName } from "@/features/settings/navigation/settings-section-types";
 
 import { Button } from "@ui-sdk/react/button";
-import { cn } from "cn";
 
 import SettingsSidebarProfile from "./settings-sidebar-profile";
 
@@ -29,11 +28,11 @@ export default function SettingsSidebar({
               <li key={item.name}>
                 <Button
                   type="button"
-                  className={cn(
-                    "w-full justify-start gap-2",
-                    active && "bg-muted",
-                  )}
+                  className="w-full justify-start gap-2"
                   aria-current={active ? "page" : undefined}
+                  data-selected={active ? "" : undefined}
+                  data-size="sm"
+                  data-variant="ghost"
                   onClick={() => onNavigate(item.name)}
                 >
                   <Icon />

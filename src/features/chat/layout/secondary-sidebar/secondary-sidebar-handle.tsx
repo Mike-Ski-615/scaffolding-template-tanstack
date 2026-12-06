@@ -27,14 +27,14 @@ export default function SecondarySidebarHandle({
         className={
           "pointer-events-auto absolute top-1/2 left-[calc(100%+4px)] h-32 w-1 [transform:translateY(-50%)] rounded-[9999px] " +
           "bg-[color-mix(in_oklab,var(--sidebar-foreground)_70%,transparent)] cursor-ew-resize opacity-50 " +
-          "[transition:opacity_300ms_ease-out,background-color_150ms_ease-out] " +
+          "[transition:transform_300ms_ease-out,opacity_300ms_ease-out,background-color_150ms_ease-out] " +
           "before:absolute before:inset-y-0 before:-inset-x-1.5 before:content-[''] " +
           "group-hover/resize-handle:bg-sidebar-foreground group-hover/resize-handle:opacity-100 " +
           "group-focus-visible/resize-handle:bg-sidebar-foreground group-focus-visible/resize-handle:opacity-100 " +
           "group-focus-visible/resize-handle:shadow-[0_0_0_3px_var(--ring)] " +
           "group-data-[hovering]/resize-handle:bg-sidebar-foreground group-data-[hovering]/resize-handle:opacity-100 " +
           "group-data-[dragging]/resize-handle:bg-sidebar-foreground group-data-[dragging]/resize-handle:opacity-100 " +
-          "pointer-coarse:before:-inset-x-3 motion-reduce:transition-none! xl:left-[calc(100%+0.5rem+4px)]"
+          "pointer-coarse:before:-inset-x-3 motion-reduce:transition-none! xl:[transform:translate(0.5rem,-50%)]"
         }
       />
     </SecondarySidebarDivider>

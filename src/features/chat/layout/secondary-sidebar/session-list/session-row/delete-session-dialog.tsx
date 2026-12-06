@@ -32,9 +32,17 @@ export default function DeleteSessionDialog({
           </AlertDialogDescription>
         </div>
         <div className="flex flex-col gap-2">
-          <AlertDialogClose>取消</AlertDialogClose>
           <AlertDialogClose
+            data-block
+            data-size="sm"
+            data-variant="ghost"
+          >
+            取消
+          </AlertDialogClose>
+          <AlertDialogClose
+            data-block
             data-agent-confirm={`删除${name}的会话`}
+            data-size="sm"
             value="confirm"
             data-variant="destructive"
             onClick={onConfirm}

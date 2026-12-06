@@ -22,6 +22,7 @@ function SecondaryFooterUser() {
           "lg:[transition:height_200ms_cubic-bezier(0.22,1,0.36,1),margin-block_200ms_ease-out,opacity_200ms_ease-out,filter_200ms_ease-out,visibility_0s_linear_0s]"
         }
         data-slot="secondary-footer-user"
+        data-variant="ghost"
       >
         <div className="flex h-12 items-center gap-3 px-3">
           <div className="size-8 animate-pulse rounded-full bg-muted" />

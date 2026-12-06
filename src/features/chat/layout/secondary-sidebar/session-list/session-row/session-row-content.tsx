@@ -24,6 +24,10 @@ export default function SessionContent({
       aria-expanded={active}
       aria-label={`${session.name}的会话`}
       className="relative z-10 w-full gap-4"
+      data-block
+      data-press="none"
+      data-shape="square"
+      data-variant="ghost"
       style={{
         height: SESSION_ROW_HEIGHT_PX,
       }}

@@ -1,0 +1,304 @@
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]) {
+  --button-height: 2rem;
+  --button-padding-inline: 0.625rem;
+  --button-gap: 0.375rem;
+  --button-font-size: 0.875rem;
+  --button-line-height: 1.25rem;
+  --button-icon-size: 1rem;
+  --button-radius: 0.5rem;
+  --button-shadow: none;
+  --button-background: var(--primary);
+  --button-background-hover: color-mix(
+    in oklab,
+    var(--primary) 80%,
+    transparent
+  );
+  --button-border: transparent;
+  --button-border-hover: transparent;
+  --button-foreground: var(--primary-foreground);
+
+  display: inline-flex;
+  height: var(--button-height);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  padding-inline: var(--button-padding-inline);
+  border: 1px solid var(--button-border);
+  border-radius: var(--button-radius);
+  background: var(--button-background);
+  background-clip: padding-box;
+  color: var(--button-foreground);
+  box-shadow: var(--button-shadow);
+  font: inherit;
+  font-size: var(--button-font-size);
+  font-weight: 500;
+  line-height: var(--button-line-height);
+  white-space: nowrap;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    opacity 150ms ease-out,
+    transform 120ms ease-out;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-size="xs"] {
+  --button-height: 1.5rem;
+  --button-padding-inline: 0.5rem;
+  --button-gap: 0.25rem;
+  --button-font-size: 0.75rem;
+  --button-line-height: 1rem;
+  --button-icon-size: 0.75rem;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-size="sm"] {
+  --button-height: 1.75rem;
+  --button-padding-inline: 0.625rem;
+  --button-gap: 0.25rem;
+  --button-font-size: 0.8rem;
+  --button-line-height: 1.125rem;
+  --button-icon-size: 0.875rem;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-size="md"] {
+  --button-height: 2rem;
+  --button-padding-inline: 0.625rem;
+  --button-gap: 0.375rem;
+  --button-font-size: 0.875rem;
+  --button-line-height: 1.25rem;
+  --button-icon-size: 1rem;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-size="lg"] {
+  --button-height: 2.25rem;
+  --button-padding-inline: 0.625rem;
+  --button-gap: 0.375rem;
+  --button-font-size: 0.875rem;
+  --button-line-height: 1.25rem;
+  --button-icon-size: 1rem;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):is([data-variant="default"], [data-variant="solid"]) {
+  --button-background: var(--primary);
+  --button-background-hover: color-mix(
+    in oklab,
+    var(--primary) 80%,
+    transparent
+  );
+  --button-border: transparent;
+  --button-border-hover: transparent;
+  --button-foreground: var(--primary-foreground);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-variant="outline"] {
+  --button-background: var(--background);
+  --button-background-hover: var(--muted);
+  --button-border: var(--input);
+  --button-border-hover: var(--input);
+  --button-foreground: var(--foreground);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):is([data-variant="secondary"], [data-variant="soft"]) {
+  --button-background: var(--secondary);
+  --button-background-hover: color-mix(
+    in oklab,
+    var(--secondary),
+    var(--foreground) 5%
+  );
+  --button-border: transparent;
+  --button-border-hover: transparent;
+  --button-foreground: var(--secondary-foreground);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-variant="ghost"] {
+  --button-background: transparent;
+  --button-background-hover: var(--muted);
+  --button-border: transparent;
+  --button-border-hover: transparent;
+  --button-foreground: var(--foreground);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-variant="destructive"] {
+  --button-background: color-mix(
+    in oklab,
+    var(--destructive) 10%,
+    transparent
+  );
+  --button-background-hover: color-mix(
+    in oklab,
+    var(--destructive) 20%,
+    transparent
+  );
+  --button-border: transparent;
+  --button-border-hover: transparent;
+  --button-foreground: var(--destructive);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-variant="link"] {
+  --button-height: auto;
+  --button-padding-inline: 0;
+  --button-background: transparent;
+  --button-background-hover: transparent;
+  --button-border: transparent;
+  --button-border-hover: transparent;
+  --button-foreground: var(--primary);
+  --button-shadow: none;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):is([data-variant="outline"], [data-variant="ghost"]):is([aria-expanded="true"], [data-open]) {
+  --button-background: var(--muted);
+  --button-foreground: var(--foreground);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):is([data-variant="secondary"], [data-variant="soft"]):is([aria-expanded="true"], [data-open]) {
+  --button-background: var(--secondary);
+  --button-foreground: var(--secondary-foreground);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="square"] {
+  --button-radius: 0;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="sm"] {
+  --button-radius: 0.25rem;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="md"] {
+  --button-radius: 0.5rem;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="lg"] {
+  --button-radius: 0.75rem;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="pill"] {
+  --button-radius: 9999px;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-shape="circle"] {
+  --button-radius: 50%;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-block] {
+  width: 100%;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-selected] {
+  --button-background: var(--accent);
+  --button-background-hover: var(--accent);
+  --button-border: color-mix(
+    in oklab,
+    var(--foreground) 32%,
+    var(--accent)
+  );
+  --button-border-hover: var(--button-border);
+  --button-foreground: var(--accent-foreground);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-elevation="md"] {
+  --button-shadow: 0 4px 12px rgb(0 0 0 / 0.16);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):not([data-disabled]):not([data-pending]):not([aria-disabled="true"]):hover {
+    border-color: var(--button-border-hover);
+    background: var(--button-background-hover);
+  }
+
+  :is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-variant="link"]:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):not([aria-haspopup]):not([data-press="none"]):active {
+  transform: translateY(1px);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-variant="destructive"]:focus-visible {
+  border-color: color-mix(
+    in oklab,
+    var(--destructive) 40%,
+    transparent
+  );
+  box-shadow: 0 0 0 3px color-mix(
+    in oklab,
+    var(--destructive) 20%,
+    transparent
+  );
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[aria-invalid="true"] {
+  border-color: var(--destructive);
+  box-shadow: 0 0 0 3px color-mix(
+    in oklab,
+    var(--destructive) 20%,
+    transparent
+  );
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):is([data-disabled], [aria-disabled="true"]) {
+  pointer-events: none;
+  opacity: 0.5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-pending] {
+  pointer-events: none;
+  opacity: 0.5;
+  filter: none;
+  box-shadow: none;
+  cursor: progress;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]) > svg {
+  width: var(--button-icon-size);
+  height: var(--button-icon-size);
+  flex: none;
+  pointer-events: none;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):is([data-icon="true"], [data-icon-only], [aria-label]:has(> svg:only-child)) {
+  width: var(--button-height);
+  padding-inline: 0;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):not([data-pending]) [data-show="pending"],
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"])[data-pending] [data-show="idle"] {
+  display: none;
+}
+
+:is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]) [data-slot="spinner"] {
+  animation: button-spinner 800ms linear infinite;
+}
+
+@keyframes button-spinner {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]) {
+    transition-duration: 0.01ms;
+  }
+
+  :is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]):not([aria-haspopup]):active {
+    transform: none;
+  }
+
+  :is([data-slot="button"], [data-slot="alert-dialog-close"], [data-slot="dialog-close"]) [data-slot="spinner"] {
+    animation-duration: 1.6s;
+  }
+}

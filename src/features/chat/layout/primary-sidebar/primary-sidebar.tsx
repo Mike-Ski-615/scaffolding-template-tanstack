@@ -34,7 +34,12 @@ export default function PrimarySidebar({
       data-slot="primary-sidebar"
     >
       <header className="flex shrink-0 flex-col gap-2 p-2">
-        <Button aria-label="聊天首页" render={<Link to="/authenticated" />}>
+        <Button
+          aria-label="聊天首页"
+          data-icon="true"
+          data-variant="ghost"
+          render={<Link to="/authenticated" />}
+        >
           <Command aria-hidden="true" />
         </Button>
       </header>
@@ -52,6 +57,9 @@ export default function PrimarySidebar({
                 <Button
                   aria-current={isActive ? "page" : undefined}
                   aria-label={item.label}
+                  data-icon="true"
+                  data-selected={isActive ? "" : undefined}
+                  data-variant="ghost"
                   onClick={() => {
                     openSidebar();
                     onSelect(item);

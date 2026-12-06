@@ -68,6 +68,7 @@ test("the session list is named, swipeable, and safe for an agent", async () => 
   const rowButton = screen.getByRole("button", {
     name: "王伟的会话",
   })
+  expect(rowButton.getAttribute("data-press")).toBe("none")
   fireEvent.click(rowButton)
   expect(rowButton.getAttribute("aria-expanded")).toBe("false")
 

@@ -14,6 +14,8 @@ export default function SecondarySidebarTrigger() {
       onClick={toggleSidebar}
       aria-expanded={open}
       aria-label={open ? "收起二级侧边栏" : "展开二级侧边栏"}
+      data-icon="true"
+      data-variant="ghost"
     >
       <PanelLeftIcon />
     </Button>

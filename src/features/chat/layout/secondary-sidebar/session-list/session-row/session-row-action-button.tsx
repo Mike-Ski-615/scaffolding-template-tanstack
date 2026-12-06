@@ -21,9 +21,12 @@ export default function SessionActionButton({
     <Button
       aria-label={label}
       className={cn(
-        "flex size-10 shrink-0 touch-manipulation items-center justify-center rounded-full text-white outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.96] motion-reduce:transition-none",
+        "flex size-10 shrink-0 touch-manipulation items-center justify-center text-white outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.96] motion-reduce:transition-none",
         className
       )}
+      data-icon="true"
+      data-shape="circle"
+      data-variant="ghost"
       onClick={(event) => {
         event.stopPropagation()
         onActivate()

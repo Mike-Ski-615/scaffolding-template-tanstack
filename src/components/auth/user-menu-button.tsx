@@ -26,13 +26,16 @@ export default function UserMenuButton({
           <Button
             aria-label={`打开${user.name}的账户菜单`}
             className={className}
+            data-icon={full ? undefined : "true"}
+            data-size="lg"
             data-slot={dataSlot}
+            data-variant="ghost"
           />
         }
       >
         <UserAvatar user={user} />
         {full && (
-          <span className="grid min-w-0 flex-1 gap-0.5 text-left text-sm leading-5">
+          <span className="grid min-w-0 flex-1 text-left text-sm leading-5">
             <span className="truncate text-sm leading-5 font-semibold text-foreground">
               {user.name}
             </span>

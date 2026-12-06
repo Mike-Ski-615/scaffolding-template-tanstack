@@ -25,6 +25,9 @@ export default function SettingsMainHeader({
       <Button
         type="button"
         aria-label="后退"
+        data-icon="true"
+        data-size="sm"
+        data-variant="ghost"
         disabled={!canGoBack}
         onClick={onBack}
       >
@@ -33,6 +36,9 @@ export default function SettingsMainHeader({
       <Button
         type="button"
         aria-label="前进"
+        data-icon="true"
+        data-size="sm"
+        data-variant="ghost"
         disabled={!canGoForward}
         onClick={onForward}
       >

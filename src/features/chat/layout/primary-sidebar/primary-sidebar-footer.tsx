@@ -25,6 +25,7 @@ function PrimaryFooterAvatar() {
           "lg:[transition:height_150ms_cubic-bezier(0.4,0,1,1),margin-block_150ms_ease-out,opacity_150ms_ease-out,filter_150ms_ease-out,visibility_0s_linear_150ms]"
         }
         data-slot="primary-footer-user"
+        data-variant="ghost"
       >
         <div className="size-6 animate-pulse rounded-full bg-muted" />
       </Button>
@@ -57,14 +58,18 @@ export default function PrimarySidebarFooter() {
     <footer className="flex shrink-0 flex-col p-2">
       <MobileAppDownloadTooltip
         trigger={
-          <Button aria-label="手机">
+          <Button aria-label="手机" data-icon="true" data-variant="ghost">
             <QrCode aria-hidden="true" />
           </Button>
         }
       />
       <SettingsDialog
         trigger={
-          <Button aria-label="设置" className="mt-1">
+          <Button
+            aria-label="设置"
+            data-icon="true"
+            data-variant="ghost"
+          >
             <Settings aria-hidden="true" />
           </Button>
         }

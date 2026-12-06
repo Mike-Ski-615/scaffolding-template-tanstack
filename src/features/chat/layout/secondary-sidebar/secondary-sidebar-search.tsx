@@ -1,5 +1,6 @@
-import { Input } from "@ui-sdk/react/input";
+import { Input, InputClear, InputGroup } from "@ui-sdk/react/input";
 import { cn } from "cn";
+import { XIcon } from "lucide-react";
 
 export default function SecondarySidebarSearch({
   className,
@@ -7,11 +8,18 @@ export default function SecondarySidebarSearch({
   className?: string;
 }) {
   return (
-    <Input
-      aria-label="搜索会话"
+    <InputGroup
       className={cn("w-full", className)}
-      placeholder="输入以搜索..."
-      type="search"
-    />
+      data-variant="default"
+    >
+      <Input
+        aria-label="搜索会话"
+        placeholder="输入以搜索..."
+        type="search"
+      />
+      <InputClear aria-label="清除搜索">
+        <XIcon aria-hidden="true" />
+      </InputClear>
+    </InputGroup>
   );
 }
