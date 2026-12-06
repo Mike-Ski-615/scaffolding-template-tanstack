@@ -1,0 +1,105 @@
+[data-slot="avatar"] {
+  --avatar-size: 2rem;
+  --avatar-radius: 9999px;
+  --avatar-border: var(--border);
+  --avatar-background: var(--muted);
+  --avatar-foreground: var(--muted-foreground);
+  --avatar-font-size: 0.875rem;
+  --avatar-overlay-blend: darken;
+
+  position: relative;
+  display: flex;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--avatar-radius);
+  user-select: none;
+}
+
+[data-slot="avatar"]::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--avatar-border);
+  border-radius: var(--avatar-radius);
+  content: "";
+  mix-blend-mode: var(--avatar-overlay-blend);
+  pointer-events: none;
+}
+
+[data-slot="avatar"][data-size="xs"] {
+  --avatar-size: 1.5rem;
+  --avatar-font-size: 0.75rem;
+}
+
+[data-slot="avatar"][data-size="sm"] {
+  --avatar-size: 1.75rem;
+  --avatar-font-size: 0.75rem;
+}
+
+[data-slot="avatar"][data-size="md"] {
+  --avatar-size: 2rem;
+  --avatar-font-size: 0.875rem;
+}
+
+[data-slot="avatar"][data-size="lg"] {
+  --avatar-size: 2.25rem;
+  --avatar-font-size: 0.875rem;
+}
+
+[data-slot="avatar"][data-shape="square"] {
+  --avatar-radius: 0;
+}
+
+[data-slot="avatar"][data-shape="sm"] {
+  --avatar-radius: 0.25rem;
+}
+
+[data-slot="avatar"][data-shape="md"] {
+  --avatar-radius: 0.5rem;
+}
+
+[data-slot="avatar"][data-shape="lg"] {
+  --avatar-radius: 0.75rem;
+}
+
+[data-slot="avatar"][data-shape="pill"] {
+  --avatar-radius: 9999px;
+}
+
+[data-slot="avatar"][data-shape="circle"] {
+  --avatar-radius: 50%;
+}
+
+[data-slot="avatar-image"] {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--avatar-radius);
+  object-fit: cover;
+}
+
+[data-slot="avatar-fallback"] {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--avatar-radius);
+  background: var(--avatar-background);
+  color: var(--avatar-foreground);
+  font-size: var(--avatar-font-size);
+}
+
+:where([data-color-scheme="dark"], [data-color-scheme="dark"] *)
+  [data-slot="avatar"] {
+  --avatar-overlay-blend: lighten;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where([data-color-scheme="system"], [data-color-scheme="system"] *)
+    [data-slot="avatar"] {
+    --avatar-overlay-blend: lighten;
+  }
+}

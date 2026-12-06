@@ -1,12 +1,14 @@
 import { Button } from "@ui-sdk/react/button";
 import { Menu, MenuTrigger } from "@ui-sdk/react/menu";
 import { ChevronsUpDown } from "lucide-react";
+import type { ReactNode } from "react";
 
 import type { User } from "#/lib/auth/auth";
 import UserAvatar from "./user-avatar";
 import UserMenuContent from "./user-menu";
 
 type UserMenuButtonProps = {
+  children?: ReactNode;
   className?: string;
   dataSlot?: string;
   full?: boolean;
@@ -14,6 +16,7 @@ type UserMenuButtonProps = {
 };
 
 export default function UserMenuButton({
+  children,
   className,
   dataSlot,
   full = false,
@@ -33,7 +36,7 @@ export default function UserMenuButton({
           />
         }
       >
-        <UserAvatar user={user} />
+        {children ?? <UserAvatar user={user} />}
         {full && (
           <span className="grid min-w-0 flex-1 text-left text-sm leading-5">
             <span className="truncate text-sm leading-5 font-semibold text-foreground">

@@ -11,7 +11,7 @@ export const auth = betterAuth({
     emailAndPassword: {
         enabled: true
     },
-    plugins: [tanstackStartCookies()]
+    plugins: [tanstackStartCookies()],
 });
 export type User = typeof auth.$Infer.Session.user
 

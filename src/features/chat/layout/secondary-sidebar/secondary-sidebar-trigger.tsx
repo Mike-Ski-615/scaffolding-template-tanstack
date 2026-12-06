@@ -1,5 +1,5 @@
 
-import { PanelLeftIcon } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import { Button } from "@ui-sdk/react/button";
 
@@ -17,7 +17,7 @@ export default function SecondarySidebarTrigger() {
       data-icon="true"
       data-variant="ghost"
     >
-      <PanelLeftIcon />
+      {open ? <PanelLeftClose /> : <PanelLeftOpen />}
     </Button>
   );
 }

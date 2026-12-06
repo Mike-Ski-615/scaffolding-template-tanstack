@@ -25,7 +25,7 @@ function SecondaryFooterUser() {
         data-size="lg"
         data-variant="ghost"
       >
-        <div className="size-8 shrink-0 animate-pulse bg-muted" />
+        <div className="size-8 shrink-0 animate-pulse rounded-full bg-muted" />
         <div className="grid min-w-0 flex-1 text-left text-sm leading-5">
           <span className="flex h-5 items-center">
             <div className="h-3 w-20 animate-pulse rounded-md bg-muted" />

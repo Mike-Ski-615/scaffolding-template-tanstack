@@ -14,7 +14,16 @@
 
 - Read `node_modules/@ui-sdk/react/docs/llms.txt` before changing ui-sdk UI.
 - Import each ui-sdk component from its own entry.
-- Style from `data-slot` and state attributes.
+- Pass ui-sdk style parameters through their `data-*` attributes, including
+  `data-variant`, `data-size`, `data-shape`, and component-specific state.
+- Give size-capable components a `data-size` scale with `xs`, `sm`, `md`,
+  `lg`, `xl`, and `2xl` stops. Expose only the stops that fit the component's
+  visual anatomy.
+- Give radius-capable components a `data-shape` scale from `none` to `full`.
+  Expose only the stops that fit the component's shape.
+- Derive each component's supported data parameters from its visual anatomy
+  instead of forcing identical parameter sets across components.
+- Style from `data-slot`, `data-*`, and state attributes.
 - Keep the `@ui-sdk/core/layer.css` import above Tailwind in `src/styles.css`.
 
 ## Validation

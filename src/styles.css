@@ -3,6 +3,7 @@
 @import "@ui-sdk/core/web.css" layer(components);
 @import "./components/ui/button.module.css" layer(components);
 @import "./components/ui/input.module.css" layer(components);
+@import "./components/ui/avatar.module.css" layer(components);
 
 @custom-variant dark {
   &:where([data-color-scheme="dark"], [data-color-scheme="dark"] *) {

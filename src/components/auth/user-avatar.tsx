@@ -12,9 +12,17 @@ export type UserAvatarData = {
   image?: string | null;
 };
 
-type UserAvatarProps = Omit<ComponentProps<typeof Avatar>, "children"> & {
-  user: UserAvatarData;
+type AvatarDataProps = {
+  [key: `data-${string}`]: string | number | boolean | undefined;
 };
+
+export type UserAvatarProps = Omit<
+  ComponentProps<typeof Avatar>,
+  "children"
+> &
+  AvatarDataProps & {
+    user: UserAvatarData;
+  };
 
 export default function UserAvatar({ user, ...props }: UserAvatarProps) {
   const avatar = new DiceBearAvatar(style, {

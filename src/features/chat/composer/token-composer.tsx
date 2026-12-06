@@ -93,12 +93,12 @@ export function TokenComposer() {
         </TriggerMenuContent>
       </TriggerMenu>
 
-      <div className="mx-auto w-full max-w-lg p-4 bg-accent">
+      <div className="mx-auto w-full max-w-lg p-2 bg-accent">
         <form className="flex w-full flex-col bg-background">
           <TokenInputEditor
             aria-label="消息内容"
             placeholder="Write a message…"
-            className="min-h-20 w-full p-2"
+            className="min-h-20 w-full"
           />
           <div className="flex items-center gap-2 p-2">
             <Button
