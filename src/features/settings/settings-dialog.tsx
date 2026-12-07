@@ -1,4 +1,3 @@
-
 import * as React from "react";
 
 import SettingsMain from "#/features/settings/layout/settings-main/settings-main";

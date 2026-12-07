@@ -1,9 +1,14 @@
+import { Link } from "@tanstack/react-router";
 import { Separator } from "@ui-sdk/react/separator";
 import { ChevronRightIcon } from "lucide-react";
+
+import { useNavLabel } from "#/features/chat/navigation/use-nav-label";
 
 import SecondarySidebarTrigger from "../secondary-sidebar/secondary-sidebar-trigger";
 
 export default function MainContentHeader() {
+  const navLabel = useNavLabel();
+
   return (
     <header
       className={
@@ -24,14 +29,14 @@ export default function MainContentHeader() {
       <nav aria-label="面包屑导航">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <li>
-            <a href="#">所有收件箱</a>
+            <Link to="/">首页</Link>
           </li>
           <li role="presentation" aria-hidden="true">
             <ChevronRightIcon className="size-3.5" />
           </li>
           <li>
             <span aria-current="page" className="font-semibold text-foreground">
-              收件箱
+              {navLabel}
             </span>
           </li>
         </ol>

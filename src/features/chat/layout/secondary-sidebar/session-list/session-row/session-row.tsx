@@ -9,13 +9,11 @@ import SessionContent from "./session-row-content";
 
 type SessionRowProps = {
   onSessionAction: (id: string, action: SessionCollectionAction) => void;
-  selected: boolean;
   session: ChatSession;
 };
 
 export default function SessionRow({
   onSessionAction,
-  selected,
   session,
 }: SessionRowProps) {
   const startActionsId = `${session.id}-start-actions`;
@@ -72,16 +70,16 @@ export default function SessionRow({
   return (
     <SessionSwipeRow
       value={session.id}
-      className="relative h-19 w-full overflow-clip bg-sidebar"
+      className={`relative h-19 w-full overflow-clip bg-sidebar rounded-2xl`}
     >
       {({
+        activate,
         close,
         closeDelete,
         closeRename,
         deleteOpen,
         openDelete,
         openRename,
-        openSession,
         openSide,
         renameOpen,
       }) => (
@@ -93,12 +91,15 @@ export default function SessionRow({
             <SessionContent
               active={openSide !== null}
               controlsId={openSide === "end" ? endActionsId : startActionsId}
-              onClick={openSession}
+              onClick={(event) => {
+                if (!activate()) {
+                  event.preventDefault()
+                }
+              }}
               onMenuAction={(value) =>
                 handleMenuAction(value, close, openRename, openDelete)
               }
               onMenuOpen={close}
-              selected={selected}
               session={session}
             />
           </SessionSwipeContent>

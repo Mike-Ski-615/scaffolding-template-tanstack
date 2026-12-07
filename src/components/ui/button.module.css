@@ -35,6 +35,7 @@
   font-weight: 500;
   line-height: var(--button-line-height);
   white-space: nowrap;
+  text-decoration: none;
   outline: none;
   cursor: pointer;
   user-select: none;

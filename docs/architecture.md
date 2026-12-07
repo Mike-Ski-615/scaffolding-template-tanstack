@@ -70,14 +70,23 @@ token tables and examples.
 TanStack route files should remain small. Authentication checks belong in
 `beforeLoad`; page assembly may render a feature layout.
 
-Persistent authenticated chrome lives in the pathless `_chat` layout route.
-The `_chat` segment does not appear in the URL, so its `ChatLayout` survives
-navigation between `/authenticated` and
-`/authenticated/session/$id`. The shared `<main data-slot="main">` lives inside
-the chat layout's scroll container, so route changes replace only its contents.
-Feature pages mark their content wrapper with `data-slot="chat-page"` and
-`data-panel="main"` or `data-panel="session"`; Tailwind `:has()` variants use
-those markers to choose the mobile panel while desktop keeps the full layout.
+The application is rooted at `/`. Persistent authenticated chrome lives in the
+pathless `_app` layout route, which owns the authentication guard and
+`ChatLayout`. The pathless `_auth` layout owns the shared authentication page
+shell. The `/sessions/$id` route is nested under the pathless
+`_conversations` group so the conversations navigation and session detail share
+one route family.
+
+The shared `<main data-slot="main">` lives inside the chat layout's scroll
+container, so route changes replace only its contents. Feature pages mark their
+content wrapper with `data-slot="chat-page"` and `data-panel="main"` or
+`data-panel="session"`; Tailwind `:has()` variants use those markers to choose
+the mobile panel while desktop keeps the full layout.
+
+Navigation links use TanStack Router's native `activeProps`, `data-status`, and
+`aria-current` behavior. Do not reintroduce manual active-item matching in the
+layout. Settings remain a dialog owned by the chat feature and keep their local
+section history; they are not part of the URL route tree.
 
 Generated `src/routeTree.gen.ts` is not edited manually.
 

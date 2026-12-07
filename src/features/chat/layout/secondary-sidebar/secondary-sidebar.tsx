@@ -1,4 +1,3 @@
-import type { ChatNavItem } from "#/features/chat/navigation/navigation-types";
 import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection";
 import type { ChatSession } from "#/features/chat/sessions/session-types";
 
@@ -7,18 +6,14 @@ import SecondarySidebarHeader from "./secondary-sidebar-header";
 import SessionList from "./session-list/session-list";
 
 export type SecondarySidebarProps = {
-  activeItem: ChatNavItem;
   onSessionAction: (id: string, action: SessionCollectionAction) => void;
   onOpenSession: (id: string) => void;
-  selectedId?: string;
   sessions: ChatSession[];
 };
 
 export default function SecondarySidebar({
-  activeItem,
   onSessionAction,
   onOpenSession,
-  selectedId,
   sessions,
 }: SecondarySidebarProps) {
   return (
@@ -53,7 +48,7 @@ export default function SecondarySidebar({
       data-panel="list"
       data-slot="secondary-sidebar"
     >
-      <SecondarySidebarHeader activeItem={activeItem} />
+      <SecondarySidebarHeader />
 
       {sessions.length === 0 && (
         <div
@@ -70,12 +65,11 @@ export default function SecondarySidebar({
         <SessionList
           onSessionAction={onSessionAction}
           onOpenSession={onOpenSession}
-          selectedId={selectedId}
           sessions={sessions}
         />
       )}
 
-      <SecondarySidebarFooter activeItem={activeItem} />
+      <SecondarySidebarFooter />
     </aside>
   );
 }

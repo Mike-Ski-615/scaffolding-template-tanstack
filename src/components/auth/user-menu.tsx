@@ -84,7 +84,7 @@ export default function UserMenuContent({
           await authClient.signOut({
             fetchOptions: {
               onSuccess: () => {
-                void navigate({ to: "/auth/login" });
+                void navigate({ to: "/login" });
               },
             },
           });

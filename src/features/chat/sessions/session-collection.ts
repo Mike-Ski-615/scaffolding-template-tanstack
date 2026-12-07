@@ -1,6 +1,4 @@
 
-import { useCallback, useReducer } from "react"
-
 import type { ChatSession } from "./session-types"
 
 export type SessionCollectionAction =
@@ -44,17 +42,38 @@ function sessionCollectionReducer(
   })
 }
 
-export function useSessionCollection(initialSessions: ChatSession[]) {
-  const [sessions, dispatch] = useReducer(
-    sessionCollectionReducer,
-    initialSessions
-  )
-  const applySessionAction = useCallback(
-    (sessionId: string, action: SessionCollectionAction) => {
-      dispatch({ action, sessionId })
-    },
-    []
-  )
+export type SessionStore = {
+  applySessionAction: (sessionId: string, action: SessionCollectionAction) => void
+  getSession: (id: string) => ChatSession | undefined
+  getSnapshot: () => ChatSession[]
+  subscribe: (listener: () => void) => () => void
+}
 
-  return { applySessionAction, sessions }
+export function createSessionStore(
+  initialSessions: ChatSession[]
+): SessionStore {
+  let sessions = initialSessions
+  const listeners = new Set<() => void>()
+
+  const emit = () => {
+    for (const listener of listeners) {
+      listener()
+    }
+  }
+
+  return {
+    applySessionAction: (sessionId, action) => {
+      sessions = sessionCollectionReducer(sessions, { action, sessionId })
+      emit()
+    },
+    getSession: (id) => sessions.find((session) => session.id === id),
+    getSnapshot: () => sessions,
+    subscribe: (listener) => {
+      listeners.add(listener)
+
+      return () => {
+        listeners.delete(listener)
+      }
+    },
+  }
 }

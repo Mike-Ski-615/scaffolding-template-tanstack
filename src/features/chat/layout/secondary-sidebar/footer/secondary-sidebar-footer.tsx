@@ -1,7 +1,6 @@
 import accountButtonStyles from "#/components/auth/account-button.module.css";
 import UserMenuButton from "#/components/auth/user-menu-button";
 import { authClient } from "#/lib/auth/auth-client";
-import type { ChatNavItem } from "#/features/chat/navigation/navigation-types";
 import { Button } from "@ui-sdk/react/button";
 import MobileNavigation from "../../mobile-navigation/mobile-navigation";
 import SecondarySidebarSearch from "../secondary-sidebar-search";
@@ -42,11 +41,7 @@ function SecondaryFooterUser() {
   );
 }
 
-export default function SecondarySidebarFooter({
-  activeItem,
-}: {
-  activeItem: ChatNavItem;
-}) {
+export default function SecondarySidebarFooter() {
   return (
     <footer
       className="flex w-(--secondary-sidebar-content-width) min-w-0 shrink-0 flex-col"
@@ -62,7 +57,7 @@ export default function SecondarySidebarFooter({
         data-slot="secondary-footer-controls"
       >
         <SecondarySidebarSearch className="min-w-0 flex-1" />
-        <MobileNavigation activeItem={activeItem} />
+        <MobileNavigation />
       </div>
       <SecondaryFooterUser />
     </footer>

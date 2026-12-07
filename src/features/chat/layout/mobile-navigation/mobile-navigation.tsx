@@ -10,15 +10,14 @@ import {
 import { Button } from "@ui-sdk/react/button";
 import { UserMenuIdentity } from "#/components/auth/user-menu";
 import { chatNavigationItems } from "#/features/chat/navigation/navigation-fixtures";
-import type { ChatNavItem } from "#/features/chat/navigation/navigation-types";
+import { useIsConversationRoute } from "#/features/chat/navigation/use-is-conversation-route";
 import { authClient } from "#/lib/auth/auth-client";
 import type { User } from "#/lib/auth/auth";
 import { cn } from "cn";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { CheckIcon, EllipsisIcon, LogOutIcon } from "lucide-react";
 
 type MobileNavigationProps = {
-  activeItem: ChatNavItem;
   className?: string;
 };
 
@@ -61,29 +60,23 @@ function MobileNavIdentity({
 }
 
 export default function MobileNavigation({
-  activeItem,
   className,
 }: MobileNavigationProps) {
   const { data: session, isPending, error } = authClient.useSession();
   const navigate = useNavigate();
   const user = !error ? session?.user : null;
+  const isConversationRoute = useIsConversationRoute();
 
   const handleAction = async (value: string) => {
     if (value === "logout") {
       await authClient.signOut({
         fetchOptions: {
           onSuccess: () => {
-            void navigate({ to: "/auth/login" });
+            void navigate({ to: "/login" });
           },
         },
       });
       return;
-    }
-
-    const item = chatNavigationItems.find((item) => item.id === value);
-
-    if (item) {
-      void navigate({ to: item.to });
     }
   };
 
@@ -114,23 +107,36 @@ export default function MobileNavigation({
           <MobileNavIdentity isPending={isPending} user={user} />
 
           <MenuGroup>
-            {chatNavigationItems.map((item) => {
-              const isActive = activeItem.id === item.id;
-
-              return (
-                <MenuItem
-                  key={item.id}
-                  aria-current={isActive ? "page" : undefined}
-                  value={item.id}
-                >
-                  <item.icon aria-hidden="true" />
-                  {item.label}
-                  {isActive && (
-                    <CheckIcon className="ms-auto size-4" aria-hidden="true" />
-                  )}
-                </MenuItem>
-              );
-            })}
+            {chatNavigationItems.map((item) => (
+              <MenuItem
+                key={item.id}
+                value={item.id}
+                render={
+                  <Link
+                    activeProps={{ "data-selected": "" }}
+                    aria-current={
+                      item.id === "conversations" && isConversationRoute
+                        ? "page"
+                        : undefined
+                    }
+                    className="group/mobile-nav-item"
+                    data-selected={
+                      item.id === "conversations" && isConversationRoute
+                        ? ""
+                        : undefined
+                    }
+                    to={item.to}
+                  />
+                }
+              >
+                <item.icon aria-hidden="true" />
+                {item.label}
+                <CheckIcon
+                  aria-hidden="true"
+                  className="ms-auto size-4 opacity-0 group-data-[selected]/mobile-nav-item:opacity-100"
+                />
+              </MenuItem>
+            ))}
           </MenuGroup>
           <MenuSeparator />
           <MenuItem destructive value="logout">

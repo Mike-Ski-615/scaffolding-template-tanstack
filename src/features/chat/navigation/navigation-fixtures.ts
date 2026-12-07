@@ -7,24 +7,24 @@ export const chatNavigationItems: ChatNavItem[] = [
     id: "conversations",
     label: "会话",
     icon: MessageSquare,
-    to: "/authenticated",
+    to: "/",
   },
   {
     id: "archive",
     label: "归档",
     icon: Archive,
-    to: "/authenticated/archive",
+    to: "/archive",
   },
   {
     id: "plugins",
     label: "插件",
     icon: Puzzle,
-    to: "/authenticated/plugins",
+    to: "/plugins",
   },
   {
     id: "library",
     label: "资料库",
     icon: Library,
-    to: "/authenticated/library",
+    to: "/library",
   },
 ];

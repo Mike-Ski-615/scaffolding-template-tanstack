@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
-import { useMatchRoute, useNavigate, useParams } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 
-import { chatNavigationItems } from "#/features/chat/navigation/navigation-fixtures";
-import {
-  useSessionCollection,
-  type SessionCollectionAction,
+import type {
+  SessionCollectionAction,
+  SessionStore,
 } from "#/features/chat/sessions/session-collection";
-import { sessionFixtures } from "#/features/chat/sessions/session-fixtures";
 import type { ChatSession } from "#/features/chat/sessions/session-types";
+import { useSessionStore } from "#/features/chat/sessions/use-session-store";
 
 import MainContent from "./main-content/main-content";
 import PrimarySidebar from "./primary-sidebar/primary-sidebar";
@@ -17,9 +16,14 @@ import { SecondarySidebarLayout } from "./secondary-sidebar/secondary-sidebar-pa
 import { SecondarySidebarProvider } from "./secondary-sidebar/secondary-sidebar-provider";
 import { useSecondarySidebarController } from "./secondary-sidebar/use-secondary-sidebar-controller";
 
-export function ChatLayout({ children }: { children: ReactNode }) {
-  const { applySessionAction, sessions } =
-    useSessionCollection(sessionFixtures);
+export function ChatLayout({
+  children,
+  sessionStore,
+}: {
+  children: ReactNode;
+  sessionStore: SessionStore;
+}) {
+  const { applySessionAction, sessions } = useSessionStore(sessionStore);
 
   return (
     <SecondarySidebarProvider>
@@ -44,24 +48,11 @@ function ChatLayoutContent({
 }) {
   const { setWidth, width } = useSecondarySidebarController();
   const navigate = useNavigate();
-  const params = useParams({ strict: false });
-  const matchRoute = useMatchRoute();
-  const activeItem =
-    chatNavigationItems
-      .filter((item) => item.id !== "conversations")
-      .find((item) => matchRoute({ to: item.to, fuzzy: true })) ??
-    chatNavigationItems[0];
 
   const openSession = (id: string) => {
     void navigate({
-      to: "/authenticated/session/$id",
+      to: "/sessions/$id",
       params: { id },
-    });
-  };
-
-  const openHome = () => {
-    void navigate({
-      to: "/authenticated",
     });
   };
 
@@ -73,10 +64,7 @@ function ChatLayoutContent({
       data-has-sessions={sessions.length > 0 ? "true" : "false"}
       data-slot="sidebar-wrapper"
     >
-      <PrimarySidebar
-        activeItem={activeItem}
-        onOpenHome={openHome}
-      />
+      <PrimarySidebar />
 
       <SecondarySidebarLayout
         aria-label="二级侧边栏与主内容"
@@ -85,10 +73,8 @@ function ChatLayoutContent({
         className="group/secondary-sidebar-layout flex min-h-0 min-w-0 flex-1 overflow-clip"
       >
         <SecondarySidebar
-          activeItem={activeItem}
           onSessionAction={onSessionAction}
           onOpenSession={openSession}
-          selectedId={params.id}
           sessions={sessions}
         />
 

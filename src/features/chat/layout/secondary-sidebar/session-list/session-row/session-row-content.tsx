@@ -6,9 +6,11 @@ import {
   Pin,
   Trash2,
 } from "lucide-react";
+import type { MouseEventHandler } from "react";
 
 import UserAvatar from "#/components/auth/user-avatar";
 import type { ChatSession } from "#/features/chat/sessions/session-types";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@ui-sdk/react/button";
 import {
   Menu,
@@ -24,10 +26,9 @@ import styles from "./session-row-content.module.css";
 type SessionContentProps = {
   active: boolean;
   controlsId: string;
-  onClick: () => void;
+  onClick: MouseEventHandler<HTMLElement>;
   onMenuAction: (value: string) => void;
   onMenuOpen: () => void;
-  selected: boolean;
   session: ChatSession;
 };
 
@@ -37,7 +38,6 @@ export default function SessionContent({
   onClick,
   onMenuAction,
   onMenuOpen,
-  selected,
   session,
 }: SessionContentProps) {
   return (
@@ -55,15 +55,22 @@ export default function SessionContent({
       >
         <Button
           aria-controls={controlsId}
-          aria-current={selected ? "page" : undefined}
           aria-expanded={active}
           aria-label={`${session.name}的会话`}
           className={styles.root}
           data-press="none"
-          data-selected={selected ? "" : undefined}
-          data-shape="none"
+          data-shape="xl"
           data-variant="ghost"
           onClick={onClick}
+          render={
+            <Link
+              activeProps={{ "data-selected": "" }}
+              draggable={false}
+              onDragStart={(event) => event.preventDefault()}
+              params={{ id: session.id }}
+              to="/sessions/$id"
+            />
+          }
           tabIndex={-1}
         >
           <span className="relative size-10 shrink-0">

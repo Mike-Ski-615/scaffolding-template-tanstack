@@ -9,37 +9,44 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as ChatRouteImport } from './routes/_chat'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as ChatAuthenticatedRouteImport } from './routes/_chat/authenticated'
-import { Route as AuthLoginRouteImport } from './routes/auth/login'
-import { Route as AuthRegisterRouteImport } from './routes/auth/register'
-import { Route as ChatAuthenticatedIndexRouteImport } from './routes/_chat/authenticated/index'
-import { Route as ChatAuthenticatedArchiveRouteImport } from './routes/_chat/authenticated/archive'
-import { Route as ChatAuthenticatedLibraryRouteImport } from './routes/_chat/authenticated/library'
-import { Route as ChatAuthenticatedPluginsRouteImport } from './routes/_chat/authenticated/plugins'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as AppConversationsRouteImport } from './routes/_app._conversations'
+import { Route as AppArchiveRouteImport } from './routes/_app.archive'
+import { Route as AppLibraryRouteImport } from './routes/_app.library'
+import { Route as AppPluginsRouteImport } from './routes/_app.plugins'
+import { Route as AuthLoginRouteImport } from './routes/_auth.login'
+import { Route as AuthRegisterRouteImport } from './routes/_auth.register'
+import { Route as AppConversationsIndexRouteImport } from './routes/_app._conversations.index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as ChatAuthenticatedSessionIdRouteImport } from './routes/_chat/authenticated/session/$id'
+import { Route as AppConversationsSessionsIdRouteImport } from './routes/_app._conversations.sessions.$id'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChatRoute = ChatRouteImport.update({
-  id: '/_chat',
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+  id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ChatAuthenticatedRoute = ChatAuthenticatedRouteImport.update({
-  id: '/authenticated',
-  path: '/authenticated',
-  getParentRoute: () => ChatRoute,
+const AppConversationsRoute = AppConversationsRouteImport.update({
+  id: '/_conversations',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppArchiveRoute = AppArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLibraryRoute = AppLibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPluginsRoute = AppPluginsRouteImport.update({
+  id: '/plugins',
+  path: '/plugins',
+  getParentRoute: () => AppRoute,
 } as any)
 const AuthLoginRoute = AuthLoginRouteImport.update({
   id: '/login',
@@ -51,201 +58,163 @@ const AuthRegisterRoute = AuthRegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => AuthRoute,
 } as any)
-const ChatAuthenticatedIndexRoute = ChatAuthenticatedIndexRouteImport.update({
+const AppConversationsIndexRoute = AppConversationsIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => ChatAuthenticatedRoute,
+  getParentRoute: () => AppConversationsRoute,
 } as any)
-const ChatAuthenticatedArchiveRoute =
-  ChatAuthenticatedArchiveRouteImport.update({
-    id: '/archive',
-    path: '/archive',
-    getParentRoute: () => ChatAuthenticatedRoute,
-  } as any)
-const ChatAuthenticatedLibraryRoute =
-  ChatAuthenticatedLibraryRouteImport.update({
-    id: '/library',
-    path: '/library',
-    getParentRoute: () => ChatAuthenticatedRoute,
-  } as any)
-const ChatAuthenticatedPluginsRoute =
-  ChatAuthenticatedPluginsRouteImport.update({
-    id: '/plugins',
-    path: '/plugins',
-    getParentRoute: () => ChatAuthenticatedRoute,
-  } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ChatAuthenticatedSessionIdRoute =
-  ChatAuthenticatedSessionIdRouteImport.update({
-    id: '/session/$id',
-    path: '/session/$id',
-    getParentRoute: () => ChatAuthenticatedRoute,
+const AppConversationsSessionsIdRoute =
+  AppConversationsSessionsIdRouteImport.update({
+    id: '/sessions/$id',
+    path: '/sessions/$id',
+    getParentRoute: () => AppConversationsRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/auth': typeof AuthRouteWithChildren
-  '/authenticated': typeof ChatAuthenticatedRouteWithChildren
-  '/auth/login': typeof AuthLoginRoute
-  '/auth/register': typeof AuthRegisterRoute
-  '/authenticated/archive': typeof ChatAuthenticatedArchiveRoute
-  '/authenticated/library': typeof ChatAuthenticatedLibraryRoute
-  '/authenticated/plugins': typeof ChatAuthenticatedPluginsRoute
+  '/': typeof AppConversationsIndexRoute
+  '/archive': typeof AppArchiveRoute
+  '/library': typeof AppLibraryRoute
+  '/plugins': typeof AppPluginsRoute
+  '/login': typeof AuthLoginRoute
+  '/register': typeof AuthRegisterRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/authenticated/': typeof ChatAuthenticatedIndexRoute
-  '/authenticated/session/$id': typeof ChatAuthenticatedSessionIdRoute
+  '/sessions/$id': typeof AppConversationsSessionsIdRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/auth': typeof AuthRouteWithChildren
-  '/auth/login': typeof AuthLoginRoute
-  '/auth/register': typeof AuthRegisterRoute
-  '/authenticated/archive': typeof ChatAuthenticatedArchiveRoute
-  '/authenticated/library': typeof ChatAuthenticatedLibraryRoute
-  '/authenticated/plugins': typeof ChatAuthenticatedPluginsRoute
+  '/': typeof AppConversationsIndexRoute
+  '/archive': typeof AppArchiveRoute
+  '/library': typeof AppLibraryRoute
+  '/plugins': typeof AppPluginsRoute
+  '/login': typeof AuthLoginRoute
+  '/register': typeof AuthRegisterRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/authenticated': typeof ChatAuthenticatedIndexRoute
-  '/authenticated/session/$id': typeof ChatAuthenticatedSessionIdRoute
+  '/sessions/$id': typeof AppConversationsSessionsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/_chat': typeof ChatRouteWithChildren
-  '/auth': typeof AuthRouteWithChildren
-  '/_chat/authenticated': typeof ChatAuthenticatedRouteWithChildren
-  '/auth/login': typeof AuthLoginRoute
-  '/auth/register': typeof AuthRegisterRoute
-  '/_chat/authenticated/archive': typeof ChatAuthenticatedArchiveRoute
-  '/_chat/authenticated/library': typeof ChatAuthenticatedLibraryRoute
-  '/_chat/authenticated/plugins': typeof ChatAuthenticatedPluginsRoute
+  '/_app': typeof AppRouteWithChildren
+  '/_auth': typeof AuthRouteWithChildren
+  '/_app/_conversations': typeof AppConversationsRouteWithChildren
+  '/_app/archive': typeof AppArchiveRoute
+  '/_app/library': typeof AppLibraryRoute
+  '/_app/plugins': typeof AppPluginsRoute
+  '/_auth/login': typeof AuthLoginRoute
+  '/_auth/register': typeof AuthRegisterRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/_chat/authenticated/': typeof ChatAuthenticatedIndexRoute
-  '/_chat/authenticated/session/$id': typeof ChatAuthenticatedSessionIdRoute
+  '/_app/_conversations/': typeof AppConversationsIndexRoute
+  '/_app/_conversations/sessions/$id': typeof AppConversationsSessionsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/auth'
-    | '/authenticated'
-    | '/auth/login'
-    | '/auth/register'
-    | '/authenticated/archive'
-    | '/authenticated/library'
-    | '/authenticated/plugins'
+    | '/archive'
+    | '/library'
+    | '/plugins'
+    | '/login'
+    | '/register'
     | '/api/auth/$'
-    | '/authenticated/'
-    | '/authenticated/session/$id'
+    | '/sessions/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/auth'
-    | '/auth/login'
-    | '/auth/register'
-    | '/authenticated/archive'
-    | '/authenticated/library'
-    | '/authenticated/plugins'
+    | '/archive'
+    | '/library'
+    | '/plugins'
+    | '/login'
+    | '/register'
     | '/api/auth/$'
-    | '/authenticated'
-    | '/authenticated/session/$id'
+    | '/sessions/$id'
   id:
     | '__root__'
-    | '/'
-    | '/_chat'
-    | '/auth'
-    | '/_chat/authenticated'
-    | '/auth/login'
-    | '/auth/register'
-    | '/_chat/authenticated/archive'
-    | '/_chat/authenticated/library'
-    | '/_chat/authenticated/plugins'
+    | '/_app'
+    | '/_auth'
+    | '/_app/_conversations'
+    | '/_app/archive'
+    | '/_app/library'
+    | '/_app/plugins'
+    | '/_auth/login'
+    | '/_auth/register'
     | '/api/auth/$'
-    | '/_chat/authenticated/'
-    | '/_chat/authenticated/session/$id'
+    | '/_app/_conversations/'
+    | '/_app/_conversations/sessions/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  ChatRoute: typeof ChatRouteWithChildren
+  AppRoute: typeof AppRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_chat': {
-      id: '/_chat'
+    '/_app': {
+      id: '/_app'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof ChatRouteImport
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_chat/authenticated': {
-      id: '/_chat/authenticated'
-      path: '/authenticated'
-      fullPath: '/authenticated'
-      preLoaderRoute: typeof ChatAuthenticatedRouteImport
-      parentRoute: typeof ChatRoute
+    '/_app/_conversations': {
+      id: '/_app/_conversations'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppConversationsRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/auth/login': {
-      id: '/auth/login'
+    '/_app/archive': {
+      id: '/_app/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof AppArchiveRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/library': {
+      id: '/_app/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof AppLibraryRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/plugins': {
+      id: '/_app/plugins'
+      path: '/plugins'
+      fullPath: '/plugins'
+      preLoaderRoute: typeof AppPluginsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_auth/login': {
+      id: '/_auth/login'
       path: '/login'
-      fullPath: '/auth/login'
+      fullPath: '/login'
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/auth/register': {
-      id: '/auth/register'
+    '/_auth/register': {
+      id: '/_auth/register'
       path: '/register'
-      fullPath: '/auth/register'
+      fullPath: '/register'
       preLoaderRoute: typeof AuthRegisterRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_chat/authenticated/': {
-      id: '/_chat/authenticated/'
+    '/_app/_conversations/': {
+      id: '/_app/_conversations/'
       path: '/'
-      fullPath: '/authenticated/'
-      preLoaderRoute: typeof ChatAuthenticatedIndexRouteImport
-      parentRoute: typeof ChatAuthenticatedRoute
-    }
-    '/_chat/authenticated/archive': {
-      id: '/_chat/authenticated/archive'
-      path: '/archive'
-      fullPath: '/authenticated/archive'
-      preLoaderRoute: typeof ChatAuthenticatedArchiveRouteImport
-      parentRoute: typeof ChatAuthenticatedRoute
-    }
-    '/_chat/authenticated/library': {
-      id: '/_chat/authenticated/library'
-      path: '/library'
-      fullPath: '/authenticated/library'
-      preLoaderRoute: typeof ChatAuthenticatedLibraryRouteImport
-      parentRoute: typeof ChatAuthenticatedRoute
-    }
-    '/_chat/authenticated/plugins': {
-      id: '/_chat/authenticated/plugins'
-      path: '/plugins'
-      fullPath: '/authenticated/plugins'
-      preLoaderRoute: typeof ChatAuthenticatedPluginsRouteImport
-      parentRoute: typeof ChatAuthenticatedRoute
+      fullPath: '/'
+      preLoaderRoute: typeof AppConversationsIndexRouteImport
+      parentRoute: typeof AppConversationsRoute
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -254,44 +223,44 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_chat/authenticated/session/$id': {
-      id: '/_chat/authenticated/session/$id'
-      path: '/session/$id'
-      fullPath: '/authenticated/session/$id'
-      preLoaderRoute: typeof ChatAuthenticatedSessionIdRouteImport
-      parentRoute: typeof ChatAuthenticatedRoute
+    '/_app/_conversations/sessions/$id': {
+      id: '/_app/_conversations/sessions/$id'
+      path: '/sessions/$id'
+      fullPath: '/sessions/$id'
+      preLoaderRoute: typeof AppConversationsSessionsIdRouteImport
+      parentRoute: typeof AppConversationsRoute
     }
   }
 }
 
-interface ChatAuthenticatedRouteChildren {
-  ChatAuthenticatedArchiveRoute: typeof ChatAuthenticatedArchiveRoute
-  ChatAuthenticatedLibraryRoute: typeof ChatAuthenticatedLibraryRoute
-  ChatAuthenticatedPluginsRoute: typeof ChatAuthenticatedPluginsRoute
-  ChatAuthenticatedIndexRoute: typeof ChatAuthenticatedIndexRoute
-  ChatAuthenticatedSessionIdRoute: typeof ChatAuthenticatedSessionIdRoute
+interface AppConversationsRouteChildren {
+  AppConversationsIndexRoute: typeof AppConversationsIndexRoute
+  AppConversationsSessionsIdRoute: typeof AppConversationsSessionsIdRoute
 }
 
-const ChatAuthenticatedRouteChildren: ChatAuthenticatedRouteChildren = {
-  ChatAuthenticatedArchiveRoute: ChatAuthenticatedArchiveRoute,
-  ChatAuthenticatedLibraryRoute: ChatAuthenticatedLibraryRoute,
-  ChatAuthenticatedPluginsRoute: ChatAuthenticatedPluginsRoute,
-  ChatAuthenticatedIndexRoute: ChatAuthenticatedIndexRoute,
-  ChatAuthenticatedSessionIdRoute: ChatAuthenticatedSessionIdRoute,
+const AppConversationsRouteChildren: AppConversationsRouteChildren = {
+  AppConversationsIndexRoute: AppConversationsIndexRoute,
+  AppConversationsSessionsIdRoute: AppConversationsSessionsIdRoute,
 }
 
-const ChatAuthenticatedRouteWithChildren =
-  ChatAuthenticatedRoute._addFileChildren(ChatAuthenticatedRouteChildren)
+const AppConversationsRouteWithChildren =
+  AppConversationsRoute._addFileChildren(AppConversationsRouteChildren)
 
-interface ChatRouteChildren {
-  ChatAuthenticatedRoute: typeof ChatAuthenticatedRouteWithChildren
+interface AppRouteChildren {
+  AppConversationsRoute: typeof AppConversationsRouteWithChildren
+  AppArchiveRoute: typeof AppArchiveRoute
+  AppLibraryRoute: typeof AppLibraryRoute
+  AppPluginsRoute: typeof AppPluginsRoute
 }
 
-const ChatRouteChildren: ChatRouteChildren = {
-  ChatAuthenticatedRoute: ChatAuthenticatedRouteWithChildren,
+const AppRouteChildren: AppRouteChildren = {
+  AppConversationsRoute: AppConversationsRouteWithChildren,
+  AppArchiveRoute: AppArchiveRoute,
+  AppLibraryRoute: AppLibraryRoute,
+  AppPluginsRoute: AppPluginsRoute,
 }
 
-const ChatRouteWithChildren = ChatRoute._addFileChildren(ChatRouteChildren)
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 interface AuthRouteChildren {
   AuthLoginRoute: typeof AuthLoginRoute
@@ -306,8 +275,7 @@ const AuthRouteChildren: AuthRouteChildren = {
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  ChatRoute: ChatRouteWithChildren,
+  AppRoute: AppRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }

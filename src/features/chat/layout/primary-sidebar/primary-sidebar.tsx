@@ -3,21 +3,14 @@ import { Command } from "lucide-react";
 
 import { Button } from "@ui-sdk/react/button";
 import { chatNavigationItems } from "#/features/chat/navigation/navigation-fixtures";
-import type { ChatNavItem } from "#/features/chat/navigation/navigation-types";
+import { useIsConversationRoute } from "#/features/chat/navigation/use-is-conversation-route";
 
 import { useSecondarySidebarController } from "../secondary-sidebar/use-secondary-sidebar-controller";
 import PrimarySidebarFooter from "./primary-sidebar-footer";
 
-export type PrimarySidebarProps = {
-  activeItem: ChatNavItem;
-  onOpenHome: () => void;
-};
-
-export default function PrimarySidebar({
-  activeItem,
-  onOpenHome,
-}: PrimarySidebarProps) {
+export default function PrimarySidebar() {
   const { openSidebar } = useSecondarySidebarController();
+  const isConversationRoute = useIsConversationRoute();
 
   return (
     <aside
@@ -37,7 +30,7 @@ export default function PrimarySidebar({
           aria-label="聊天首页"
           data-icon="true"
           data-variant="ghost"
-          onClick={onOpenHome}
+          render={<Link to="/" />}
         >
           <Command aria-hidden="true" />
         </Button>
@@ -48,27 +41,34 @@ export default function PrimarySidebar({
         className="flex min-h-0 flex-1 flex-col overflow-hidden p-2"
       >
         <ul className="flex w-full min-w-0 flex-col gap-1">
-          {chatNavigationItems.map((item) => {
-            const isActive = activeItem.id === item.id;
-
-            return (
-              <li key={item.id}>
-                <Button
-                  aria-current={isActive ? "page" : undefined}
-                  aria-label={item.label}
-                  data-icon="true"
-                  data-selected={isActive ? "" : undefined}
-                  data-variant="ghost"
-                  onClick={openSidebar}
-                  render={
-                    <Link to={item.to} />
-                  }
-                >
-                  <item.icon aria-hidden="true" />
-                </Button>
-              </li>
-            );
-          })}
+          {chatNavigationItems.map((item) => (
+            <li key={item.id}>
+              <Button
+                aria-current={
+                  item.id === "conversations" && isConversationRoute
+                    ? "page"
+                    : undefined
+                }
+                aria-label={item.label}
+                data-icon="true"
+                data-selected={
+                  item.id === "conversations" && isConversationRoute
+                    ? ""
+                    : undefined
+                }
+                data-variant="ghost"
+                onClick={openSidebar}
+                render={
+                  <Link
+                    activeProps={{ "data-selected": "" }}
+                    to={item.to}
+                  />
+                }
+              >
+                <item.icon aria-hidden="true" />
+              </Button>
+            </li>
+          ))}
         </ul>
       </nav>
 

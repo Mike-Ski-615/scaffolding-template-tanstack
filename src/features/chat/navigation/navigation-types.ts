@@ -5,8 +5,8 @@ export type ChatNavItem = {
   label: string;
   icon: LucideIcon;
   to:
-    | "/authenticated"
-    | "/authenticated/archive"
-    | "/authenticated/plugins"
-    | "/authenticated/library";
+    | "/"
+    | "/archive"
+    | "/plugins"
+    | "/library";
 };

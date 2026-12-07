@@ -7,14 +7,12 @@ import { SessionSwipeList } from "./session-swipe-parts";
 type SessionListProps = {
   onSessionAction: (id: string, action: SessionCollectionAction) => void;
   onOpenSession: (id: string) => void;
-  selectedId?: string;
   sessions: ChatSession[];
 };
 
 export default function SessionList({
   onSessionAction,
   onOpenSession,
-  selectedId,
   sessions,
 }: SessionListProps) {
   return (
@@ -24,14 +22,13 @@ export default function SessionList({
     >
       <SessionSwipeList
         aria-label="会话列表"
-        className="flex w-full min-w-0 flex-col"
+        className="flex w-full min-w-0 flex-col gap-1"
         onOpenSession={onOpenSession}
       >
         {sessions.map((session) => (
           <SessionRow
             key={session.id}
             onSessionAction={onSessionAction}
-            selected={session.id === selectedId}
             session={session}
           />
         ))}
