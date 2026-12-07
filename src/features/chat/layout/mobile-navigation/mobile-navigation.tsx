@@ -19,6 +19,7 @@ import { CheckIcon, EllipsisIcon, LogOutIcon } from "lucide-react";
 
 type MobileNavigationProps = {
   className?: string;
+  large?: boolean;
 };
 
 function MobileNavIdentity({
@@ -61,6 +62,7 @@ function MobileNavIdentity({
 
 export default function MobileNavigation({
   className,
+  large = false,
 }: MobileNavigationProps) {
   const { data: session, isPending, error } = authClient.useSession();
   const navigate = useNavigate();
@@ -92,7 +94,7 @@ export default function MobileNavigation({
             <Button
               aria-label="打开导航和账户菜单"
               data-icon="true"
-              data-size="sm"
+              data-size={large ? "xl" : "sm"}
               data-variant="ghost"
             />
           }

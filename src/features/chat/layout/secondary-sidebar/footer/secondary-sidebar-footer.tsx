@@ -2,6 +2,8 @@ import accountButtonStyles from "#/components/auth/account-button.module.css";
 import UserMenuButton from "#/components/auth/user-menu-button";
 import { authClient } from "#/lib/auth/auth-client";
 import { Button } from "@ui-sdk/react/button";
+import { useIsHomeRoute } from "#/features/chat/navigation/use-is-home-route";
+import { cn } from "cn";
 import MobileNavigation from "../../mobile-navigation/mobile-navigation";
 import SecondarySidebarSearch from "../secondary-sidebar-search";
 
@@ -42,22 +44,25 @@ function SecondaryFooterUser() {
 }
 
 export default function SecondarySidebarFooter() {
+  const isHomeRoute = useIsHomeRoute();
+
   return (
     <footer
       className="flex w-(--secondary-sidebar-content-width) min-w-0 shrink-0 flex-col"
       data-slot="secondary-footer"
     >
       <div
-        className={
-          "box-border flex h-12 items-center gap-2 overflow-clip p-2 opacity-100 visible " +
-          "[transition:height_200ms_cubic-bezier(0.22,1,0.36,1),padding-block_200ms_ease-out,opacity_200ms_ease-out,visibility_0s_linear_0s] " +
-          "motion-reduce:transition-none! sm:h-0 sm:p-0 sm:opacity-0 sm:invisible " +
-          "sm:[transition:height_150ms_cubic-bezier(0.4,0,1,1),padding-block_150ms_ease-out,opacity_150ms_ease-out,visibility_0s_linear_150ms]"
-        }
+        className={cn(
+          "box-border flex h-12 items-center gap-2 overflow-clip p-2 opacity-100 visible [transition:height_200ms_cubic-bezier(0.22,1,0.36,1),padding-block_200ms_ease-out,opacity_200ms_ease-out,visibility_0s_linear_0s] motion-reduce:transition-none! sm:h-0 sm:p-0 sm:opacity-0 sm:invisible sm:[transition:height_150ms_cubic-bezier(0.4,0,1,1),padding-block_150ms_ease-out,opacity_150ms_ease-out,visibility_0s_linear_150ms]",
+          isHomeRoute && "max-sm:h-14"
+        )}
         data-slot="secondary-footer-controls"
       >
-        <SecondarySidebarSearch className="min-w-0 flex-1" />
-        <MobileNavigation />
+        <SecondarySidebarSearch
+          className="min-w-0 flex-1"
+          large={isHomeRoute}
+        />
+        <MobileNavigation large={isHomeRoute} />
       </div>
       <SecondaryFooterUser />
     </footer>
