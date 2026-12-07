@@ -1,5 +1,0 @@
-.navButton[data-slot="button"] {
-  width: 100%;
-  justify-content: flex-start;
-  gap: 0.5rem;
-}

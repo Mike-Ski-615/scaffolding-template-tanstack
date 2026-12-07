@@ -1,5 +1,6 @@
-import accountButtonStyles from "#/components/auth/account-button.module.css";
-import UserMenuButton from "#/components/auth/user-menu-button";
+import UserMenuButton, {
+  getAccountButtonClassName,
+} from "#/components/auth/user-menu-button";
 import { authClient } from "#/lib/auth/auth-client";
 import { Button } from "@ui-sdk/react/button";
 import MobileNavigation from "../../mobile-navigation/mobile-navigation";
@@ -13,7 +14,7 @@ function SecondaryFooterUser() {
       <Button
         disabled
         aria-label="正在加载账户"
-        className={accountButtonStyles.root}
+        className={getAccountButtonClassName("secondary-footer-user")}
         data-name="secondary-footer-user"
         data-size="2xl"
         data-variant="ghost"

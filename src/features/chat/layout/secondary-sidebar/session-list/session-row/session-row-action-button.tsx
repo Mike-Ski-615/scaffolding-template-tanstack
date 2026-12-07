@@ -1,12 +1,20 @@
 import { Button } from "@ui-sdk/react/button";
+import { cn } from "cn";
 import type { LucideIcon } from "lucide-react";
 
-import styles from "./session-row-action-button.module.css";
+type SessionActionIntent = "rename" | "archive" | "pin" | "delete";
+
+const intentClassName: Record<SessionActionIntent, string> = {
+  archive: "bg-slate-600 hover:bg-slate-600/80",
+  delete: "bg-red-600 hover:bg-red-600/80",
+  pin: "bg-orange-600 hover:bg-orange-600/80",
+  rename: "bg-amber-600 hover:bg-amber-600/80",
+} as const;
 
 type SessionActionButtonProps = {
   disabled: boolean;
   icon: LucideIcon;
-  intent: "rename" | "archive" | "pin" | "delete";
+  intent: SessionActionIntent;
   label: string;
   onActivate: () => void;
 };
@@ -21,7 +29,7 @@ export default function SessionActionButton({
   return (
     <Button
       aria-label={label}
-      className={styles.root}
+      className={cn("text-white", intentClassName[intent])}
       data-icon="true"
       data-intent={intent}
       data-shape="full"

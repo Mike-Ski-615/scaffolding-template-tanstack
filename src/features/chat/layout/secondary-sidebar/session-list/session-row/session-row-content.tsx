@@ -20,7 +20,6 @@ import {
   MenuSeparator,
 } from "@ui-sdk/react/menu";
 import { cn } from "cn";
-import styles from "./session-row-content.module.css";
 
 const sessionDateFormatter = new Intl.DateTimeFormat("zh-CN", {
   day: "numeric",
@@ -69,7 +68,7 @@ export default function SessionContent({
           aria-controls={controlsId}
           aria-expanded={active}
           aria-label={`${session.title}的会话`}
-          className={styles.root}
+          className="relative z-10 h-19 w-full gap-4"
           data-press="none"
           data-shape="xl"
           data-variant="ghost"

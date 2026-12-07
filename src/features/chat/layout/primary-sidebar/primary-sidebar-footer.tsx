@@ -1,8 +1,9 @@
 
 import { QrCode, Settings } from "lucide-react";
 
-import accountButtonStyles from "#/components/auth/account-button.module.css";
-import UserMenuButton from "#/components/auth/user-menu-button";
+import UserMenuButton, {
+  getAccountButtonClassName,
+} from "#/components/auth/user-menu-button";
 import UserAvatar from "#/components/auth/user-avatar";
 import { authClient } from "#/lib/auth/auth-client";
 import MobileAppDownloadTooltip from "#/features/mobile-app-download/mobile-app-download-tooltip";
@@ -17,7 +18,7 @@ function PrimaryFooterAvatar() {
       <Button
         disabled
         aria-label="正在加载账户"
-        className={accountButtonStyles.root}
+        className={getAccountButtonClassName("primary-footer-user")}
         data-name="primary-footer-user"
         data-size="md"
         data-variant="ghost"

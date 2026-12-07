@@ -4,7 +4,6 @@ import type { SettingsSectionName } from "#/features/settings/navigation/setting
 
 import { Button } from "@ui-sdk/react/button";
 
-import styles from "./settings-sidebar.module.css";
 import SettingsSidebarProfile from "./settings-sidebar-profile";
 
 type SettingsSidebarProps = {
@@ -29,7 +28,7 @@ export default function SettingsSidebar({
               <li key={item.name}>
                 <Button
                   type="button"
-                  className={styles.navButton}
+                  className="w-full justify-start gap-2"
                   aria-current={active ? "page" : undefined}
                   data-selected={active ? "" : undefined}
                   data-size="sm"
