@@ -1,21 +1,14 @@
 import { Outlet, createFileRoute, redirect } from "@tanstack/react-router"
 
 import { getSession } from "#/lib/auth/auth.functions"
-import {
-  authSearchSchema,
-  getSafeRedirectPath,
-} from "#/schemas/navigation"
 
 export const Route = createFileRoute("/_auth")({
-  validateSearch: authSearchSchema,
-  beforeLoad: async ({ location }) => {
+  beforeLoad: async () => {
     const session = await getSession()
 
     if (session) {
-      const redirectTo = (location.search as { redirect?: string }).redirect
-
       throw redirect({
-        href: getSafeRedirectPath(redirectTo),
+        to: "/",
       })
     }
   },

@@ -7,12 +7,11 @@ import AppNotFound from "#/features/errors/app-not-found"
 import { getSession } from "#/lib/auth/auth.functions"
 
 export const Route = createFileRoute("/_app")({
-  beforeLoad: async ({ location }) => {
+  beforeLoad: async () => {
     const session = await getSession()
 
     if (!session) {
       throw redirect({
-        search: { redirect: location.href },
         to: "/login",
       })
     }

@@ -3,11 +3,5 @@ import { createFileRoute } from "@tanstack/react-router"
 import LoginPage from "#/features/auth/login/login-page"
 
 export const Route = createFileRoute("/_auth/login")({
-  component: LoginRoute,
+  component: LoginPage,
 })
-
-function LoginRoute() {
-  const { redirect } = Route.useSearch()
-
-  return <LoginPage redirectTo={redirect} />
-}

@@ -21,11 +21,7 @@ import {
   UserIcon,
 } from "lucide-react";
 
-type LoginPageProps = {
-  redirectTo?: string;
-};
-
-export default function LoginPage({ redirectTo }: LoginPageProps) {
+export default function LoginPage() {
   const navigate = useNavigate();
   const form = useForm({
     defaultValues: {
@@ -41,7 +37,7 @@ export default function LoginPage({ redirectTo }: LoginPageProps) {
         {
           onSuccess: () => {
             toast.success("登录成功，欢迎回来");
-            void navigate({ href: redirectTo ?? "/", replace: true });
+            void navigate({ replace: true, to: "/" });
           },
           onError: (ctx) => {
             toast.error(ctx.error.message);

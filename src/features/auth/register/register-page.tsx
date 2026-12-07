@@ -21,11 +21,7 @@ import {
   UserPlusIcon,
 } from "lucide-react";
 
-type RegisterPageProps = {
-  redirectTo?: string;
-};
-
-export default function RegisterPage({ redirectTo }: RegisterPageProps) {
+export default function RegisterPage() {
   const navigate = useNavigate();
   const form = useForm({
     defaultValues: {
@@ -42,10 +38,7 @@ export default function RegisterPage({ redirectTo }: RegisterPageProps) {
         {
           onSuccess: () => {
             toast.success("注册成功，请登录");
-            void navigate({
-              search: redirectTo ? { redirect: redirectTo } : {},
-              to: "/login",
-            });
+            void navigate({ to: "/login" });
           },
           onError: (ctx) => {
             toast.error(ctx.error.message);
