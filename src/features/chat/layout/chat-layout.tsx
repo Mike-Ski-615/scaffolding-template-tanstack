@@ -51,26 +51,17 @@ function ChatLayoutContent({
       .filter((item) => item.id !== "conversations")
       .find((item) => matchRoute({ to: item.to, fuzzy: true })) ??
     chatNavigationItems[0];
-  const isSessionRoute = Boolean(
-    params.id &&
-    matchRoute({
-      to: "/authenticated/session/$id",
-      params: { id: params.id },
-    }),
-  );
 
   const openSession = (id: string) => {
     void navigate({
       to: "/authenticated/session/$id",
       params: { id },
-      viewTransition: true,
     });
   };
 
   const openHome = () => {
     void navigate({
       to: "/authenticated",
-      viewTransition: isSessionRoute,
     });
   };
 
@@ -85,7 +76,6 @@ function ChatLayoutContent({
       <PrimarySidebar
         activeItem={activeItem}
         onOpenHome={openHome}
-        viewTransitionToHome={isSessionRoute}
       />
 
       <SecondarySidebarLayout

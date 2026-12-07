@@ -21,7 +21,6 @@ export default function MainContent({ children }: MainContentProps) {
         "max-md:group-data-[has-sessions=false]/sidebar-wrapper:[transition:border-radius_300ms_ease-out,box-shadow_300ms_ease-out,visibility_0s_linear_0s] " +
         "md:[transition:margin_300ms_ease-out,border-radius_300ms_ease-out,box-shadow_300ms_ease-out] " +
         "motion-reduce:transition-none! xl:m-2 xl:rounded-xl xl:[box-shadow:0_1px_2px_rgb(0_0_0/0.05)]"
-        + " [view-transition-name:main-content]"
       }
       data-slot="main-content"
     >
@@ -31,7 +30,9 @@ export default function MainContent({ children }: MainContentProps) {
         data-slot="main-scroll"
         className="min-h-0 flex-1 scrollbar-gutter-stable overflow-y-auto overscroll-contain group-data-[has-sessions=true]/sidebar-wrapper:group-has-data-[panel=main]/sidebar-wrapper:max-md:min-w-100 md:min-w-100"
       >
-        {children}
+        <main data-slot="main" className="flex min-h-full flex-col">
+          {children}
+        </main>
       </div>
     </div>
   )

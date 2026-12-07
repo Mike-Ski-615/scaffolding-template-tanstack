@@ -48,8 +48,7 @@ export default function SecondarySidebar({
         "max-md:group-has-data-[panel=session]/sidebar-wrapper:invisible " +
         "max-md:group-has-data-[panel=session]/sidebar-wrapper:pointer-events-none " +
         "max-md:group-has-data-[panel=session]/sidebar-wrapper:[transition:width_500ms_cubic-bezier(0.22,1,0.36,1),flex-basis_500ms_cubic-bezier(0.22,1,0.36,1),opacity_150ms_ease-out,visibility_0s_linear_500ms] " +
-        "motion-reduce:transition-none! xl:my-2" +
-        " [view-transition-name:secondary-sidebar]"
+        "motion-reduce:transition-none! xl:my-2"
       }
       data-panel="list"
       data-slot="secondary-sidebar"

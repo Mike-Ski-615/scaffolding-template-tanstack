@@ -73,7 +73,9 @@ TanStack route files should remain small. Authentication checks belong in
 Persistent authenticated chrome lives in the pathless `_chat` layout route.
 The `_chat` segment does not appear in the URL, so its `ChatLayout` survives
 navigation between `/authenticated` and
-`/authenticated/session/$id`. Feature pages mark their outlet with
+`/authenticated/session/$id`. The shared `<main data-slot="main">` lives inside
+the chat layout's scroll container, so route changes replace only its contents.
+Feature pages mark their content wrapper with `data-slot="chat-page"` and
 `data-panel="main"` or `data-panel="session"`; Tailwind `:has()` variants use
 those markers to choose the mobile panel while desktop keeps the full layout.
 

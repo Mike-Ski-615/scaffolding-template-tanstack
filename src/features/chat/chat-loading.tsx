@@ -1,9 +1,11 @@
 export default function ChatLoading() {
   return (
-    <main
+    <div
       role="status"
       aria-label="正在加载页面"
-      className="grid min-h-full grid-cols-1 place-items-center p-4 md:p-6"
+      className="grid flex-1 grid-cols-1 place-items-center p-4 md:p-6"
+      data-slot="chat-page"
+      data-panel="main"
     >
       <div className="w-full max-w-lg">
         <div className="mb-6 flex h-8 items-center justify-center">
@@ -26,6 +28,6 @@ export default function ChatLoading() {
         </div>
       </div>
       <span className="sr-only">正在加载页面</span>
-    </main>
+    </div>
   );
 }

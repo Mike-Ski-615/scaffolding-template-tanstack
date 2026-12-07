@@ -8,12 +8,13 @@ export default function SessionDetailPage({
   sessionId,
 }: SessionDetailPageProps) {
   return (
-    <main
+    <section
       aria-label={`会话 ${sessionId}`}
-      className="flex min-h-full items-end justify-center px-4 pb-4"
+      className="flex flex-1 items-end justify-center px-4 pb-4"
+      data-slot="chat-page"
       data-panel="session"
     >
       <TokenComposer />
-    </main>
+    </section>
   )
 }

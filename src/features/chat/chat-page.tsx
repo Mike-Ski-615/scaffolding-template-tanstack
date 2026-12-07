@@ -2,8 +2,9 @@ import { TokenComposer } from "./composer/token-composer"
 
 export default function ChatPage() {
   return (
-    <main
-      className="grid min-h-full grid-cols-1 place-items-center p-4 md:p-6"
+    <div
+      className="grid flex-1 grid-cols-1 place-items-center p-4 md:p-6"
+      data-slot="chat-page"
       data-panel="main"
     >
       <div className="w-full max-w-lg">
@@ -12,6 +13,6 @@ export default function ChatPage() {
         </h1>
         <TokenComposer />
       </div>
-    </main>
+    </div>
   )
 }

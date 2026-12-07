@@ -93,7 +93,7 @@ export function TokenComposer() {
         </TriggerMenuContent>
       </TriggerMenu>
 
-      <div className="mx-auto w-full max-w-lg p-2 bg-accent [view-transition-name:token-composer]">
+      <div className="mx-auto w-full max-w-lg p-2 bg-accent">
         <form className="flex w-full flex-col bg-background">
           <TokenInputEditor
             aria-label="消息内容"

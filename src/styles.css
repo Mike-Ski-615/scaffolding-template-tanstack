@@ -7,53 +7,6 @@
 @import "./components/ui/avatar.module.css" layer(components);
 @import "./components/ui/menu.module.css" layer(components);
 
-::view-transition-group(token-composer) {
-  animation-duration: 550ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-::view-transition-old(root),
-::view-transition-old(main-content) {
-  animation: fade-out 550ms ease-in both;
-}
-
-::view-transition-new(root),
-::view-transition-new(main-content) {
-  animation: fade-in 550ms ease-out both;
-}
-
-::view-transition-group(primary-sidebar),
-::view-transition-group(secondary-sidebar) {
-  animation-duration: 0s;
-}
-
-::view-transition-old(primary-sidebar),
-::view-transition-new(primary-sidebar),
-::view-transition-old(secondary-sidebar),
-::view-transition-new(secondary-sidebar) {
-  animation: none;
-}
-
-@keyframes fade-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 0.01ms !important;
-  }
-}
-
 @custom-variant dark {
   &:where([data-color-scheme="dark"], [data-color-scheme="dark"] *) {
     @slot;
