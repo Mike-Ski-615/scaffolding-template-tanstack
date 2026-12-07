@@ -1,20 +1,31 @@
 import { TokenComposer } from "#/features/chat/composer/token-composer"
+import type {
+  ChatMessage,
+  ChatSession,
+} from "#/features/chat/sessions/session-types"
+
+import MessageList from "./message-list"
 
 type SessionDetailPageProps = {
-  sessionId: string
+  conversation: ChatSession
+  messages: ChatMessage[]
 }
 
 export default function SessionDetailPage({
-  sessionId,
+  conversation,
+  messages,
 }: SessionDetailPageProps) {
   return (
     <section
-      aria-label={`会话 ${sessionId}`}
-      className="flex flex-1 items-end justify-center px-4 pb-4"
+      aria-label={conversation.title}
+      className="flex h-full min-h-0 flex-1 flex-col"
       data-slot="chat-page"
       data-panel="session"
     >
-      <TokenComposer sessionId={sessionId} />
+      <MessageList messages={messages} />
+      <div className="flex justify-center px-4 pb-2">
+        <TokenComposer sessionId={conversation.id} />
+      </div>
     </section>
   )
 }

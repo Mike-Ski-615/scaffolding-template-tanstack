@@ -2,6 +2,7 @@ import { Outlet, createFileRoute, redirect } from "@tanstack/react-router"
 
 import ChatLoading from "#/features/chat/chat-loading"
 import { ChatLayout } from "#/features/chat/layout/chat-layout"
+import { conversationsQueryOptions } from "#/features/chat/sessions/session.queries"
 import AppError from "#/features/errors/app-error"
 import AppNotFound from "#/features/errors/app-not-found"
 import { getSession } from "#/lib/auth/auth.functions"
@@ -16,6 +17,9 @@ export const Route = createFileRoute("/_app")({
       })
     }
   },
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(conversationsQueryOptions)
+  },
   component: AppLayout,
   errorComponent: AppError,
   notFoundComponent: AppNotFound,
@@ -23,10 +27,8 @@ export const Route = createFileRoute("/_app")({
 })
 
 function AppLayout() {
-  const { sessionStore } = Route.useRouteContext()
-
   return (
-    <ChatLayout sessionStore={sessionStore}>
+    <ChatLayout>
       <Outlet />
     </ChatLayout>
   )

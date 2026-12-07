@@ -15,8 +15,9 @@ import { Input } from "@ui-sdk/react/input";
 
 type RenameSessionDialogProps = {
   onOpenChange: (open: boolean) => void;
-  onRename: (name: string) => void;
+  onRename: (name: string) => Promise<boolean>;
   open: boolean;
+  pending: boolean;
   session: ChatSession;
 };
 
@@ -24,9 +25,10 @@ export default function RenameSessionDialog({
   onOpenChange,
   onRename,
   open,
+  pending,
   session,
 }: RenameSessionDialogProps) {
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const nextName = String(
@@ -37,8 +39,9 @@ export default function RenameSessionDialog({
       return;
     }
 
-    onRename(nextName);
-    onOpenChange(false);
+    if (await onRename(nextName)) {
+      onOpenChange(false);
+    }
   }
 
   return (
@@ -53,7 +56,12 @@ export default function RenameSessionDialog({
         <form className="grid gap-4" onSubmit={handleSubmit}>
           <Field>
             <FieldLabel>会话名称</FieldLabel>
-            <Input autoFocus defaultValue={session.name} name="name" required />
+            <Input
+              autoFocus
+              defaultValue={session.title}
+              name="name"
+              required
+            />
           </Field>
 
           <div className="flex justify-end gap-2">
@@ -61,6 +69,7 @@ export default function RenameSessionDialog({
               type="button"
               data-size="sm"
               data-variant="ghost"
+              disabled={pending}
               onClick={() => onOpenChange(false)}
             >
               取消
@@ -69,6 +78,8 @@ export default function RenameSessionDialog({
               type="button"
               data-size="sm"
               data-variant="default"
+              disabled={pending}
+              pendingAnnouncement="正在保存"
               onClick={(event) =>
                 event.currentTarget.closest("form")?.requestSubmit()
               }

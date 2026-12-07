@@ -1,5 +1,5 @@
-import type { SessionStore } from "#/features/chat/sessions/session-collection"
+import type { QueryClient } from "@tanstack/react-query"
 
 export type RouterContext = {
-  sessionStore: SessionStore
+  queryClient: QueryClient
 }

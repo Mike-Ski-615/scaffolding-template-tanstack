@@ -34,7 +34,7 @@ export function ComposerToolbar({
         className="shrink-0"
         data-icon="true"
         data-size="md"
-        data-variant="ghost"
+        data-variant="secondary"
         disabled={disabled}
       >
         <PlusIcon aria-hidden="true" />

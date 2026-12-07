@@ -1,6 +1,6 @@
 import { Archive, Pencil, Pin, Trash2 } from "lucide-react";
 
-import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection";
+import type { SessionCollectionAction } from "#/features/chat/sessions/session-action-types";
 import type { ChatSession } from "#/features/chat/sessions/session-types";
 
 import { SessionSwipeActions } from "../session-swipe-parts";
@@ -9,6 +9,7 @@ import SessionActionButton from "./session-row-action-button";
 type SessionRowActionsProps = {
   endActionsId: string;
   onAction: (action: SessionCollectionAction) => void;
+  pending: boolean;
   session: ChatSession;
   startActionsId: string;
 };
@@ -16,6 +17,7 @@ type SessionRowActionsProps = {
 export default function SessionRowActions({
   endActionsId,
   onAction,
+  pending,
   session,
   startActionsId,
 }: SessionRowActionsProps) {
@@ -28,16 +30,20 @@ export default function SessionRowActions({
         side="start"
       >
         <SessionActionButton
+          disabled={pending}
           icon={Pencil}
           intent="rename"
-          label={`重命名${session.name}`}
+          label={`重命名${session.title}`}
           onActivate={() => onAction({ type: "rename", name: "" })}
         />
         <SessionActionButton
+          disabled={pending}
           icon={Archive}
           intent="archive"
-          label={`${session.archived ? "取消归档" : "归档"}${session.name}`}
-          onActivate={() => onAction({ type: "archive" })}
+          label={`${session.archived ? "取消归档" : "归档"}${session.title}`}
+          onActivate={() =>
+            onAction({ archived: !session.archived, type: "archive" })
+          }
         />
       </SessionSwipeActions>
 
@@ -48,15 +54,19 @@ export default function SessionRowActions({
         side="end"
       >
         <SessionActionButton
+          disabled={pending}
           icon={Pin}
           intent="pin"
-          label={`${session.flagged ? "取消置顶" : "置顶"}${session.name}`}
-          onActivate={() => onAction({ type: "toggle-pin" })}
+          label={`${session.pinned ? "取消置顶" : "置顶"}${session.title}`}
+          onActivate={() =>
+            onAction({ pinned: !session.pinned, type: "toggle-pin" })
+          }
         />
         <SessionActionButton
+          disabled={pending}
           icon={Trash2}
           intent="delete"
-          label={`删除${session.name}的会话`}
+          label={`删除${session.title}的会话`}
           onActivate={() => onAction({ type: "delete" })}
         />
       </SessionSwipeActions>

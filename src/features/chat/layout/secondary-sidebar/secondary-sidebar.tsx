@@ -1,4 +1,4 @@
-import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection";
+import type { SessionCollectionAction } from "#/features/chat/sessions/session-action-types";
 import type { ChatSession } from "#/features/chat/sessions/session-types";
 
 import SecondarySidebarFooter from "./footer/secondary-sidebar-footer";
@@ -6,12 +6,17 @@ import SecondarySidebarHeader from "./secondary-sidebar-header";
 import SessionList from "./session-list/session-list";
 
 export type SecondarySidebarProps = {
-  onSessionAction: (id: string, action: SessionCollectionAction) => void;
+  isSessionPending: (id: string) => boolean;
+  onSessionAction: (
+    id: string,
+    action: SessionCollectionAction,
+  ) => Promise<boolean>;
   onOpenSession: (id: string) => void;
   sessions: ChatSession[];
 };
 
 export default function SecondarySidebar({
+  isSessionPending,
   onSessionAction,
   onOpenSession,
   sessions,
@@ -63,6 +68,7 @@ export default function SecondarySidebar({
 
       {sessions.length > 0 && (
         <SessionList
+          isSessionPending={isSessionPending}
           onSessionAction={onSessionAction}
           onOpenSession={onOpenSession}
           sessions={sessions}

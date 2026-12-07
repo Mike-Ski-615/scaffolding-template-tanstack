@@ -6,12 +6,14 @@ import {
   AlertDialogDescription,
   AlertDialogTitle,
 } from "@ui-sdk/react/alert-dialog";
+import { Button } from "@ui-sdk/react/button";
 
 type DeleteSessionDialogProps = {
   name: string;
-  onConfirm: () => void;
+  onConfirm: () => Promise<boolean>;
   onOpenChange: (open: boolean) => void;
   open: boolean;
+  pending: boolean;
 };
 
 export default function DeleteSessionDialog({
@@ -19,6 +21,7 @@ export default function DeleteSessionDialog({
   onConfirm,
   onOpenChange,
   open,
+  pending,
 }: DeleteSessionDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
@@ -35,19 +38,26 @@ export default function DeleteSessionDialog({
             className="w-full"
             data-size="sm"
             data-variant="ghost"
+            disabled={pending}
           >
             取消
           </AlertDialogClose>
-          <AlertDialogClose
+          <Button
+            type="button"
             className="w-full"
             data-agent-confirm={`删除${name}的会话`}
             data-size="sm"
-            value="confirm"
             data-variant="destructive"
-            onClick={onConfirm}
+            disabled={pending}
+            pendingAnnouncement="正在删除"
+            onClick={async () => {
+              if (await onConfirm()) {
+                onOpenChange(false)
+              }
+            }}
           >
             删除会话
-          </AlertDialogClose>
+          </Button>
         </div>
       </AlertDialogContent>
     </AlertDialog>

@@ -4,6 +4,7 @@ import type { LucideIcon } from "lucide-react";
 import styles from "./session-row-action-button.module.css";
 
 type SessionActionButtonProps = {
+  disabled: boolean;
   icon: LucideIcon;
   intent: "rename" | "archive" | "pin" | "delete";
   label: string;
@@ -11,6 +12,7 @@ type SessionActionButtonProps = {
 };
 
 export default function SessionActionButton({
+  disabled,
   icon: Icon,
   intent,
   label,
@@ -25,6 +27,7 @@ export default function SessionActionButton({
       data-shape="full"
       data-size="xl"
       data-variant="ghost"
+      disabled={disabled}
       onClick={(event) => {
         event.stopPropagation();
         onActivate();

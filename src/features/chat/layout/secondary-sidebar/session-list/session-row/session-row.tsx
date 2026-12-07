@@ -1,4 +1,4 @@
-import type { SessionCollectionAction } from "#/features/chat/sessions/session-collection";
+import type { SessionCollectionAction } from "#/features/chat/sessions/session-action-types";
 import type { ChatSession } from "#/features/chat/sessions/session-types";
 
 import { SessionSwipeContent, SessionSwipeRow } from "../session-swipe-parts";
@@ -8,11 +8,16 @@ import SessionRowActions from "./session-row-actions";
 import SessionContent from "./session-row-content";
 
 type SessionRowProps = {
-  onSessionAction: (id: string, action: SessionCollectionAction) => void;
+  pending: boolean;
+  onSessionAction: (
+    id: string,
+    action: SessionCollectionAction,
+  ) => Promise<boolean>;
   session: ChatSession;
 };
 
 export default function SessionRow({
+  pending,
   onSessionAction,
   session,
 }: SessionRowProps) {
@@ -37,7 +42,7 @@ export default function SessionRow({
       return;
     }
 
-    onSessionAction(session.id, action);
+    void onSessionAction(session.id, action);
     close();
   };
 
@@ -57,10 +62,20 @@ export default function SessionRow({
         );
         return;
       case "archive":
-        handleAction({ type: "archive" }, close, openRename, openDelete);
+        handleAction(
+          { archived: !session.archived, type: "archive" },
+          close,
+          openRename,
+          openDelete,
+        );
         return;
       case "pin":
-        handleAction({ type: "toggle-pin" }, close, openRename, openDelete);
+        handleAction(
+          { pinned: !session.pinned, type: "toggle-pin" },
+          close,
+          openRename,
+          openDelete,
+        );
         return;
       case "delete":
         handleAction({ type: "delete" }, close, openRename, openDelete);
@@ -91,6 +106,7 @@ export default function SessionRow({
             <SessionContent
               active={openSide !== null}
               controlsId={openSide === "end" ? endActionsId : startActionsId}
+              pending={pending}
               onClick={(event) => {
                 if (!activate()) {
                   event.preventDefault()
@@ -109,6 +125,7 @@ export default function SessionRow({
             onAction={(action) =>
               handleAction(action, close, openRename, openDelete)
             }
+            pending={pending}
             session={session}
             startActionsId={startActionsId}
           />
@@ -119,13 +136,15 @@ export default function SessionRow({
             onRename={(name) =>
               onSessionAction(session.id, { type: "rename", name })
             }
+            pending={pending}
             session={session}
           />
           <DeleteSessionDialog
-            name={session.name}
+            name={session.title}
             onConfirm={() => onSessionAction(session.id, { type: "delete" })}
             onOpenChange={(open) => (open ? openDelete() : closeDelete())}
             open={deleteOpen}
+            pending={pending}
           />
         </>
       )}

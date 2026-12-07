@@ -1,18 +1,28 @@
-import { createSessionStore } from '#/features/chat/sessions/session-collection'
-import { sessionFixtures } from '#/features/chat/sessions/session-fixtures'
+import { QueryClient } from '@tanstack/react-query'
 import { createRouter as createTanStackRouter } from '@tanstack/react-router'
+import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
 import { routeTree } from './routeTree.gen'
 
 export function getRouter() {
-  const sessionStore = createSessionStore(sessionFixtures)
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        refetchOnWindowFocus: false,
+        retry: false,
+        staleTime: Infinity,
+      },
+    },
+  })
   const router = createTanStackRouter({
     routeTree,
-    context: { sessionStore },
+    context: { queryClient },
     scrollRestoration: true,
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
     defaultNotFoundComponent: () => <div>404</div>,
   })
+
+  setupRouterSsrQueryIntegration({ queryClient, router })
 
   return router
 }

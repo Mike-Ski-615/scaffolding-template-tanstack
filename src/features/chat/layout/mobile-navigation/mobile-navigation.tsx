@@ -14,6 +14,7 @@ import { useIsConversationRoute } from "#/features/chat/navigation/use-is-conver
 import { authClient } from "#/lib/auth/auth-client";
 import type { User } from "#/lib/auth/auth";
 import { cn } from "cn";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { CheckIcon, EllipsisIcon, LogOutIcon } from "lucide-react";
 
@@ -66,6 +67,7 @@ export default function MobileNavigation({
 }: MobileNavigationProps) {
   const { data: session, isPending, error } = authClient.useSession();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const user = !error ? session?.user : null;
   const isConversationRoute = useIsConversationRoute();
 
@@ -74,6 +76,7 @@ export default function MobileNavigation({
       await authClient.signOut({
         fetchOptions: {
           onSuccess: () => {
+            queryClient.clear();
             void navigate({ to: "/login" });
           },
         },

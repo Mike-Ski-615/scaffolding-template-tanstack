@@ -13,14 +13,14 @@ export default function SecondarySidebarHeader() {
       className="flex h-14 w-(--secondary-sidebar-content-width) min-w-0 shrink-0 flex-col justify-center gap-y-0 p-2 [transition:height_200ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none! sm:h-auto sm:justify-start sm:gap-y-4"
       data-slot="secondary-sidebar-header"
     >
-      <div className="flex h-10 w-full items-center justify-between gap-2">
+      <div className="flex h-10 w-full items-center justify-between gap-2 sm:h-8">
         <div className="text-2xl leading-8 font-bold text-foreground sm:text-xl sm:leading-6 sm:font-semibold md:text-lg md:leading-5 md:font-semibold">
           {navLabel}
         </div>
         <Button
           type="button"
           aria-label="新建会话"
-          className="shrink-0"
+          className="shrink-0 [--button-height:var(--ui-size-xl)] [--button-icon-size:var(--ui-icon-size-xl)] sm:[--button-height:var(--ui-size-md)] sm:[--button-icon-size:var(--ui-icon-size-md)]"
           data-icon="true"
           data-size="xl"
           data-variant="default"

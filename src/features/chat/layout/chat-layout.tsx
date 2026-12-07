@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 
-import type {
-  SessionCollectionAction,
-  SessionStore,
-} from "#/features/chat/sessions/session-collection";
+import type { SessionCollectionAction } from "#/features/chat/sessions/session-action-types";
 import type { ChatSession } from "#/features/chat/sessions/session-types";
-import { useSessionStore } from "#/features/chat/sessions/use-session-store";
+import { conversationsQueryOptions } from "#/features/chat/sessions/session.queries";
+import { useConversationMutations } from "#/features/chat/sessions/use-conversation-mutations";
 
 import MainContent from "./main-content/main-content";
 import PrimarySidebar from "./primary-sidebar/primary-sidebar";
@@ -18,18 +17,19 @@ import { useSecondarySidebarController } from "./secondary-sidebar/use-secondary
 
 export function ChatLayout({
   children,
-  sessionStore,
 }: {
   children: ReactNode;
-  sessionStore: SessionStore;
 }) {
-  const { applySessionAction, sessions } = useSessionStore(sessionStore);
+  const { data: sessions } = useSuspenseQuery(conversationsQueryOptions);
+  const { isSessionPending, runSessionAction } = useConversationMutations();
+  const activeSessions = sessions.filter((session) => !session.archived);
 
   return (
     <SecondarySidebarProvider>
       <ChatLayoutContent
-        onSessionAction={applySessionAction}
-        sessions={sessions}
+        isSessionPending={isSessionPending}
+        onSessionAction={runSessionAction}
+        sessions={activeSessions}
       >
         {children}
       </ChatLayoutContent>
@@ -39,11 +39,16 @@ export function ChatLayout({
 
 function ChatLayoutContent({
   children,
+  isSessionPending,
   onSessionAction,
   sessions,
 }: {
   children: ReactNode;
-  onSessionAction: (id: string, action: SessionCollectionAction) => void;
+  isSessionPending: (id: string) => boolean;
+  onSessionAction: (
+    id: string,
+    action: SessionCollectionAction,
+  ) => Promise<boolean>;
   sessions: ChatSession[];
 }) {
   const { setWidth, width } = useSecondarySidebarController();
@@ -73,6 +78,7 @@ function ChatLayoutContent({
         className="group/secondary-sidebar-layout flex min-h-0 min-w-0 flex-1 overflow-clip"
       >
         <SecondarySidebar
+          isSessionPending={isSessionPending}
           onSessionAction={onSessionAction}
           onOpenSession={openSession}
           sessions={sessions}

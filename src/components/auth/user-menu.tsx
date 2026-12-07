@@ -11,6 +11,7 @@ import UserAvatar from "./user-avatar";
 
 import type { User } from "#/lib/auth/auth";
 import { authClient } from "#/lib/auth/auth-client";
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { BadgeCheck, Bell, CreditCard, LogOut, Sparkles } from "lucide-react";
 import type { ComponentProps } from "react";
@@ -41,6 +42,7 @@ export default function UserMenuContent({
   side = "right",
 }: UserMenuContentProps) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   return (
     <MenuContent side={side} align="end" sideOffset={4}>
@@ -84,6 +86,7 @@ export default function UserMenuContent({
           await authClient.signOut({
             fetchOptions: {
               onSuccess: () => {
+                queryClient.clear();
                 void navigate({ to: "/login" });
               },
             },

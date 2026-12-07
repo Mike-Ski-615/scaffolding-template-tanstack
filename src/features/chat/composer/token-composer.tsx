@@ -1,9 +1,8 @@
 import { useForm } from "@tanstack/react-form"
 import { useNavigate } from "@tanstack/react-router"
-import { toast } from "@ui-sdk/react/toast"
 import { TokenInput } from "@ui-sdk/react/token-input"
 
-import { sessionFixtures } from "#/features/chat/sessions/session-fixtures"
+import { useConversationMutations } from "#/features/chat/sessions/use-conversation-mutations"
 import {
   composerSchema,
   isComposerMessageEmpty,
@@ -24,6 +23,13 @@ type TokenComposerProps = {
 
 export function TokenComposer({ sessionId }: TokenComposerProps) {
   const navigate = useNavigate()
+  const {
+    appendMessage,
+    createConversation,
+    isAppending,
+    isCreating,
+  } = useConversationMutations()
+  const mutationPending = isAppending || isCreating
   const defaultValues: ComposerFormValues = {
     message: [],
     model: defaultComposerModel,
@@ -35,21 +41,29 @@ export function TokenComposer({ sessionId }: TokenComposerProps) {
       onSubmit: composerSchema,
     },
     onSubmit: async ({ value }) => {
-      form.resetField("message")
+      const payload = {
+        message: value.message,
+        model: value.model,
+        reasoning: value.reasoning,
+      }
 
       if (sessionId) {
-        toast.success(JSON.stringify(value, null, 2))
-      }
-
-      const nextSessionId = sessionFixtures[0]?.id
-
-      if (nextSessionId) {
-        await navigate({
-          params: { id: nextSessionId },
-          to: "/sessions/$id",
-          viewTransition: true,
+        await appendMessage({
+          conversationId: sessionId,
+          ...payload,
         })
+        form.resetField("message")
+        return
       }
+
+      const conversation = await createConversation(payload)
+      form.resetField("message")
+
+      await navigate({
+        params: { id: conversation.id },
+        to: "/sessions/$id",
+        viewTransition: true,
+      })
     },
   })
 
@@ -74,7 +88,7 @@ export function TokenComposer({ sessionId }: TokenComposerProps) {
                 <div className="flex w-full flex-col rounded-2xl">
                   <TokenInput
                     name="message"
-                    readOnly={isSubmitting}
+                    readOnly={isSubmitting || mutationPending}
                     renderToken={(token) => <ComposerToken token={token} />}
                     value={messageField.state.value}
                     onValueChange={messageField.handleChange}
@@ -91,12 +105,14 @@ export function TokenComposer({ sessionId }: TokenComposerProps) {
                       <form.Field name="reasoning">
                         {(reasoningField) => (
                           <ComposerToolbar
-                            disabled={isSubmitting}
+                            disabled={isSubmitting || mutationPending}
                             model={modelField.state.value}
                             onModelChange={modelField.handleChange}
                             onReasoningChange={reasoningField.handleChange}
                             reasoning={reasoningField.state.value}
-                            sendDisabled={isSubmitting || messageEmpty}
+                            sendDisabled={
+                              isSubmitting || mutationPending || messageEmpty
+                            }
                           />
                         )}
                       </form.Field>
