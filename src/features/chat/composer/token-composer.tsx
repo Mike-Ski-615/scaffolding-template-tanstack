@@ -1,5 +1,6 @@
 
 import { Button } from "@ui-sdk/react/button";
+import { useNavigate } from "@tanstack/react-router";
 import {
   TokenInput,
   TokenInputEditor,
@@ -24,8 +25,35 @@ import {
   PlusIcon,
   XIcon,
 } from "lucide-react";
+import type { FormEvent } from "react";
 
-export function TokenComposer() {
+import { sessionFixtures } from "#/features/chat/sessions/session-fixtures";
+
+type TokenComposerProps = {
+  sessionId?: string;
+};
+
+export function TokenComposer({ sessionId }: TokenComposerProps) {
+  const navigate = useNavigate();
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (sessionId) {
+      return;
+    }
+
+    const nextSessionId = sessionFixtures[0]?.id;
+
+    if (nextSessionId) {
+      void navigate({
+        params: { id: nextSessionId },
+        to: "/sessions/$id",
+        viewTransition: true,
+      });
+    }
+  };
+
   const files = [
     { value: "src/app.tsx", label: "app.tsx", keywords: ["src"] },
     { value: "src/routes.ts", label: "routes.ts", keywords: ["src"] },
@@ -93,8 +121,11 @@ export function TokenComposer() {
         </TriggerMenuContent>
       </TriggerMenu>
 
-      <div className="mx-auto w-full max-w-lg p-2 bg-accent">
-        <form className="flex w-full flex-col bg-background">
+      <div className="mx-auto w-full max-w-lg p-2 bg-accent [view-transition-name:token-composer]">
+        <form
+          className="flex w-full flex-col bg-background"
+          onSubmit={handleSubmit}
+        >
           <TokenInputEditor
             aria-label="消息内容"
             placeholder="Write a message…"
@@ -102,7 +133,7 @@ export function TokenComposer() {
           />
           <div className="flex items-center gap-2 p-2">
             <Button
-              type="submit"
+              type="button"
               aria-label="Attach"
               data-icon="true"
               data-size="sm"

@@ -1,6 +1,6 @@
-import { createRouter as createTanStackRouter } from '@tanstack/react-router'
 import { createSessionStore } from '#/features/chat/sessions/session-collection'
 import { sessionFixtures } from '#/features/chat/sessions/session-fixtures'
+import { createRouter as createTanStackRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
 
 export function getRouter() {
@@ -9,7 +9,7 @@ export function getRouter() {
     routeTree,
     context: { sessionStore },
     scrollRestoration: true,
-    defaultPreload: 'intent',
+    defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
     defaultNotFoundComponent: () => <div>404</div>,
   })

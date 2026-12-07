@@ -68,7 +68,9 @@ export default function SessionContent({
               draggable={false}
               onDragStart={(event) => event.preventDefault()}
               params={{ id: session.id }}
+              preload="viewport"
               to="/sessions/$id"
+              viewTransition
             />
           }
           tabIndex={-1}

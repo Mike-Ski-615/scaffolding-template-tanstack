@@ -14,7 +14,7 @@ export default function SessionDetailPage({
       data-slot="chat-page"
       data-panel="session"
     >
-      <TokenComposer />
+      <TokenComposer sessionId={sessionId} />
     </section>
   )
 }

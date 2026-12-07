@@ -4,6 +4,7 @@ import { Command } from "lucide-react";
 import { Button } from "@ui-sdk/react/button";
 import { chatNavigationItems } from "#/features/chat/navigation/navigation-fixtures";
 import { useIsConversationRoute } from "#/features/chat/navigation/use-is-conversation-route";
+import { useIsSessionRoute } from "#/features/chat/navigation/use-is-session-route";
 
 import { useSecondarySidebarController } from "../secondary-sidebar/use-secondary-sidebar-controller";
 import PrimarySidebarFooter from "./primary-sidebar-footer";
@@ -11,6 +12,7 @@ import PrimarySidebarFooter from "./primary-sidebar-footer";
 export default function PrimarySidebar() {
   const { openSidebar } = useSecondarySidebarController();
   const isConversationRoute = useIsConversationRoute();
+  const isSessionRoute = useIsSessionRoute();
 
   return (
     <aside
@@ -62,6 +64,9 @@ export default function PrimarySidebar() {
                   <Link
                     activeProps={{ "data-selected": "" }}
                     to={item.to}
+                    viewTransition={
+                      item.id === "conversations" && isSessionRoute
+                    }
                   />
                 }
               >

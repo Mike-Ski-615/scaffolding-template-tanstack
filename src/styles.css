@@ -7,6 +7,26 @@
 @import "./components/ui/avatar.module.css" layer(components);
 @import "./components/ui/menu.module.css" layer(components);
 
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(token-composer),
+::view-transition-old(token-composer),
+::view-transition-new(token-composer) {
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(token-composer),
+  ::view-transition-old(token-composer),
+  ::view-transition-new(token-composer) {
+    animation-duration: 0.01ms;
+  }
+}
+
 @custom-variant dark {
   &:where([data-color-scheme="dark"], [data-color-scheme="dark"] *) {
     @slot;
