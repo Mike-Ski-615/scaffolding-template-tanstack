@@ -47,7 +47,10 @@ export default function RenameSessionDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogBackdrop />
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent
+        className="sm:max-w-sm"
+        onPointerDown={(event) => event.stopPropagation()}
+      >
         <DialogTitle>重命名会话</DialogTitle>
         <DialogDescription>
           输入新的会话名称，保存后会立即更新列表。

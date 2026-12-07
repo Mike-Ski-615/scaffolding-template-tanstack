@@ -41,22 +41,16 @@ export function TokenComposer({ sessionId }: TokenComposerProps) {
       onSubmit: composerSchema,
     },
     onSubmit: async ({ value }) => {
-      const payload = {
-        message: value.message,
-        model: value.model,
-        reasoning: value.reasoning,
-      }
-
       if (sessionId) {
         await appendMessage({
           conversationId: sessionId,
-          ...payload,
+          ...value,
         })
         form.resetField("message")
         return
       }
 
-      const conversation = await createConversation(payload)
+      const conversation = await createConversation(value)
       form.resetField("message")
 
       await navigate({

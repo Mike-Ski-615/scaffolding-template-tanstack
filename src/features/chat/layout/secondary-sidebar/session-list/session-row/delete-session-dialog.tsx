@@ -26,7 +26,7 @@ export default function DeleteSessionDialog({
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogBackdrop />
-      <AlertDialogContent>
+      <AlertDialogContent onPointerDown={(event) => event.stopPropagation()}>
         <div className="flex flex-col gap-2">
           <AlertDialogTitle>删除会话？</AlertDialogTitle>
           <AlertDialogDescription>
