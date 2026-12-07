@@ -19,10 +19,32 @@
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+::view-transition-old(chat-heading) {
+  animation: chat-heading-out 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+::view-transition-new(chat-heading) {
+  animation: chat-heading-in 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes chat-heading-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes chat-heading-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(token-composer),
   ::view-transition-old(token-composer),
-  ::view-transition-new(token-composer) {
+  ::view-transition-new(token-composer),
+  ::view-transition-old(chat-heading),
+  ::view-transition-new(chat-heading) {
     animation-duration: 0.01ms;
   }
 }

@@ -1,7 +1,5 @@
-import { cn } from "cn";
 import { PlusIcon } from "lucide-react";
 
-import { useIsHomeRoute } from "#/features/chat/navigation/use-is-home-route";
 import { useNavLabel } from "#/features/chat/navigation/use-nav-label";
 import { Button } from "@ui-sdk/react/button";
 
@@ -9,22 +7,13 @@ import SecondarySidebarSearch from "./secondary-sidebar-search";
 
 export default function SecondarySidebarHeader() {
   const navLabel = useNavLabel();
-  const isHomeRoute = useIsHomeRoute();
 
   return (
     <header
-      className={cn(
-        "flex h-12 w-(--secondary-sidebar-content-width) min-w-0 shrink-0 flex-col justify-center gap-y-0 p-2 [transition:height_200ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none! sm:h-auto sm:justify-start sm:gap-y-4",
-        isHomeRoute && "max-sm:h-14"
-      )}
+      className="flex h-14 w-(--secondary-sidebar-content-width) min-w-0 shrink-0 flex-col justify-center gap-y-0 p-2 [transition:height_200ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none! sm:h-auto sm:justify-start sm:gap-y-4"
       data-slot="secondary-sidebar-header"
     >
-      <div
-        className={cn(
-          "flex w-full items-center justify-between gap-2",
-          isHomeRoute ? "h-10" : "h-8"
-        )}
-      >
+      <div className="flex h-10 w-full items-center justify-between gap-2">
         <div className="text-2xl leading-8 font-bold text-foreground sm:text-xl sm:leading-6 sm:font-semibold md:text-lg md:leading-5 md:font-semibold">
           {navLabel}
         </div>
@@ -33,7 +22,7 @@ export default function SecondarySidebarHeader() {
           aria-label="新建会话"
           className="shrink-0"
           data-icon="true"
-          data-size={isHomeRoute ? "xl" : undefined}
+          data-size="xl"
           data-variant="default"
         >
           <PlusIcon aria-hidden="true" />

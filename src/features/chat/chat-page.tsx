@@ -8,7 +8,7 @@ export default function ChatPage() {
       data-panel="main"
     >
       <div className="w-full max-w-lg">
-        <h1 className="mb-6 text-center text-2xl leading-8 font-semibold text-balance">
+        <h1 className="mb-6 text-center text-2xl leading-8 font-semibold text-balance [view-transition-name:chat-heading]">
           我们从哪里开始呢？
         </h1>
         <TokenComposer />

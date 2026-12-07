@@ -16,7 +16,7 @@ export default function ChatLoading() {
             <div className="min-h-20 w-full p-2">
               <div className="h-16 w-full animate-pulse rounded-md bg-muted" />
             </div>
-            <div className="flex items-center gap-2 p-2">
+            <div className="flex items-center gap-2 p-1">
               <div className="size-7 animate-pulse rounded-md bg-muted" />
               <div className="ml-auto flex items-center gap-2">
                 <div className="h-7 w-24 animate-pulse rounded-md bg-muted" />

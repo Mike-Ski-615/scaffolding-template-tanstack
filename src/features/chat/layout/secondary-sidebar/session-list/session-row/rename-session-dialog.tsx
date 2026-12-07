@@ -1,4 +1,4 @@
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 
 import type { ChatSession } from "#/features/chat/sessions/session-types";
 
@@ -26,7 +26,7 @@ export default function RenameSessionDialog({
   open,
   session,
 }: RenameSessionDialogProps) {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const nextName = String(
