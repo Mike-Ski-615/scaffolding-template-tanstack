@@ -18,7 +18,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       },
       {
         name: "viewport",
-        content: "width=device-width, initial-scale=1, viewport-fit=cover",
+        content: "width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no",
       },
       {
         name: "color-scheme",
@@ -37,7 +37,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       },
       {
         name: "apple-mobile-web-app-status-bar-style",
-        content: "default",
+        content: "black-translucent",
       },
     ],
     links: [
@@ -73,8 +73,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
         <meta
+          key={resolved}
           name="theme-color"
-          content={resolved === "dark" ? "#000000" : "#ffffff"}
+          content={resolved === "dark" ? "#171717" : "#fafafa"}
         />
       </head>
       <body>

@@ -45,11 +45,11 @@ function SecondaryFooterUser() {
 export default function SecondarySidebarFooter() {
   return (
     <footer
-      className="flex w-(--secondary-sidebar-content-width) min-w-0 shrink-0 flex-col pb-4 sm:pb-0"
+      className="flex w-(--secondary-sidebar-content-width) min-w-0 shrink-0 flex-col"
       data-slot="secondary-footer"
     >
       <div
-        className="box-border flex h-auto items-center gap-2 overflow-clip px-2 pt-2 pb-0 opacity-100 visible [transition:height_200ms_cubic-bezier(0.22,1,0.36,1),padding-block_200ms_ease-out,opacity_200ms_ease-out,visibility_0s_linear_0s] motion-reduce:transition-none! sm:h-0 sm:p-0 sm:opacity-0 sm:invisible sm:[transition:height_150ms_cubic-bezier(0.4,0,1,1),padding-block_150ms_ease-out,opacity_150ms_ease-out,visibility_0s_linear_150ms]"
+        className="box-border flex h-auto items-center gap-2 overflow-clip p-2 opacity-100 visible [transition:height_200ms_cubic-bezier(0.22,1,0.36,1),padding-block_200ms_ease-out,opacity_200ms_ease-out,visibility_0s_linear_0s] motion-reduce:transition-none! sm:h-0 sm:p-0 sm:opacity-0 sm:invisible sm:[transition:height_150ms_cubic-bezier(0.4,0,1,1),padding-block_150ms_ease-out,opacity_150ms_ease-out,visibility_0s_linear_150ms]"
         data-slot="secondary-footer-controls"
       >
         <SecondarySidebarSearch

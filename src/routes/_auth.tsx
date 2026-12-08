@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_auth")({
 
 function AuthLayout() {
   return (
-    <main className="safe-frame flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">
+    <main className="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 pt-[calc(env(safe-area-inset-top,0px)+2rem)] md:p-10 md:pt-[env(safe-area-inset-top,0px)]">
       <div className="w-full max-w-sm">
         <Outlet />
       </div>

@@ -64,7 +64,7 @@ function ChatLayoutContent({
   return (
     <div
       className={
-        "safe-frame group/sidebar-wrapper relative flex h-dvh max-h-dvh min-h-0 w-full max-w-full flex-row overflow-hidden bg-sidebar"
+        "group/sidebar-wrapper relative flex h-dvh max-h-dvh min-h-0 w-full max-w-full flex-row overflow-hidden bg-sidebar pt-[calc(env(safe-area-inset-top,0px)_+_2rem)] md:pt-[env(safe-area-inset-top,0px)]"
       }
       data-has-sessions={sessions.length > 0 ? "true" : "false"}
       data-slot="sidebar-wrapper"

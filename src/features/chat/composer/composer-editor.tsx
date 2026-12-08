@@ -25,7 +25,7 @@ export function ComposerEditor({ invalid }: ComposerEditorProps) {
         aria-label="消息内容"
         aria-invalid={invalid || undefined}
         placeholder="Write a message…"
-        className="min-h-20 w-full rounded-xl"
+        className="min-h-20 w-full rounded-xl border-none"
       />
       <TriggerMenu
         triggers={[
