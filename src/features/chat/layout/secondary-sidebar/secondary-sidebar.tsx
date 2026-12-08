@@ -27,11 +27,11 @@ export default function SecondarySidebar({
       className={
         "relative flex min-h-0 min-w-0 shrink-0 grow-0 basis-(--secondary-sidebar-width) self-stretch flex-col overflow-clip " +
         "w-(--secondary-sidebar-width) bg-sidebar text-sidebar-foreground [--secondary-sidebar-content-width:max(100%,320px)] " +
-        "filter-[blur(var(--secondary-sidebar-blur,0px))] transform-[translateX(var(--secondary-sidebar-shift,0px))] " +
-        "[transition:width_500ms_cubic-bezier(0.22,1,0.36,1),flex-basis_500ms_cubic-bezier(0.22,1,0.36,1),filter_500ms_cubic-bezier(0.22,1,0.36,1),transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_150ms_ease-out,visibility_0s_linear_0s,margin-block_300ms_ease-out] " +
+        "[transition:width_500ms_cubic-bezier(0.22,1,0.36,1),flex-basis_500ms_cubic-bezier(0.22,1,0.36,1),opacity_150ms_ease-out,visibility_0s_linear_0s,margin-block_300ms_ease-out] " +
+        "md:filter-[blur(var(--secondary-sidebar-blur,0px))] md:transform-[translateX(var(--secondary-sidebar-shift,0px))] " +
+        "md:[transition:width_500ms_cubic-bezier(0.22,1,0.36,1),flex-basis_500ms_cubic-bezier(0.22,1,0.36,1),filter_500ms_cubic-bezier(0.22,1,0.36,1),transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_150ms_ease-out,visibility_0s_linear_0s,margin-block_300ms_ease-out] " +
         "md:group-data-collapsed/secondary-sidebar-layout:opacity-0 " +
         "group-data-dragging/secondary-sidebar-layout:transition-none " +
-        "max-md:filter-none! max-md:transform-none! " +
         "max-md:group-data-[has-sessions=true]/sidebar-wrapper:group-has-data-[panel=main]/sidebar-wrapper:w-full " +
         "max-md:group-data-[has-sessions=true]/sidebar-wrapper:group-has-data-[panel=main]/sidebar-wrapper:basis-full " +
         "max-md:group-data-[has-sessions=true]/sidebar-wrapper:group-has-data-[panel=main]/sidebar-wrapper:visible " +

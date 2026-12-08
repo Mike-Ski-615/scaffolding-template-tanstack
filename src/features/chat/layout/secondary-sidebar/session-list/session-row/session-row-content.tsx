@@ -75,7 +75,9 @@ export default function SessionContent({
           onClick={onClick}
           render={
             <Link
-              activeProps={{ "data-selected": "" }}
+              activeProps={{
+                "data-variant": "secondary",
+              }}
               draggable={false}
               onDragStart={(event) => event.preventDefault()}
               params={{ id: session.id }}
