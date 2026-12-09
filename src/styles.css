@@ -40,7 +40,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   ::view-transition-group(token-composer),
   ::view-transition-old(token-composer),
   ::view-transition-new(token-composer),
@@ -173,23 +172,13 @@
   }
 
   body {
-    @apply bg-sidebar text-foreground;
+    @apply text-foreground;
     width: 100%;
     height: 100%;
     min-height: 0;
     overflow: hidden;
     overflow: clip;
     overscroll-behavior: none;
-  }
-}
-
-@media (pointer: coarse) {
-
-  input,
-  textarea,
-  select,
-  [contenteditable="true"] {
-    font-size: max(16px, 1rem);
   }
 }
 

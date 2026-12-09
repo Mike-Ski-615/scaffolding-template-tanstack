@@ -18,8 +18,9 @@ export function getRouter() {
     context: { queryClient },
     scrollRestoration: true,
     defaultPreload: "intent",
+    defaultErrorComponent: () => <div>Internal Server Error</div>,
+    defaultNotFoundComponent: () => <div>Not Found</div>,
     defaultPreloadStaleTime: 0,
-    defaultNotFoundComponent: () => <div>404</div>,
   })
 
   setupRouterSsrQueryIntegration({ queryClient, router })

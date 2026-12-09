@@ -6,12 +6,11 @@ import { colorScheme } from '#/lib/color-scheme'
 import tailwindcss from '@tailwindcss/vite'
 import { preferencesScript } from '@ui-sdk/core'
 import viteReact from '@vitejs/plugin-react'
-import { nitro } from 'nitro/vite'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
-    nitro({ rollupConfig: { external: [/^@sentry\//] } }),
+    // nitro(),
     tailwindcss(),
     tanstackStart(),
     viteReact(),

@@ -6,7 +6,7 @@ import {
 
 import { colorScheme } from "#/lib/color-scheme";
 import type { RouterContext } from "#/router-context";
-import { Preferences, usePreference } from "@ui-sdk/react/preferences";
+import { Preferences } from "@ui-sdk/react/preferences";
 import { ToastRegion } from "@ui-sdk/react/toast";
 import appCss from "../styles.css?url";
 
@@ -21,23 +21,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         content: "width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no",
       },
       {
-        name: "color-scheme",
-        content: "light dark",
-      },
-      {
         title: "TanStack Chat",
-      },
-      {
-        name: "apple-mobile-web-app-title",
-        content: "TanStack Chat",
-      },
-      {
-        name: "apple-mobile-web-app-capable",
-        content: "yes",
-      },
-      {
-        name: "apple-mobile-web-app-status-bar-style",
-        content: "black-translucent",
       },
     ],
     links: [
@@ -62,21 +46,17 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       },
     ],
   }),
+  errorComponent: () => <h1>500: Internal Server Error</h1>,
+  notFoundComponent: () => <h1>404: Page Not Found</h1>,
   shellComponent: RootDocument,
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const { resolved } = usePreference(colorScheme);
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <meta
-          key={resolved}
-          name="theme-color"
-          content={resolved === "dark" ? "#171717" : "#fafafa"}
-        />
       </head>
       <body>
         <Preferences preferences={[colorScheme]}>
