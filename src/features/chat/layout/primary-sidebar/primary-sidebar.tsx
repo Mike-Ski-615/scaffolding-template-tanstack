@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Command } from "lucide-react";
 
-import { Button } from "@ui-sdk/react/button";
 import { chatNavigationItems } from "#/features/chat/navigation/navigation-fixtures";
 import { useIsConversationRoute } from "#/features/chat/navigation/use-is-conversation-route";
 import { useIsSessionRoute } from "#/features/chat/navigation/use-is-session-route";
+import { Button } from "@ui-sdk/react/button";
 
 import { useSecondarySidebarController } from "../secondary-sidebar/use-secondary-sidebar-controller";
 import PrimarySidebarFooter from "./primary-sidebar-footer";
@@ -19,7 +19,7 @@ export default function PrimarySidebar() {
       aria-label="主侧边栏"
       className={
         "relative flex w-0 min-w-0 shrink-0 grow-0 basis-0 flex-col overflow-hidden " +
-        "bg-sidebar text-sidebar-foreground opacity-0 invisible pointer-events-none " +
+        "bg-sidebar border-r border-r-border md:border-none text-sidebar-foreground opacity-0 invisible pointer-events-none " +
         "[transition:width_250ms_cubic-bezier(0.4,0,1,1),flex-basis_250ms_cubic-bezier(0.4,0,1,1),opacity_150ms_ease-out,margin-block_300ms_ease-out,margin-inline-start_300ms_ease-out,visibility_0s_linear_250ms] " +
         "sm:w-12 sm:basis-12 sm:opacity-100 sm:visible sm:pointer-events-auto " +
         "sm:[transition:width_300ms_cubic-bezier(0.22,1,0.36,1),flex-basis_300ms_cubic-bezier(0.22,1,0.36,1),opacity_200ms_ease-out,margin-block_300ms_ease-out,margin-inline-start_300ms_ease-out,visibility_0s_linear_0s] " +

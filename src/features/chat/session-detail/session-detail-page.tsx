@@ -18,12 +18,12 @@ export default function SessionDetailPage({
   return (
     <section
       aria-label={conversation.title}
-      className="flex h-full min-h-0 flex-1 flex-col"
+      className="flex h-full min-h-0 flex-1 flex-col bg-sidebar md:bg-background"
       data-slot="chat-page"
       data-panel="session"
     >
       <MessageList messages={messages} />
-      <div className="flex justify-center px-4 pb-2">
+      <div className="flex justify-center p-2">
         <TokenComposer sessionId={conversation.id} />
       </div>
     </section>

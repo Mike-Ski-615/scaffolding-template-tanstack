@@ -5,12 +5,14 @@ import {
 } from "@tanstack/react-router";
 
 import { colorScheme } from "#/lib/color-scheme";
-import type { RouterContext } from "#/router-context";
+import type { QueryClient } from "@tanstack/react-query";
 import { Preferences } from "@ui-sdk/react/preferences";
 import { ToastRegion } from "@ui-sdk/react/toast";
 import appCss from "../styles.css?url";
 
-export const Route = createRootRouteWithContext<RouterContext>()({
+export const Route = createRootRouteWithContext<{
+  queryClient: QueryClient
+}>()({
   head: () => ({
     meta: [
       {

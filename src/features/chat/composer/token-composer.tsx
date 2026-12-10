@@ -64,7 +64,7 @@ export function TokenComposer({ sessionId }: TokenComposerProps) {
   return (
     <form
       noValidate
-      className="mx-auto w-full max-w-lg p-1 bg-accent rounded-2xl [view-transition-name:token-composer]"
+      className="mx-auto w-full max-w-lg p-1 bg-accent rounded-2xl"
       onSubmit={(e) => {
         e.preventDefault()
         form.handleSubmit()

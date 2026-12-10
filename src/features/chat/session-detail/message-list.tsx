@@ -14,7 +14,7 @@ export default function MessageList({ messages }: MessageListProps) {
   }, [messages])
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6">
+    <div className="list min-h-0 flex-1 overflow-y-auto px-4 py-6">
       {messages.length === 0 ? (
         <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
           暂无消息
