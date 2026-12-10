@@ -10,13 +10,10 @@ import { nitro } from "nitro/vite"
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
-  environments: {
-    ssr: { build: { rollupOptions: { input: "./server.ts" } } },
-  },
   plugins: [
-    nitro(),
     tailwindcss(),
     tanstackStart(),
+    nitro(),
     viteReact(),
     {
       name: "preferences-script",
