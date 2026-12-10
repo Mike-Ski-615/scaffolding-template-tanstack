@@ -24,7 +24,7 @@ export function ComposerEditor({ invalid }: ComposerEditorProps) {
       <TokenInputEditor
         aria-label="消息内容"
         aria-invalid={invalid || undefined}
-        placeholder="Write a message…"
+        placeholder="请输入消息内容"
         className="min-h-20 w-full rounded-xl border-none"
       />
       <TriggerMenu

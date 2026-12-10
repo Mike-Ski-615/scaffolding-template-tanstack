@@ -11,7 +11,7 @@ export default function SecondarySidebarSearch({
 }) {
   return (
     <InputGroup
-      className={cn("w-full", className)}
+      className={cn("w-full border-none bg-accent", className)}
       data-size={large ? "xl" : undefined}
       data-variant="default"
     >

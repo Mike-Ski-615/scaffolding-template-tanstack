@@ -20,9 +20,9 @@ export default function SecondarySidebarHeader() {
         <Button
           type="button"
           aria-label="新建会话"
-          className="shrink-0 sm:[--button-height:var(--ui-size-md)] sm:[--button-icon-size:var(--ui-icon-size-md)]"
+          className="shrink-0 sm:mr-0 mr-2"
           data-icon="true"
-          data-size="sm"
+          data-size="md"
           data-variant="default"
         >
           <PlusIcon aria-hidden="true" />

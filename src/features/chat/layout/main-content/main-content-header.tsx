@@ -16,9 +16,9 @@ export default function MainContentHeader() {
   return (
     <header
       className={cn(
-        "box-border flex shrink-0 items-center gap-2 overflow-hidden bg-sidebar md:bg-background px-2",
+        "box-border flex shrink-0 items-center gap-2 overflow-hidden bg-sidebar border-b border-b-border md:bg-background px-2",
         isSessionRoute
-          ? "h-12 border-b border-b-border py-2 opacity-100 visible pointer-events-auto"
+          ? "h-12 py-2 opacity-100 visible pointer-events-auto"
           : "h-0 border-b-0 py-0 opacity-0 invisible pointer-events-none [transition:height_150ms_cubic-bezier(0.4,0,1,1),padding-block_150ms_ease-out,border-bottom-width_150ms_ease-out,opacity_150ms_ease-out,visibility_0s_linear_150ms] lg:h-12 lg:border-b lg:py-2 lg:opacity-100 lg:visible lg:pointer-events-auto lg:[transition:height_200ms_cubic-bezier(0.22,1,0.36,1),padding-block_200ms_ease-out,border-bottom-width_200ms_ease-out,opacity_200ms_ease-out,visibility_0s_linear_0s]",
         "motion-reduce:transition-none! group-data-[has-sessions=true]/sidebar-wrapper:group-has-data-[panel=main]/sidebar-wrapper:max-md:min-w-100 md:min-w-100"
       )}
